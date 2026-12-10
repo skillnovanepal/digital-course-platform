@@ -357,6 +357,10 @@ document.getElementById('registerForm').addEventListener('submit',event=>{
  authNote.textContent='Demo only: registration is not connected. No details have been saved.';
 });
 document.getElementById('year').textContent=new Date().getFullYear();
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </script>
+const SUPABASE_URL='https://gnkmzvzabgsiubgbaral.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_tOembmrxDNsr1fKbIydOaw_5_tcq1Y0';
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 </body>
 </html>
