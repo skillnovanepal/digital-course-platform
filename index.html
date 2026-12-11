@@ -285,7 +285,12 @@ footer{background:#041334;color:white;padding:35px 0 20px}
  <div class="footer-bottom">© <span id="year"></span> Skill Nova Nepal. All rights reserved.</div>
 </div></footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+const SUPABASE_URL='https://gnkmzvzabgsiubgbaral.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_tOembmrxDNsr1fKbIydOaw_5_tcq1Y0';
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+
 const menuButton=document.getElementById('menuButton');
 const mobileMenu=document.getElementById('mobileMenu');
 const homePage=document.getElementById('homePage');
@@ -348,19 +353,62 @@ document.querySelectorAll('.choose-plan').forEach(button=>{
  button.addEventListener('click',()=>openRegister(button.dataset.plan));
 });
 document.getElementById('backHome').addEventListener('click',()=>goHome());
-document.getElementById('loginForm').addEventListener('submit',event=>{
+document.getElementById('loginForm').addEventListener('submit',async event=>{
  event.preventDefault();
- authNote.textContent='Demo only: login is not connected. No details have been saved.';
+ const button=event.currentTarget.querySelector('button[type="submit"]');
+ const originalText=button.textContent;
+ button.disabled=true;
+ button.textContent='Logging in...';
+ authNote.textContent='Please wait...';
+ try{
+  const {data,error}=await supabaseClient.auth.signInWithPassword({
+   email:document.getElementById('loginEmail').value.trim(),
+   password:document.getElementById('loginPassword').value
+  });
+  if(error)throw error;
+  authNote.textContent='Login successful. Your secure account is connected. Member dashboard setup is the next step.';
+  event.currentTarget.reset();
+ }catch(error){
+  authNote.textContent=error.message||'Login failed. Please check your email and password.';
+ }finally{
+  button.disabled=false;
+  button.textContent=originalText;
+ }
 });
-document.getElementById('registerForm').addEventListener('submit',event=>{
+
+document.getElementById('registerForm').addEventListener('submit',async event=>{
  event.preventDefault();
- authNote.textContent='Demo only: registration is not connected. No details have been saved.';
+ const button=event.currentTarget.querySelector('button[type="submit"]');
+ const originalText=button.textContent;
+ button.disabled=true;
+ button.textContent='Creating account...';
+ authNote.textContent='Please wait...';
+ try{
+  const {data,error}=await supabaseClient.auth.signUp({
+   email:document.getElementById('registerEmail').value.trim(),
+   password:document.getElementById('registerPassword').value,
+   options:{data:{
+    full_name:document.getElementById('fullName').value.trim(),
+    mobile:document.getElementById('mobileNumber').value.trim()
+   }}
+  });
+  if(error)throw error;
+  event.currentTarget.reset();
+  if(data.session){
+   authNote.textContent='Account created successfully. Your account is connected. Member dashboard setup is the next step.';
+  }else{
+   authNote.textContent='Registration received. Please check your email and confirm your account before logging in.';
+  }
+ }catch(error){
+  authNote.textContent=error.message||'Registration failed. Please try again.';
+ }finally{
+  button.disabled=false;
+  button.textContent=originalText;
+ }
 });
 document.getElementById('year').textContent=new Date().getFullYear();
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 </script>
-const SUPABASE_URL='https://gnkmzvzabgsiubgbaral.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY='sb_publishable_tOembmrxDNsr1fKbIydOaw_5_tcq1Y0';
-const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+
 </body>
 </html>
