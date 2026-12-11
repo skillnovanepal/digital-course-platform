@@ -355,6 +355,7 @@ document.querySelectorAll('.choose-plan').forEach(button=>{
 document.getElementById('backHome').addEventListener('click',()=>goHome());
 document.getElementById('loginForm').addEventListener('submit',async event=>{
  event.preventDefault();
+const form=event.currentTarget;
  const button=event.currentTarget.querySelector('button[type="submit"]');
  const originalText=button.textContent;
  button.disabled=true;
@@ -367,7 +368,7 @@ document.getElementById('loginForm').addEventListener('submit',async event=>{
   });
   if(error)throw error;
   authNote.textContent='Login successful. Your secure account is connected. Member dashboard setup is the next step.';
-  event.currentTarget.reset();
+  form.reset();
  }catch(error){
   authNote.textContent=error.message||'Login failed. Please check your email and password.';
  }finally{
@@ -378,6 +379,7 @@ document.getElementById('loginForm').addEventListener('submit',async event=>{
 
 document.getElementById('registerForm').addEventListener('submit',async event=>{
  event.preventDefault();
+const form=event.currentTarget;
  const button=event.currentTarget.querySelector('button[type="submit"]');
  const originalText=button.textContent;
  button.disabled=true;
@@ -393,7 +395,7 @@ document.getElementById('registerForm').addEventListener('submit',async event=>{
    }}
   });
   if(error)throw error;
-  event.currentTarget.reset();
+  form.reset();
   if(data.session){
    authNote.textContent='Account created successfully. Your account is connected. Member dashboard setup is the next step.';
   }else{
