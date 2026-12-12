@@ -272,12 +272,23 @@ footer{background:#041334;color:white;padding:35px 0 20px}
 <input id="masterPromoCode" type="text" placeholder="Enter master promo code" required>
 <p id="promoStatus" style="font-size:13px;margin-top:5px;"></p>
 
-<label for="joiningPurpose">Joining Purpose</label>
-<select id="joiningPurpose" required>
- <option value="">Select your purpose</option>
- <option value="affiliate">Affiliate</option>
- <option value="study">Study</option>
-</select>
+<label>Choose Joining Purpose</label>
+
+<input type="hidden" id="joiningPurpose" value="">
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 18px;">
+ <button type="button" id="affiliateChoice"
+ style="background:white;color:#2563eb;border:2px solid #2563eb;border-radius:12px;padding:18px 8px;font-size:16px;font-weight:600;"
+ onclick="selectJoiningPurpose('affiliate')">
+ Affiliate
+ </button>
+
+ <button type="button" id="studyChoice"
+ style="background:white;color:#2563eb;border:2px solid #2563eb;border-radius:12px;padding:18px 8px;font-size:16px;font-weight:600;"
+ onclick="selectJoiningPurpose('study')">
+ Study
+ </button>
+</div>
     <button class="btn btn-blue auth-submit" type="submit">Register</button>
    </form>
   </div>
@@ -343,6 +354,21 @@ async function validatePromoCode(){
 }
 
 promoInput.addEventListener('blur',validatePromoCode);
+
+function selectJoiningPurpose(purpose){
+ const input=document.getElementById('joiningPurpose');
+ const affiliate=document.getElementById('affiliateChoice');
+ const study=document.getElementById('studyChoice');
+
+ input.value=purpose;
+
+ affiliate.style.background=purpose==='affiliate'?'#2563eb':'white';
+ affiliate.style.color=purpose==='affiliate'?'white':'#2563eb';
+
+ study.style.background=purpose==='study'?'#2563eb':'white';
+ study.style.color=purpose==='study'?'white':'#2563eb';
+}
+
 const menuButton=document.getElementById('menuButton');
 const mobileMenu=document.getElementById('mobileMenu');
 const homePage=document.getElementById('homePage');
