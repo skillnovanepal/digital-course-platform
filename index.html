@@ -268,7 +268,16 @@ footer{background:#041334;color:white;padding:35px 0 20px}
     <label for="mobileNumber">Mobile Number</label><input id="mobileNumber" type="tel" placeholder="Enter your mobile number" required>
     <label for="registerEmail">Email Address</label><input id="registerEmail" type="email" placeholder="Enter your email address" required>
     <label for="registerPassword">Password</label><input id="registerPassword" type="password" minlength="8" placeholder="Create a password (8+ characters)" required>
-    <label for="masterPromoCode">Master Promo Code</label><input id="masterPromoCode" type="text" placeholder="Enter master promo code" required>
+    <label for="masterPromoCode">Master Promo Code</label>
+<input id="masterPromoCode" type="text" placeholder="Enter master promo code" required>
+<p id="promoStatus" style="font-size:13px;margin-top:5px;"></p>
+
+<label for="joiningPurpose">Joining Purpose</label>
+<select id="joiningPurpose" required>
+ <option value="">Select your purpose</option>
+ <option value="affiliate">Affiliate</option>
+ <option value="study">Study</option>
+</select>
     <button class="btn btn-blue auth-submit" type="submit">Register</button>
    </form>
   </div>
@@ -290,7 +299,50 @@ footer{background:#041334;color:white;padding:35px 0 20px}
 const SUPABASE_URL='https://gnkmzvzabgsiubgbaral.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_tOembmrxDNsr1fKbIydOaw_5_tcq1Y0';
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const promoInput=document.getElementById('masterPromoCode');
+const promoStatus=document.getElementById('promoStatus');
 
+async function validatePromoCode(){
+ const code=promoInput.value.trim().toUpperCase();
+
+ if(!code){
+  promoStatus.textContent='Please enter a promo code.';
+  promoStatus.style.color='red';
+  return false;
+ }
+
+ promoStatus.textContent='Checking promo code...';
+ promoStatus.style.color='#63718b';
+
+ try{
+  const {data,error}=await supabaseClient.rpc(
+   'validate_signup_promo_code',
+   {p_code:code}
+  );
+
+  if(error) throw error;
+
+  const result=Array.isArray(data)?data[0]:data;
+
+  if(result && result.is_valid){
+   promoStatus.textContent='Valid code — '+result.display_name;
+   promoStatus.style.color='green';
+   return true;
+  }
+
+  promoStatus.textContent='Invalid promo code.';
+  promoStatus.style.color='red';
+  return false;
+
+ }catch(error){
+  console.error('Promo validation error:',error);
+  promoStatus.textContent='Could not verify code. Please try again.';
+  promoStatus.style.color='red';
+  return false;
+ }
+}
+
+promoInput.addEventListener('blur',validatePromoCode);
 const menuButton=document.getElementById('menuButton');
 const mobileMenu=document.getElementById('mobileMenu');
 const homePage=document.getElementById('homePage');
