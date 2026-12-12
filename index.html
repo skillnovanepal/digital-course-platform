@@ -445,7 +445,7 @@ const form=event.currentTarget;
    password:document.getElementById('loginPassword').value
   });
   if(error)throw error;
-  authNote.textContent='Login successful. Your secure account is connected. Member dashboard setup is the next step.';
+  window.location.href='dashboard.html';
   form.reset();
  }catch(error){
   authNote.textContent=error.message||'Login failed. Please check your email and password.';
