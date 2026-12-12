@@ -25,108 +25,87 @@ color:var(--ink);
 line-height:1.6;
 }
 header{
-background:var(--navy);
+background:linear-gradient(120deg,#071b49,#1759e8);
 color:white;
-padding:20px 16px;
+padding:25px 16px;
 }
-.wrap{
-width:min(1000px,92%);
-margin:auto;
-}
-.brand{
-font-size:23px;
-font-weight:800;
-margin:0;
-}
-.tagline{
-color:#d4def4;
-margin:3px 0 0;
-}
-main{padding:40px 0 60px}
-.plan{
-max-width:650px;
-margin:auto;
-background:white;
-border-radius:18px;
-padding:30px 24px;
-box-shadow:0 10px 35px #071b4912;
+.wrap{width:min(1000px,92%);margin:auto}
+.brand{font-size:24px;font-weight:800;margin:0}
+.tagline{color:#d4def4;margin:3px 0 0}
+main{padding:30px 0 55px}
+.hero{
+background:linear-gradient(135deg,#102d70,#2673ed);
+color:white;
+padding:35px 22px;
+border-radius:20px;
 text-align:center;
+box-shadow:0 12px 30px #071b4920;
 }
-.label{
+.hero-label{
 display:inline-block;
-background:#eaf0ff;
-color:var(--blue);
-padding:6px 16px;
+background:#ffffff25;
+padding:6px 15px;
 border-radius:30px;
+font-size:12px;
 font-weight:700;
-font-size:13px;
 }
-h1{
-color:var(--navy);
-font-size:32px;
-margin:15px 0 5px;
-}
-.description{
-color:var(--muted);
-margin:0 0 22px;
-}
-.price{
-font-size:38px;
-font-weight:800;
-color:var(--navy);
-margin:10px 0 0;
-}
+.hero h1{font-size:34px;margin:14px 0 5px}
+.hero p{margin:0;color:#e3ebff}
+.price{font-size:35px;font-weight:800;margin-top:18px}
 .old-price{
-color:#8993a5;
+font-size:17px;
 text-decoration:line-through;
-font-size:18px;
+color:#d4def4;
 margin-left:8px;
 }
-.vat{
-color:#16834a;
-font-size:13px;
-margin:5px 0 24px;
-}
-.divider{
-height:1px;
-background:#e8edf6;
-margin:22px 0;
-}
-h2{
+.vat{font-size:13px;color:#d8ffe7;margin:3px 0 0}
+.section-title{
+font-size:24px;
 color:var(--navy);
-font-size:21px;
-text-align:left;
+margin:35px 0 16px;
 }
-.course-list{
-list-style:none;
-padding:0;
-margin:15px 0;
-text-align:left;
+.course-grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:15px;
 }
-.course-list li{
-padding:13px 12px;
-margin:9px 0;
-background:#f5f7fc;
-border-radius:9px;
-font-weight:600;
+.course-card{
+background:white;
+border-radius:15px;
+padding:20px 15px;
+box-shadow:0 5px 20px #071b490d;
+border:1px solid #e8edf6;
 }
-.check{
-color:#16834a;
-font-weight:800;
-margin-right:9px;
+.course-icon{
+width:48px;height:48px;
+display:grid;place-items:center;
+border-radius:13px;
+background:#eaf0ff;
+font-size:25px;
+margin-bottom:12px;
 }
+.course-card h3{font-size:16px;color:var(--navy);margin:0 0 6px}
+.course-card p{font-size:13px;color:var(--muted);margin:0}
+.benefits{
+background:white;
+border-radius:15px;
+padding:20px;
+box-shadow:0 5px 20px #071b490d;
+}
+.benefits p{margin:9px 0;font-size:14px}
+.check{color:#16834a;font-weight:800;margin-right:8px}
 .note{
 background:#fff8e5;
 border:1px solid #ffe4a1;
-border-radius:10px;
-padding:14px;
-text-align:left;
-font-size:14px;
+border-radius:12px;
+padding:15px;
+font-size:13px;
 margin-top:22px;
 }
 .back{
-display:inline-block;
-margin-top:25px;
+display:block;
+width:fit-content;
+margin:28px auto 0;
 background:var(--blue);
 color:white;
 text-decoration:none;
@@ -140,6 +119,13 @@ color:#d4def4;
 text-align:center;
 padding:22px 12px;
 font-size:13px;
+}
+@media(max-width:420px){
+.hero h1{font-size:29px}
+.price{font-size:31px}
+.course-grid{gap:10px}
+.course-card{padding:15px 12px}
+.course-card h3{font-size:14px}
 }
 </style>
 </head>
@@ -155,50 +141,54 @@ font-size:13px;
 
 <main class="wrap">
 
-<section class="plan">
-
-<span class="label">STARTER MEMBERSHIP</span>
-
+<section class="hero">
+<span class="hero-label">STARTER MEMBERSHIP</span>
 <h1>Short Plan</h1>
-<p class="description">
-Start your learning journey and build essential skills.
-</p>
-
+<p>Start your learning journey and build essential skills.</p>
 <div class="price">
-NPR 699
-<span class="old-price">NPR 999</span>
+NPR 699 <span class="old-price">NPR 999</span>
+</div>
+<p class="vat">✓ 13% VAT included in the displayed price</p>
+</section>
+
+<h2 class="section-title">Courses Included</h2>
+
+<section class="course-grid">
+
+<div class="course-card">
+<div class="course-icon">🗣️</div>
+<h3>Communication Skills</h3>
+<p>Improve your communication and speaking confidence.</p>
 </div>
 
-<p class="vat">13% VAT included in the displayed price</p>
+<div class="course-card">
+<div class="course-icon">📈</div>
+<h3>Affiliate Marketing</h3>
+<p>Understand affiliate marketing and its basic concepts.</p>
+</div>
 
-<div class="divider"></div>
+<div class="course-card">
+<div class="course-icon">🌟</div>
+<h3>Personality Development</h3>
+<p>Build confidence and develop your personality.</p>
+</div>
 
-<h2>Courses Included</h2>
+</section>
 
-<ul class="course-list">
-<li><span class="check">✓</span>Communication Skills</li>
-<li><span class="check">✓</span>Affiliate Marketing</li>
-<li><span class="check">✓</span>Personality Development</li>
-</ul>
+<h2 class="section-title">What You Get</h2>
 
-<div class="divider"></div>
-
-<h2>What You Get</h2>
-
-<ul class="course-list">
-<li><span class="check">✓</span>Access to included learning materials</li>
-<li><span class="check">✓</span>Learn at your own pace</li>
-<li><span class="check">✓</span>Member account access</li>
-<li><span class="check">✓</span>Support through available official channels</li>
-</ul>
+<section class="benefits">
+<p><span class="check">✓</span>Access to included learning materials</p>
+<p><span class="check">✓</span>Learn at your own pace</p>
+<p><span class="check">✓</span>Member account access</p>
+<p><span class="check">✓</span>Support through available official channels</p>
+</section>
 
 <div class="note">
 <strong>Important:</strong> Course access and membership features are subject to the applicable membership rules, Terms & Conditions, and Refund Policy.
 </div>
 
 <a class="back" href="index.html#plans">← Back to All Plans</a>
-
-</section>
 
 </main>
 
