@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skill Nova Nepal - Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#172033}
+header{background:#fff;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e5e7eb}
+.brand{font-size:20px;font-weight:bold;color:#2457d6}
+.menu-btn{font-size:25px;border:0;background:none;cursor:pointer}
+.layout{display:flex;min-height:calc(100vh - 60px)}
+.sidebar{width:245px;background:#fff;padding:18px;border-right:1px solid #e5e7eb}
+.sidebar button{display:block;width:100%;text-align:left;padding:13px;border:0;border-radius:8px;background:none;font-size:15px;margin-bottom:5px;cursor:pointer;color:#344054}
+.sidebar button.active,.sidebar button:hover{background:#eaf0ff;color:#2457d6}
+main{flex:1;padding:25px;min-width:0}
+.page{display:none}
+.page.active{display:block}
+h2{margin-top:0}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:18px;margin-bottom:18px}
+.profile-grid,.income-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.income-card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:18px}
+.income-card p{color:#667085;font-size:13px;margin:0 0 12px}
+.income-card strong{font-size:22px}
+.course-card{background:#fff;border:1px solid #e5e7eb;padding:18px;border-radius:12px;margin-bottom:12px}
+.
+.copy-btn{
+ width:32px;
+ height:32px;
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ background:#2457d6;
+ color:white;
+ border:0;
+ border-radius:50%;
+ padding:0;
+ margin-left:8px;
+ cursor:pointer;
+ vertical-align:middle;
+}
+@media(max-width:700px){
+ .layout{display:block}
+ .sidebar{display:none;width:100%;border:0}
+ .sidebar.open{display:block}
+ main{padding:16px}
+ .profile-grid,.income-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="brand">Skill Nova Nepal</div>
+ <button class="menu-btn" onclick="toggleMenu()">☰</button>
+</header>
+
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+ <button class="active" onclick="showPage('courses',this)">My Courses</button>
+ <button onclick="showPage('affiliate',this)">Affiliate Dashboard</button>
+ <button onclick="showPage('profile',this)">Profile</button>
+ <button onclick="showPage('kyc',this)">KYC</button>
+ <button onclick="showPage('bank',this)">Bank Details</button>
+ <button onclick="showPage('plan',this)">Plan</button>
+ <button onclick="showPage('link',this)">Affiliate Link</button>
+ <button onclick="showPage('payouts',this)">Payouts</button>
+ <button onclick="showPage('withdrawal',this)">Withdrawal Request</button>
+ <button onclick="showPage('affiliates',this)">My Affiliates</button>
+ <button onclick="showPage('traffic',this)">Traffic</button>
+ <button onclick="showPage('marketing',this)">Marketing Material</button>
+ <button onclick="showPage('social',this)">Social Media Handles</button>
+ <button onclick="showPage('webinar',this)">Upcoming Webinar</button>
+ <button onclick="logout()">Logout</button>
+</aside>
+
+<main>
+<section class="page active" id="courses">
+ <h2>My Courses</h2>
+ <p>Welcome to your learning area.</p>
+ <div class="course-card">
+  <h3>Your Course Videos</h3>
+  <p>Your purchased course videos and lessons will appear here.</p>
+ </div>
+</section>
+
+<section class="page" id="affiliate">
+ <h2>Affiliate Dashboard</h2>
+ <div class="card">
+  <h3>Member Profile</h3>
+  <div class="profile-grid">
+   <div><p>Full Name</p><strong id="memberName">Loading...</strong></div>
+   <div><p>Plan</p><strong id="memberPlan">Loading...</strong></div>
+   <div>
+ <p>ID</p>
+ <strong id="memberId">Loading...</strong>
+ <button class="copy-btn" onclick="copyMemberId()" title="Copy ID" aria-label="Copy ID">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+   <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+   <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path>
+  </svg>
+ </button>
+</div>
+  </div>
+ </div>
+ <h3>Income Overview</h3>
+ <div class="income-grid">
+  <div class="income-card"><p>Today's Income</p><strong>NPR 0</strong></div>
+  <div class="income-card"><p>Last 7 Days Income</p><strong>NPR 0</strong></div>
+  <div class="income-card"><p>Last 30 Days Income</p><strong>NPR 0</strong></div>
+  <div class="income-card"><p>All-Time Income</p><strong>NPR 0</strong></div>
+ </div>
+</section>
+
+<section class="page" id="profile"><h2>Profile</h2><div class="card">Member profile details will appear here.</div></section>
+<section class="page" id="kyc"><h2>KYC</h2><div class="card">KYC verification details will appear here.</div></section>
+<section class="page" id="bank"><h2>Bank Details</h2><div class="card">Bank account details will appear here.</div></section>
+<section class="page" id="plan"><h2>Plan</h2><div class="card">Your active plan details will appear here.</div></section>
+<section class="page" id="link"><h2>Affiliate Link</h2><div class="card">Your personal affiliate link will appear here.</div></section>
+<section class="page" id="payouts"><h2>Payouts</h2><div class="card">Your payout history will appear here.</div></section>
+<section class="page" id="withdrawal"><h2>Withdrawal Request</h2><div class="card">Withdrawal request form will appear here.</div></section>
+<section class="page" id="affiliates"><h2>My Affiliates</h2><div class="card">Your direct affiliates will appear here.</div></section>
+<section class="page" id="traffic"><h2>Traffic</h2><div class="card">Affiliate traffic details will appear here.</div></section>
+<section class="page" id="marketing"><h2>Marketing Material</h2><div class="card">Marketing resources will appear here.</div></section>
+<section class="page" id="social"><h2>Social Media Handles</h2><div class="card">Social media details will appear here.</div></section>
+<section class="page" id="webinar"><h2>Upcoming Webinar</h2><div class="card">Upcoming webinar details will appear here.</div></section>
+</main>
+</div>
+
+<script>
+
+const SUPABASE_URL='https://gnkmzvzabgsiubgbaral.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_tOembmrxDNsr1fKbIydOaw_5_tcq1Y0';
+
+const supabaseClient=window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_PUBLISHABLE_KEY
+);
+
+async function loadMemberData(){
+ const {data:{session},error:sessionError}=await supabaseClient.auth.getSession();
+
+ if(sessionError || !session){
+  window.location.href='index.html';
+  return;
+ }
+
+ const {data,error}=await supabaseClient
+  .from('profiles')
+  .select('full_name,member_id')
+  .eq('id',session.user.id)
+  .single();
+
+ if(error){
+  console.error('Profile loading error:',error);
+  document.getElementById('memberName').textContent='Unable to load';
+  document.getElementById('memberId').textContent='Unable to load';
+  return;
+ }
+
+ document.getElementById('memberName').textContent=data.full_name || 'Member';
+ document.getElementById('memberId').textContent=data.member_id || 'Not assigned';
+ document.getElementById('memberPlan').textContent='Not assigned';
+}
+
+loadMemberData();
+
+function toggleMenu(){
+ document.getElementById('sidebar').classList.toggle('open');
+}
+function showPage(page,button){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(page).classList.add('active');
+ document.querySelectorAll('.sidebar button').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+ if(window.innerWidth<=700){
+  document.getElementById('sidebar').classList.remove('open');
+ }
+}
+function copyMemberId(){
+ const id=document.getElementById('memberId').textContent;
+ if(id && id!=='Loading...'){
+  navigator.clipboard.writeText(id);
+  alert('Member ID copied');
+ }else{
+  alert('Member ID is not loaded yet.');
+ }
+}
+async function logout(){
+ const {error}=await supabaseClient.auth.signOut();
+
+ if(error){
+  alert('Logout failed. Please try again.');
+  return;
+ }
+
+ window.location.href='index.html';
+}
+</script>
+</body>
+</html>
