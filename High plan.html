@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -22,24 +21,18 @@ background:var(--light);
 color:var(--ink);
 line-height:1.6;
 }
-header{
-background:var(--navy);
-color:white;
-padding:20px 16px;
-}
-.wrap{width:min(1000px,92%);margin:auto}
+header{background:var(--navy);color:white;padding:20px 16px}
+.wrap{width:min(1100px,92%);margin:auto}
 .brand{font-size:23px;font-weight:800;margin:0}
 .tagline{color:#d4def4;margin:3px 0 0}
 main{padding:40px 0 60px}
 .plan{
-max-width:650px;
-margin:auto;
 background:white;
 border-radius:18px;
 padding:30px 24px;
 box-shadow:0 10px 35px #071b4912;
-text-align:center;
 }
+.hero{text-align:center}
 .label{
 display:inline-block;
 background:#fff3d6;
@@ -50,15 +43,63 @@ font-weight:700;
 font-size:13px;
 }
 h1{color:var(--navy);font-size:32px;margin:15px 0 5px}
-.description{color:var(--muted);margin:0 0 22px}
+.description{color:var(--muted);margin:0 0 15px}
 .price{font-size:38px;font-weight:800;color:var(--navy);margin:10px 0 0}
 .vat{color:#16834a;font-size:13px;margin:5px 0 24px}
-.divider{height:1px;background:#e8edf6;margin:22px 0}
-h2{color:var(--navy);font-size:21px;text-align:left}
-.course-list{list-style:none;padding:0;margin:15px 0;text-align:left}
-.course-list li{
-padding:13px 12px;
-margin:9px 0;
+.divider{height:1px;background:#e8edf6;margin:25px 0}
+h2{color:var(--navy);font-size:22px}
+.course-grid{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:22px;
+margin-top:20px;
+}
+.course-card{
+border:1px solid #e8edf6;
+border-radius:14px;
+overflow:hidden;
+background:white;
+box-shadow:0 5px 18px #071b490d;
+}
+.course-image{position:relative;margin-bottom:38px}
+.course-card img{
+width:100%;
+height:200px;
+object-fit:cover;
+display:block;
+}
+.course-play{
+position:absolute;
+left:50%;
+bottom:-30px;
+transform:translateX(-50%);
+width:72px;
+height:72px;
+border-radius:50%;
+background:white;
+display:flex;
+align-items:center;
+justify-content:center;
+box-shadow:0 5px 18px #0002;
+}
+.course-play span{font-size:34px;color:#071b49;margin-left:5px}
+.course-info{padding:12px 16px 20px;text-align:center}
+.course-tag{
+display:inline-block;
+background:#eaf0ff;
+color:#1759e8;
+padding:4px 10px;
+border-radius:20px;
+font-size:11px;
+font-weight:700;
+margin-bottom:8px;
+}
+.course-info h3{color:var(--navy);font-size:17px;margin:3px 0 7px}
+.course-info p{font-size:13px;color:var(--muted);margin:0}
+.feature-list{list-style:none;padding:0;margin:15px 0}
+.feature-list li{
+padding:12px;
+margin:8px 0;
 background:#f5f7fc;
 border-radius:9px;
 font-weight:600;
@@ -69,7 +110,6 @@ background:#fff8e5;
 border:1px solid #ffe4a1;
 border-radius:10px;
 padding:14px;
-text-align:left;
 font-size:14px;
 margin-top:22px;
 }
@@ -90,10 +130,20 @@ text-align:center;
 padding:22px 12px;
 font-size:13px;
 }
+@media(max-width:760px){
+.course-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.course-card img{height:165px}
+.course-info{padding:12px 10px 18px}
+}
+@media(max-width:480px){
+.plan{padding:24px 14px}
+.course-grid{grid-template-columns:1fr}
+.course-card img{height:200px}
+h1{font-size:28px}
+}
 </style>
 </head>
 <body>
-
 <header>
 <div class="wrap">
 <p class="brand">Skill Nova Nepal</p>
@@ -103,33 +153,156 @@ font-size:13px;
 
 <main class="wrap">
 <section class="plan">
-
+<div class="hero">
 <span class="label">PREMIUM MEMBERSHIP</span>
-
 <h1>High Plan</h1>
-<p class="description">
-Explore learning opportunities and develop your skills.
-</p>
-
+<p class="description">Explore learning opportunities and develop your skills.</p>
 <div class="price">NPR 5,899</div>
 <p class="vat">13% VAT included in the displayed price</p>
+</div>
 
 <div class="divider"></div>
-
 <h2>Courses Included</h2>
-<ul class="course-list">
-<li><span class="check">✓</span>Communication Skills</li>
-<li><span class="check">✓</span>Affiliate Marketing</li>
-<li><span class="check">✓</span>Personality Development</li>
-<li><span class="check">✓</span>CapCut</li>
-<li><span class="check">✓</span>Canva Design Mastery</li>
-<li><span class="check">✓</span>Professional Video Editing</li>
-</ul>
+
+<div class="course-grid">
+
+<div class="course-card">
+<div class="course-image">
+<img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=800" alt="Communication Skills">
+<div class="course-play"><span>▶</span></div>
+</div>
+<div class="course-info">
+<span class="course-tag">PERSONAL GROWTH</span>
+<h3>Communication Skills</h3>
+<p>Improve speaking, listening and everyday communication.</p>
+</div>
+</div>
+
+<div class="course-card">
+<div class="course-image">
+<img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800" alt="Affiliate Marketing">
+<div class="course-play"><span>▶</span></div>
+</div>
+<div class="course-info">
+<span class="course-tag">ONLINE BUSINESS</span>
+<h3>Affiliate Marketing</h3>
+<p>Learn the fundamentals of affiliate marketing.</p>
+</div>
+</div>
+
+<div class="course-card">
+<div class="course-image">
+<img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=800" alt="Personality Development">
+<div class="course-play"><span>▶</span></div>
+</div>
+<div class="course-info">
+<span class="course-tag">SELF DEVELOPMENT</span>
+<h3>Personality Development</h3>
+<p>Build confidence and develop your personality.</p>
+</div>
+</div>
+
+<div class="course-card">
+<div class="course-image">
+<img src="https://images.unsplash.com/photo-1611162616475-46b635cb6868?w=800" alt="CapCut">
+<div class="course-play"><span>▶</span></div>
+</div>
+<div class="course-info">
+<span class="course-tag">VIDEO EDITING</span>
+<h3>CapCut</h3>
+<p>Learn mobile video editing and creative effects.</p>
+</div>
+</div>
+
+<div class="course-card">
+<div class="course-image">
+<img src="https://images.unsplash.com/photo-1545235617-9465d2a55698?w=800" alt="Canva Design Mastery">
+<div class="course-play"><span>▶</span></div>
+</div>
+<div class="course-info">
+<span class="course-tag">GRAPHIC DESIGN</span>
+<h3>Canva Design Mastery</h3>
+<p>Create attractive graphics and social media designs.</p>
+</div>
+</div>
+
+<div class="course-card">
+<div class="course-image">
+<img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=800" alt="Professional Video Editing">
+<div class="course-play"><span>▶</span></div>
+</div>
+<div class="course-info">
+<span class="course-tag">CREATIVE SKILLS</span>
+<h3>Professional Video Editing</h3>
+<p>Develop video editing skills from basic to advanced.</p>
+</div>
+</div>
+
+<div class="course-card">
+<div class="course-image">
+<img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800" alt="AI Tools">
+<div class="course-play"><span>▶</span></div>
+</div>
+<div class="course-info">
+<span class="course-tag">ARTIFICIAL INTELLIGENCE</span>
+<h3>AI Tools</h3>
+<p>Discover AI tools for learning and productivity.</p>
+</div>
+</div>
+
+<div class="course-card">
+<div class="course-image">
+<img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800" alt="Daraz Affiliate">
+<div class="course-play"><span>▶</span></div>
+</div>
+<div class="course-info">
+<span class="course-tag">E-COMMERCE</span>
+<h3>Daraz Affiliate</h3>
+<p>Understand product promotion and affiliate basics.</p>
+</div>
+</div>
+
+<div class="course-card">
+<div class="course-image">
+<img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800" alt="Live Classes and Support">
+<div class="course-play"><span>▶</span></div>
+</div>
+<div class="course-info">
+<span class="course-tag">LEARNING SUPPORT</span>
+<h3>Live Classes & Support</h3>
+<p>Learn through live sessions and available support.</p>
+</div>
+</div>
+
+<div class="course-card">
+<div class="course-image">
+<img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800" alt="MeroShare">
+<div class="course-play"><span>▶</span></div>
+</div>
+<div class="course-info">
+<span class="course-tag">FINANCIAL LEARNING</span>
+<h3>MeroShare</h3>
+<p>Understand the basics of using MeroShare services.</p>
+</div>
+</div>
+
+<div class="course-card">
+<div class="course-image">
+<img src="https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?w=800" alt="YouTube Mastery">
+<div class="course-play"><span>▶</span></div>
+</div>
+<div class="course-info">
+<span class="course-tag">CONTENT CREATION</span>
+<h3>YouTube Mastery</h3>
+<p>Learn channel setup, content planning and audience growth.</p>
+</div>
+</div>
+
+</div>
 
 <div class="divider"></div>
-
 <h2>Membership Features</h2>
-<ul class="course-list">
+<ul class="feature-list">
 <li><span class="check">✓</span>Access to included learning materials</li>
 <li><span class="check">✓</span>Learn at your own pace</li>
 <li><span class="check">✓</span>Member account access</li>
@@ -137,22 +310,20 @@ Explore learning opportunities and develop your skills.
 </ul>
 
 <div class="note">
-<strong>Important:</strong> The final course list and membership benefits must be confirmed before this plan is offered for purchase. Access is subject to our Terms & Conditions and Refund Policy.
+<strong>Important:</strong> Course images and Play buttons are visual previews only. Course videos remain locked until the plan is purchased and access is enabled. Membership is subject to our Terms & Conditions and Refund Policy.
 </div>
 
+<div style="text-align:center">
 <a class="back" href="index.html#plans">← Back to All Plans</a>
-
+</div>
 </section>
 </main>
 
 <footer>
 © <span id="year"></span> Skill Nova Nepal | All Rights Reserved.
 </footer>
-
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
 </script>
-
 </body>
 </html>
-
