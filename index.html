@@ -575,14 +575,25 @@ function openLogin(){
  authNote.textContent='Preview only: secure login is not connected yet. Details are not saved.';
  window.scrollTo({top:0,behavior:'smooth'});
 }
+const planPrices = {
+ 'Short Plan':'699',
+ 'Medium Plan':'1,899',
+ 'Large Plan':'2,899',
+ 'High Plan':'5,899'
+};
+
 function openRegister(plan){
  closeMenu();
  homePage.style.display='none';
  authScreen.style.display='block';
  loginPanel.hidden=true;
  registerPanel.hidden=false;
- document.getElementById('selectedPlanText').textContent=plan;
- authNote.textContent='Preview only: registration is not connected yet. Details are not saved.';
+
+ const price = planPrices[plan];
+ document.getElementById('selectedPlanText').textContent =
+  price ? `Selected Plan: ${plan} — NPR ${price} (13% VAT included)` : plan;
+
+ authNote.textContent='';
  window.scrollTo({top:0,behavior:'smooth'});
 }
 function goHome(event){
@@ -694,6 +705,11 @@ document.getElementById('registerForm').addEventListener('submit',async event=>{
   button.textContent=originalText;
  }
 });
+ const requestedPlan = new URLSearchParams(window.location.search).get('plan');
+
+if(requestedPlan && Object.prototype.hasOwnProperty.call(planPrices, requestedPlan)){
+ openRegister(requestedPlan);
+}
 document.getElementById('year').textContent=new Date().getFullYear();
 
 </script>
