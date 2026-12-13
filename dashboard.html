@@ -87,6 +87,45 @@ h2{margin-top:0}
 .income-card p{color:#667085;font-size:13px;margin:0 0 12px}
 .income-card strong{font-size:22px}
  
+ 
+.income-chart-card{
+ background:#fff;
+ border:1px solid #e5e7eb;
+ border-radius:12px;
+ padding:18px;
+ margin-top:18px;
+}
+
+.income-chart-card h3{
+ margin:0 0 8px;
+ font-size:18px;
+}
+
+.chart-empty{
+ min-height:180px;
+ border:1px dashed #cbd5e1;
+ border-radius:10px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ padding:20px;
+ margin-top:14px;
+ color:#667085;
+}
+
+.chart-empty .chart-icon{
+ font-size:34px;
+ margin-bottom:10px;
+}
+
+.chart-empty p{
+ margin:0;
+ font-size:14px;
+ line-height:1.6;
+}
+ 
 .member-profile{
  display:flex;
  align-items:center;
@@ -539,6 +578,18 @@ box-shadow:0 3px 8px rgba(36,87,214,0.25);
   <div class="income-card"><p>Last 30 Days Income</p><strong>NPR 0</strong></div>
   <div class="income-card"><p>All-Time Income</p><strong>NPR 0</strong></div>
  </div>
+ 
+<div class="income-chart-card">
+ <h3>Income Activity</h3>
+ <p>Track your affiliate income over time.</p>
+
+ <div class="chart-empty">
+  <div class="chart-icon">📊</div>
+  <strong>No income data yet</strong>
+  <p>Your income graph will appear here after successful affiliate sales.</p>
+ </div>
+</div>
+ 
 </section>
 
 <section class="page" id="profile"><h2>Profile</h2><div class="card">Member profile details will appear here.</div></section>
