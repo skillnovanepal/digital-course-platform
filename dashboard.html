@@ -242,8 +242,16 @@ h2{margin-top:0}
  padding:12px;
  text-align:center;
  box-shadow:0 3px 10px rgba(0,0,0,0.05);
+ transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
 }
-
+.course-card-item:hover{
+ .course-card-item:active{
+ transform:scale(0.98);
+ }
+ transform:translateY(-4px);
+ box-shadow:0 8px 20px rgba(36,87,214,0.15);
+ border-color:#2457d6;
+ }
 .course-thumbnail{
  aspect-ratio:16/9;
  background:linear-gradient(135deg,#dceaff,#edf2ff);
@@ -253,16 +261,33 @@ h2{margin-top:0}
  justify-content:center;
  margin-bottom:10px;
 }
+.course-thumbnail{
+ flex-direction:column;
+ gap:8px;
+}
 
+.course-logo{
+ font-size:42px;
+ width:64px;
+ height:64px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:#fff;
+ border-radius:16px;
+ box-shadow:0 3px 10px rgba(36,87,214,0.12);
+}
 .course-play-btn{
- width:48px;
- height:48px;
+ width:36px;
+ height:36px;
  border:0;
  border-radius:50%;
  background:#2457d6;
  color:#fff;
- font-size:22px;
+ font-size:17px;
  cursor:pointer;
+ margin-top:4px;
+box-shadow:0 3px 8px rgba(36,87,214,0.25);
 }
 
 .course-card-item h3{
@@ -442,17 +467,17 @@ async function loadMemberData(){
  document.getElementById('memberPlan').textContent='Not assigned';
 }
 const courseCatalog = [
- {name:'Communication Skills',plan:'Short',count:15},
- {name:'Affiliate Marketing',plan:'Short',count:5},
- {name:'Personality Development',plan:'Short',count:0},
- {name:'CapCut',plan:'Medium',count:0},
- {name:'Canva Design Mastery',plan:'Medium',count:0},
- {name:'Professional Video Editing',plan:'Medium',count:0},
- {name:'AI Tools',plan:'Large',count:0},
- {name:'Daraz Affiliate',plan:'Large',count:0},
- {name:'Live Classes & Support',plan:'Large',count:0},
- {name:'MeroShare',plan:'High',count:0},
- {name:'YouTube Mastery',plan:'High',count:0}
+ {name:'Communication Skills',plan:'Short',count:15,icon:'💬'},
+ {name:'Affiliate Marketing',plan:'Short',count:5,icon:'🔗'},
+ {name:'Personality Development',plan:'Short',count:0,icon:'🌟'},
+ {name:'CapCut',plan:'Medium',count:0,icon:'✂️'},
+ {name:'Canva Design Mastery',plan:'Medium',count:0,icon:'🎨'},
+ {name:'Professional Video Editing',plan:'Medium',count:0,icon:'🎬'},
+ {name:'AI Tools',plan:'Large',count:0,icon:'🤖'},
+ {name:'Daraz Affiliate',plan:'Large',count:0,icon:'🛍️'},
+ {name:'Live Classes & Support',plan:'Large',count:0,icon:'🎓'},
+ {name:'MeroShare',plan:'High',count:0,icon:'📈'},
+ {name:'YouTube Mastery',plan:'High',count:0,icon:'▶️'}
 ];
 
 let currentCourse = null;
@@ -469,11 +494,17 @@ function renderCourseCards(){
 
   const thumbnail=document.createElement('div');
   thumbnail.className='course-thumbnail';
-
+  const logo=document.createElement('div');
+  logo.className='course-logo';
+  logo.textContent=course.icon;
+  thumbnail.appendChild(logo);
   const play=document.createElement('button');
   play.className='course-play-btn';
   play.textContent='▶';
-  play.onclick=()=>openCourse(course);
+  play.onclick=(event)=>{
+ event.stopPropagation();
+ openCourse(course);
+};
 
   thumbnail.appendChild(play);
 
