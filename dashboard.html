@@ -468,7 +468,117 @@ box-shadow:0 3px 8px rgba(36,87,214,0.25);
  .course-card-item h3{
   font-size:13px;
  }
+}/* Affiliate Dashboard Final Design */
+
+.affiliate-member-card{
+ background:linear-gradient(110deg,#24517F 0%,#3278B8 65%,#4A91CA 100%);
+ border:0;
+ border-radius:16px;
+ padding:20px;
+ margin-bottom:18px;
+ color:#fff;
 }
+
+.affiliate-member-card .member-profile{
+ display:flex;
+ align-items:center;
+ gap:16px;
+}
+
+.affiliate-member-card .member-avatar{
+ background:#fff;
+ color:#24517F;
+ border:0;
+ width:68px;
+ height:68px;
+ min-width:68px;
+ border-radius:50%;
+}
+
+.affiliate-member-card .member-details{
+ display:flex;
+ flex-direction:column;
+ gap:10px;
+}
+
+.affiliate-member-card .member-details p{
+ color:#DCEBFA;
+ margin:0 0 4px;
+ font-size:12px;
+}
+
+.affiliate-member-card .member-details strong{
+ color:#fff;
+ font-size:17px;
+}
+
+.member-plan-badge{
+ display:inline-block;
+ width:fit-content;
+ padding:4px 9px;
+ border-radius:5px;
+ background:linear-gradient(100deg,#D62828,#F4B400);
+ color:#fff;
+ font-size:11px;
+ font-weight:bold;
+}
+
+.affiliate-member-card .copy-btn{
+ background:rgba(255,255,255,.2);
+ color:#fff;
+}
+
+#affiliate .income-grid{
+ display:grid;
+ grid-template-columns:1fr;
+ gap:12px;
+}
+
+#affiliate .income-card{
+ display:flex;
+ align-items:center;
+ gap:14px;
+ border:0;
+ border-radius:14px;
+ padding:18px;
+ color:#fff;
+ min-height:88px;
+}
+
+#affiliate .income-card:nth-child(1){
+ background:linear-gradient(250deg,#8F4F5A 0%,#B76E79 65%,#CC929A 100%);
+}
+
+#affiliate .income-card:nth-child(2){
+ background:linear-gradient(250deg,#590018 0%,#800020 65%,#A33A53 100%);
+}
+
+#affiliate .income-card:nth-child(3){
+ background:linear-gradient(110deg,#536329 0%,#708238 65%,#8C9C5A 100%);
+}
+
+#affiliate .income-card:nth-child(4){
+ background:linear-gradient(110deg,#B88900 0%,#E1AD01 65%,#E9C34A 100%);
+}
+
+#affiliate .income-card p{
+ color:#fff;
+ margin:0 0 5px;
+ font-size:13px;
+}
+
+#affiliate .income-card strong{
+ color:#fff;
+ font-size:25px;
+}
+
+@media(max-width:500px){
+ .affiliate-member-card .member-avatar{
+  width:58px;
+  height:58px;
+  min-width:58px;
+ }
+ }
 </style>
 </head>
 <body>
@@ -547,48 +657,82 @@ box-shadow:0 3px 8px rgba(36,87,214,0.25);
 </section>
 
 <section class="page" id="affiliate">
- <h2>Affiliate Dashboard</h2>
- 
-  <div class="card">
-    <h3>Member Profile</h3>
-    <div class="member-profile">
-      <div class="member-avatar">👤</div>
-      <div class="member-details">
-        <div>
-          <p>Full Name</p>
-          <strong id="memberName">Loading...</strong>
-        </div>
-        <div>
-          <p>Plan</p>
-          <strong id="memberPlan">Loading...</strong>
-        </div>
-        <div>
-          <p>ID</p>
-          <strong id="memberId">Loading...</strong>
-          <button class="copy-btn" onclick="copyMemberId()" title="Copy ID" aria-label="Copy ID">📋</button>
-        </div>
-      </div>
-    </div>
-  </div>
- 
- <h3>Income Overview</h3>
- <div class="income-grid">
-  <div class="income-card"><p>Today's Income</p><strong>NPR 0</strong></div>
-  <div class="income-card"><p>Last 7 Days Income</p><strong>NPR 0</strong></div>
-  <div class="income-card"><p>Last 30 Days Income</p><strong>NPR 0</strong></div>
-  <div class="income-card"><p>All-Time Income</p><strong>NPR 0</strong></div>
- </div>
- 
-<div class="income-chart-card">
- <h3>Income Activity</h3>
- <p>Track your affiliate income over time.</p>
+<section class="page" id="affiliate">
 
- <div class="chart-empty">
-  <div class="chart-icon">📊</div>
-  <strong>No income data yet</strong>
-  <p>Your income graph will appear here after successful affiliate sales.</p>
+ <div class="affiliate-member-card">
+  <div class="member-profile">
+   <div class="member-avatar">👤</div>
+
+   <div class="member-details">
+    <div>
+     <strong id="memberName">Loading...</strong>
+    </div>
+
+    <div>
+     <span class="member-plan-badge" id="memberPlan">Loading...</span>
+    </div>
+
+    <div>
+     <p>ID: <strong id="memberId">Loading...</strong>
+      <button class="copy-btn" onclick="copyMemberId()" title="Copy ID" aria-label="Copy ID">📋</button>
+     </p>
+    </div>
+   </div>
+  </div>
  </div>
-</div>
+
+ <div class="income-grid">
+
+  <div class="income-card">
+   <div style="width:48px;height:48px;min-width:48px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:bold;">रु.</div>
+   <div>
+    <p>Today's Earning</p>
+    <strong>0</strong>
+   </div>
+  </div>
+
+  <div class="income-card">
+   <div style="width:48px;height:48px;min-width:48px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:bold;">रु.</div>
+   <div>
+    <p>Last 7 Days Earning</p>
+    <strong>0</strong>
+   </div>
+  </div>
+
+  <div class="income-card">
+   <div style="width:48px;height:48px;min-width:48px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:bold;">रु.</div>
+   <div>
+    <p>Last 30 Days Earning</p>
+    <strong>0</strong>
+   </div>
+  </div>
+
+  <div class="income-card">
+   <div style="width:48px;height:48px;min-width:48px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:bold;">रु.</div>
+   <div>
+    <p>All Time Earning</p>
+    <strong>0</strong>
+   </div>
+  </div>
+
+ </div>
+
+ <div class="income-chart-card">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+   <h3>Income Activity</h3>
+   <span style="font-size:11px;background:#f1f5f9;color:#64748b;padding:5px 10px;border-radius:6px;">No Data</span>
+  </div>
+
+  <p>Track your affiliate income over time.</p>
+
+  <div class="chart-empty">
+   <div class="chart-icon">📊</div>
+   <strong>No income data yet</strong>
+   <p>Your income graph will appear here after successful affiliate sales.</p>
+  </div>
+ </div>
+
+</section>
  
 </section>
 
