@@ -12,6 +12,67 @@ body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#172033}
 header{background:#fff;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e5e7eb}
 .brand{font-size:20px;font-weight:bold;color:#2457d6}
 .menu-btn{font-size:25px;border:0;background:none;cursor:pointer}
+ 
+.header-actions{
+ display:flex;
+ align-items:center;
+ gap:14px;
+}
+
+.profile-menu{
+ position:relative;
+}
+
+.profile-trigger{
+ width:42px;
+ height:42px;
+ border-radius:50%;
+ border:2px solid #2457d6;
+ background:#eaf0ff;
+ color:#2457d6;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:21px;
+ cursor:pointer;
+}
+
+.profile-dropdown{
+ display:none;
+ position:absolute;
+ right:0;
+ top:50px;
+ width:180px;
+ background:#fff;
+ border:1px solid #e5e7eb;
+ border-radius:10px;
+ box-shadow:0 8px 22px rgba(0,0,0,.12);
+ padding:8px;
+ z-index:1000;
+}
+
+.profile-dropdown.show{
+ display:block;
+}
+
+.profile-dropdown button{
+ display:block;
+ width:100%;
+ padding:11px;
+ border:0;
+ background:#fff;
+ text-align:left;
+ border-radius:7px;
+ cursor:pointer;
+ font-size:14px;
+ color:#344054;
+}
+
+.profile-dropdown button:hover{
+ background:#eaf0ff;
+ color:#2457d6;
+}
+ 
 .layout{display:flex;min-height:calc(100vh - 60px)}
 .sidebar{width:245px;background:#fff;padding:18px;border-right:1px solid #e5e7eb}
 .sidebar button{display:block;width:100%;text-align:left;padding:13px;border:0;border-radius:8px;background:none;font-size:15px;margin-bottom:5px;cursor:pointer;color:#344054}
@@ -373,10 +434,21 @@ box-shadow:0 3px 8px rgba(36,87,214,0.25);
 </head>
 <body>
 
+
 <header>
  <div class="brand">Skill Nova Nepal</div>
- <button class="menu-btn" onclick="toggleMenu()">☰</button>
+ <div class="header-actions">
+  <div class="profile-menu">
+   <button class="profile-trigger" onclick="toggleProfileMenu()" aria-label="Profile menu">👤</button>
+   <div class="profile-dropdown" id="profileDropdown">
+    <button onclick="changePassword()">Change Password</button>
+    <button onclick="logout()">Logout</button>
+   </div>
+  </div>
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+ </div>
 </header>
+ 
 
 <div class="layout">
 <aside class="sidebar" id="sidebar">
@@ -703,6 +775,34 @@ function copyMemberId(){
   alert('Member ID is not loaded yet.');
  }
 }
+ 
+function toggleProfileMenu(){
+ document.getElementById('profileDropdown').classList.toggle('show');
+}
+
+async function changePassword(){
+ const newPassword=prompt('Enter your new password (at least 6 characters):');
+
+ if(!newPassword) return;
+
+ if(newPassword.length<6){
+  alert('Password must be at least 6 characters.');
+  return;
+ }
+
+ const {error}=await supabaseClient.auth.updateUser({
+  password:newPassword
+ });
+
+ if(error){
+  alert('Password change failed: '+error.message);
+  return;
+ }
+
+ alert('Password changed successfully.');
+ document.getElementById('profileDropdown').classList.remove('show');
+}
+ 
 async function logout(){
  const {error}=await supabaseClient.auth.signOut();
 
