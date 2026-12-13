@@ -227,6 +227,67 @@ h2{margin-top:0}
  .course-player-top{align-items:flex-start;flex-direction:column}
  .fullscreen-btn{width:100%}
 }
+ /* My Courses Cards */
+.course-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:16px;
+ margin-top:20px;
+}
+
+.course-card-item{
+ background:#fff;
+ border:1px solid #e5e7eb;
+ border-radius:14px;
+ padding:12px;
+ text-align:center;
+ box-shadow:0 3px 10px rgba(0,0,0,0.05);
+}
+
+.course-thumbnail{
+ aspect-ratio:16/9;
+ background:linear-gradient(135deg,#dceaff,#edf2ff);
+ border-radius:10px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ margin-bottom:10px;
+}
+
+.course-play-btn{
+ width:48px;
+ height:48px;
+ border:0;
+ border-radius:50%;
+ background:#2457d6;
+ color:#fff;
+ font-size:22px;
+ cursor:pointer;
+}
+
+.course-card-item h3{
+ font-size:15px;
+ margin:8px 0;
+}
+
+.course-card-item p{
+ color:#667085;
+ font-size:12px;
+ margin:5px 0;
+}
+
+@media(max-width:500px){
+ .course-grid{
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+ }
+ .course-card-item{
+  padding:9px;
+ }
+ .course-card-item h3{
+  font-size:13px;
+ }
+}
 </style>
 </head>
 <body>
@@ -262,9 +323,12 @@ h2{margin-top:0}
  <h2>My Courses</h2>
  <p>Welcome to your learning area.</p>
  <div class="course-player-card" id="coursePlayer">
+<div class="course-grid" id="courseCards"></div>
+
+<div class="course-player-card" id="coursePlayer" style="display:none;">
 
  <div class="course-player-top">
-  <strong>Communication Skills</strong>
+  <strong id="courseTitle">Communication Skills</strong>
   <button class="fullscreen-btn" onclick="openCourseFullscreen()">
    View Full Screen
   </button>
@@ -283,9 +347,11 @@ h2{margin-top:0}
  </div>
 
  <div class="module-list">
-  <h3>Communication Skills</h3>
+  <h3 id="moduleListTitle">Communication Skills</h3>
   <div id="communicationModules"></div>
  </div>
+
+</div>
 
  </div>
 </section>
@@ -377,49 +443,143 @@ async function loadMemberData(){
  document.getElementById('memberId').textContent=data.member_id || 'Not assigned';
  document.getElementById('memberPlan').textContent='Not assigned';
 }
-const communicationModules = Array.from(
- {length:15},
- (_,i)=>`Module - ${i+1} | Communication Skills`
-);
+const courseCatalog = [
+ {name:'Communication Skills',plan:'Short',count:15},
+ {name:'Affiliate Marketing',plan:'Short',count:5},
+ {name:'Personality Development',plan:'Short',count:0},
+ {name:'CapCut',plan:'Medium',count:0},
+ {name:'Canva Design Mastery',plan:'Medium',count:0},
+ {name:'Professional Video Editing',plan:'Medium',count:0},
+ {name:'AI Tools',plan:'Large',count:0},
+ {name:'Daraz Affiliate',plan:'Large',count:0},
+ {name:'Live Classes & Support',plan:'Large',count:0},
+ {name:'MeroShare',plan:'High',count:0},
+ {name:'YouTube Mastery',plan:'High',count:0}
+];
 
+let currentCourse = null;
 let currentModule = 0;
+let currentModules = [];
 
-function renderCommunicationModules(){
+function renderCourseCards(){
+ const grid=document.getElementById('courseCards');
+ grid.innerHTML='';
+
+ courseCatalog.forEach(course=>{
+  const card=document.createElement('div');
+  card.className='course-card-item';
+
+  const thumbnail=document.createElement('div');
+  thumbnail.className='course-thumbnail';
+
+  const play=document.createElement('button');
+  play.className='course-play-btn';
+  play.textContent='▶';
+  play.onclick=()=>openCourse(course);
+
+  thumbnail.appendChild(play);
+
+  const title=document.createElement('h3');
+  title.textContent=course.name;
+
+  const info=document.createElement('p');
+  info.textContent=course.count ?
+   course.count+' Modules' : 'Videos coming soon';
+
+  card.appendChild(thumbnail);
+  card.appendChild(title);
+  card.appendChild(info);
+
+  card.onclick=()=>openCourse(course);
+  grid.appendChild(card);
+ });
+}
+
+function openCourse(course){
+ currentCourse=course;
+ currentModule=0;
+
+ currentModules=Array.from(
+  {length:course.count},
+  (_,i)=>`Module - ${i+1} | ${course.name}`
+ );
+
+ document.getElementById('courseCards').style.display='none';
+ document.getElementById('coursePlayer').style.display='block';
+
+ document.getElementById('courseTitle').textContent=course.name;
+ document.getElementById('moduleListTitle').textContent=course.name;
+
+ let back=document.getElementById('backToCourses');
+
+ if(!back){
+  back=document.createElement('button');
+  back.id='backToCourses';
+  back.textContent='← Back to My Courses';
+  back.className='fullscreen-btn';
+  back.onclick=backToCourses;
+  document.getElementById('coursePlayer').prepend(back);
+ }
+
+ renderCourseModules();
+}
+
+function renderCourseModules(){
  const list=document.getElementById('communicationModules');
-
  list.innerHTML='';
 
- communicationModules.forEach((name,index)=>{
-  const button=document.createElement('button');
+ const videoButton=document.querySelector('#videoArea button');
+ const videoNote=document.querySelector('#videoArea small');
 
+ if(currentModules.length===0){
+  document.getElementById('currentModuleTitle').textContent=
+   currentCourse.name;
+
+  document.getElementById('moduleNumber').textContent='0 / 0';
+
+  videoButton.style.display='none';
+  videoNote.textContent='Course videos will be added soon.';
+
+  list.textContent='Modules will be added soon.';
+  return;
+ }
+
+ videoButton.style.display='block';
+ videoNote.textContent='Course video will be added after YouTube upload.';
+
+ currentModules.forEach((name,index)=>{
+  const button=document.createElement('button');
   button.className='module-item'+
    (index===currentModule?' active':'');
 
   button.textContent='▶  '+name;
-
   button.onclick=()=>selectModule(index);
 
   list.appendChild(button);
  });
 
  document.getElementById('currentModuleTitle').textContent=
-  communicationModules[currentModule];
+  currentModules[currentModule];
 
  document.getElementById('moduleNumber').textContent=
-  `${currentModule+1} / 15`;
+  `${currentModule+1} / ${currentModules.length}`;
 }
 
 function selectModule(index){
- if(index<0 || index>=communicationModules.length)return;
+ if(index<0 || index>=currentModules.length)return;
 
  currentModule=index;
- renderCommunicationModules();
+ renderCourseModules();
 }
 
 function changeModule(direction){
  selectModule(currentModule+direction);
 }
 
+function backToCourses(){
+ document.getElementById('coursePlayer').style.display='none';
+ document.getElementById('courseCards').style.display='grid';
+}
 function openCourseFullscreen(){
  const player=document.getElementById('coursePlayer');
 
@@ -428,7 +588,7 @@ function openCourseFullscreen(){
  }
 }
 
-renderCommunicationModules();
+renderCourseCards();
 loadMemberData();
 
 function toggleMenu(){
