@@ -606,7 +606,20 @@ mobileMenu.querySelectorAll('a').forEach(link=>{
  });
 });
 document.querySelectorAll('.choose-plan').forEach(button=>{
- button.addEventListener('click',()=>openRegister(button.dataset.plan));
+ button.addEventListener('click',()=>{
+  const plan = button.dataset.plan.split(' — ')[0];
+
+  const planLinks = {
+   'Short Plan':'Short%20plan.html',
+   'Medium Plan':'Medium%20plan.html',
+   'Large Plan':'Large%20plan.html',
+   'High Plan':'High%20plan.html'
+  };
+
+  if(planLinks[plan]){
+   window.location.href = planLinks[plan];
+  }
+ });
 });
 document.getElementById('backHome').addEventListener('click',()=>goHome());
 document.getElementById('loginForm').addEventListener('submit',async event=>{
