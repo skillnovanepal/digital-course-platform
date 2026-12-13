@@ -49,6 +49,184 @@ h2{margin-top:0}
  main{padding:16px}
  .profile-grid,.income-grid{grid-template-columns:1fr 1fr}
 }
+ /* My Courses Player */
+.course-player-card{
+ background:#fff;
+ border:1px solid #e5e7eb;
+ border-radius:14px;
+ padding:16px;
+ margin-bottom:20px;
+}
+.course-player-top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ background:#102d70;
+ color:white;
+ padding:12px;
+ border-radius:10px;
+ margin-bottom:14px;
+}
+.fullscreen-btn,.module-nav button{
+ border:0;
+ border-radius:8px;
+ padding:10px 14px;
+ background:#2457d6;
+ color:white;
+ cursor:pointer;
+}
+.video-placeholder{
+ aspect-ratio:16/9;
+ background:#172033;
+ color:white;
+ border-radius:10px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:10px;
+ text-align:center;
+}
+.video-placeholder button{
+ background:#e5234b;
+ color:white;
+ border:0;
+ border-radius:50%;
+ width:58px;
+ height:58px;
+ font-size:25px;
+ cursor:pointer;
+}
+.module-nav{
+ display:flex;
+ justify-content:space-between;
+ gap:12px;
+ margin:14px 0;
+}
+.module-list{
+ background:#fff;
+ border:1px solid #e5e7eb;
+ border-radius:10px;
+ overflow:hidden;
+}
+.module-list h3{
+ background:#edf2ff;
+ padding:15px;
+ margin:0;
+}
+.module-item{
+ width:100%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ padding:13px;
+ border:0;
+ border-bottom:1px solid #e5e7eb;
+ background:white;
+ text-align:left;
+ cursor:pointer;
+ font-size:14px;
+}
+.module-item.active{
+ background:#eaf0ff;
+ color:#2457d6;
+ font-weight:bold;
+}
+@media(max-width:500px){
+ .course-player-top{align-items:flex-start;flex-direction:column}
+ .fullscreen-btn{width:100%}
+}
+ /* My Courses Player */
+.course-player-card{
+ background:#fff;
+ border:1px solid #e5e7eb;
+ border-radius:14px;
+ padding:16px;
+ margin-bottom:20px;
+}
+.course-player-top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ background:#102d70;
+ color:white;
+ padding:12px;
+ border-radius:10px;
+ margin-bottom:14px;
+}
+.fullscreen-btn,.module-nav button{
+ border:0;
+ border-radius:8px;
+ padding:10px 14px;
+ background:#2457d6;
+ color:white;
+ cursor:pointer;
+}
+.video-placeholder{
+ aspect-ratio:16/9;
+ background:#172033;
+ color:white;
+ border-radius:10px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:10px;
+ text-align:center;
+}
+.video-placeholder button{
+ background:#e5234b;
+ color:white;
+ border:0;
+ border-radius:50%;
+ width:58px;
+ height:58px;
+ font-size:25px;
+ cursor:pointer;
+}
+.module-nav{
+ display:flex;
+ justify-content:space-between;
+ gap:12px;
+ margin:14px 0;
+}
+.module-list{
+ background:#fff;
+ border:1px solid #e5e7eb;
+ border-radius:10px;
+ overflow:hidden;
+}
+.module-list h3{
+ background:#edf2ff;
+ padding:15px;
+ margin:0;
+}
+.module-item{
+ width:100%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ padding:13px;
+ border:0;
+ border-bottom:1px solid #e5e7eb;
+ background:white;
+ text-align:left;
+ cursor:pointer;
+ font-size:14px;
+}
+.module-item.active{
+ background:#eaf0ff;
+ color:#2457d6;
+ font-weight:bold;
+}
+@media(max-width:500px){
+ .course-player-top{align-items:flex-start;flex-direction:column}
+ .fullscreen-btn{width:100%}
+}
 </style>
 </head>
 <body>
@@ -83,9 +261,32 @@ h2{margin-top:0}
 <section class="page active" id="courses">
  <h2>My Courses</h2>
  <p>Welcome to your learning area.</p>
- <div class="course-card">
-  <h3>Your Course Videos</h3>
-  <p>Your purchased course videos and lessons will appear here.</p>
+ <div class="course-player-card" id="coursePlayer">
+
+ <div class="course-player-top">
+  <strong>Communication Skills</strong>
+  <button class="fullscreen-btn" onclick="openCourseFullscreen()">
+   View Full Screen
+  </button>
+ </div>
+
+ <div class="video-placeholder" id="videoArea">
+  <button onclick="alert('Course video will be available after YouTube upload.')">▶</button>
+  <strong id="currentModuleTitle">Module - 1 | Communication Skills</strong>
+  <small>Course video will be added soon</small>
+ </div>
+
+ <div class="module-nav">
+  <button onclick="changeModule(-1)">« Previous</button>
+  <span id="moduleNumber">1 / 15</span>
+  <button onclick="changeModule(1)">Next »</button>
+ </div>
+
+ <div class="module-list">
+  <h3>Communication Skills</h3>
+  <div id="communicationModules"></div>
+ </div>
+
  </div>
 </section>
 
@@ -176,7 +377,58 @@ async function loadMemberData(){
  document.getElementById('memberId').textContent=data.member_id || 'Not assigned';
  document.getElementById('memberPlan').textContent='Not assigned';
 }
+const communicationModules = Array.from(
+ {length:15},
+ (_,i)=>`Module - ${i+1} | Communication Skills`
+);
 
+let currentModule = 0;
+
+function renderCommunicationModules(){
+ const list=document.getElementById('communicationModules');
+
+ list.innerHTML='';
+
+ communicationModules.forEach((name,index)=>{
+  const button=document.createElement('button');
+
+  button.className='module-item'+
+   (index===currentModule?' active':'');
+
+  button.textContent='▶  '+name;
+
+  button.onclick=()=>selectModule(index);
+
+  list.appendChild(button);
+ });
+
+ document.getElementById('currentModuleTitle').textContent=
+  communicationModules[currentModule];
+
+ document.getElementById('moduleNumber').textContent=
+  `${currentModule+1} / 15`;
+}
+
+function selectModule(index){
+ if(index<0 || index>=communicationModules.length)return;
+
+ currentModule=index;
+ renderCommunicationModules();
+}
+
+function changeModule(direction){
+ selectModule(currentModule+direction);
+}
+
+function openCourseFullscreen(){
+ const player=document.getElementById('coursePlayer');
+
+ if(player.requestFullscreen){
+  player.requestFullscreen();
+ }
+}
+
+renderCommunicationModules();
 loadMemberData();
 
 function toggleMenu(){
