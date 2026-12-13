@@ -470,56 +470,63 @@ box-shadow:0 3px 8px rgba(36,87,214,0.25);
  }
 }/* Affiliate Dashboard Final Design */
 
+/* Affiliate Dashboard - Final Design */
+
 .affiliate-member-card{
  background:linear-gradient(110deg,#24517F 0%,#3278B8 65%,#4A91CA 100%);
- border:0;
+ border:3px solid #9BB5CE;
  border-radius:16px;
- padding:20px;
- margin-bottom:18px;
+ padding:16px;
+ margin-bottom:14px;
  color:#fff;
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.5);
+ min-height:112px;
 }
 
 .affiliate-member-card .member-profile{
  display:flex;
  align-items:center;
- gap:16px;
+ gap:12px;
 }
 
 .affiliate-member-card .member-avatar{
  background:#fff;
  color:#24517F;
- border:0;
- width:68px;
- height:68px;
- min-width:68px;
+ border:2px solid #DCEBFA;
+ width:60px;
+ height:60px;
+ min-width:60px;
  border-radius:50%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
 }
 
 .affiliate-member-card .member-details{
  display:flex;
  flex-direction:column;
- gap:10px;
+ gap:6px;
 }
 
 .affiliate-member-card .member-details p{
  color:#DCEBFA;
- margin:0 0 4px;
+ margin:0;
  font-size:12px;
 }
 
 .affiliate-member-card .member-details strong{
  color:#fff;
- font-size:17px;
+ font-size:15px;
 }
 
 .member-plan-badge{
  display:inline-block;
  width:fit-content;
- padding:4px 9px;
+ padding:3px 7px;
  border-radius:5px;
  background:linear-gradient(100deg,#D62828,#F4B400);
  color:#fff;
- font-size:11px;
+ font-size:10px;
  font-weight:bold;
 }
 
@@ -535,14 +542,17 @@ box-shadow:0 3px 8px rgba(36,87,214,0.25);
 }
 
 #affiliate .income-card{
- display:flex;
+ display:grid;
+ grid-template-columns:36px 1fr;
+ grid-template-rows:auto auto;
+ column-gap:8px;
  align-items:center;
- gap:14px;
- border:0;
- border-radius:14px;
- padding:18px;
+ border:3px solid rgba(255,255,255,.35);
+ border-radius:13px;
+ padding:9px;
  color:#fff;
  min-height:88px;
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);
 }
 
 #affiliate .income-card:nth-child(1){
@@ -561,24 +571,63 @@ box-shadow:0 3px 8px rgba(36,87,214,0.25);
  background:linear-gradient(110deg,#B88900 0%,#E1AD01 65%,#E9C34A 100%);
 }
 
+#affiliate .income-card > div:first-child{
+ grid-column:1;
+ grid-row:1;
+ width:32px !important;
+ height:32px !important;
+ min-width:32px !important;
+ border-radius:50%;
+ background:#fff !important;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:16px !important;
+}
+
+#affiliate .income-card > div:last-child{
+ display:contents;
+}
+
 #affiliate .income-card p{
+ grid-column:1 / -1;
+ grid-row:2;
  color:#fff;
- margin:0 0 5px;
- font-size:13px;
+ margin:5px 0 0;
+ font-size:11px;
+ white-space:nowrap;
 }
 
 #affiliate .income-card strong{
+ grid-column:2;
+ grid-row:1;
  color:#fff;
  font-size:25px;
 }
 
+#affiliate .income-card:nth-child(1) > div:first-child{
+ color:#B76E79;
+}
+
+#affiliate .income-card:nth-child(2) > div:first-child{
+ color:#800020;
+}
+
+#affiliate .income-card:nth-child(3) > div:first-child{
+ color:#708238;
+}
+
+#affiliate .income-card:nth-child(4) > div:first-child{
+ color:#B88900;
+}
+
 @media(max-width:500px){
  .affiliate-member-card .member-avatar{
-  width:58px;
-  height:58px;
-  min-width:58px;
+  width:56px;
+  height:56px;
+  min-width:56px;
  }
- }
+}
 </style>
 </head>
 <body>
