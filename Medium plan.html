@@ -161,6 +161,21 @@ font-size:13px;
 .course-grid{grid-template-columns:1fr}
 .course-card img{height:200px}
 }
+  .buy-now{
+ display:block;
+ width:min(320px,100%);
+ margin:24px auto 8px;
+ padding:15px 24px;
+ background:linear-gradient(135deg,#102d70,#2673ed);
+ color:white;
+ text-align:center;
+ text-decoration:none;
+ font-size:17px;
+ font-weight:800;
+ border-radius:12px;
+ box-shadow:0 6px 16px #102d7030;
+}
+.buy-now:hover{filter:brightness(1.08)}
 </style>
 </head>
 
@@ -182,7 +197,9 @@ font-size:13px;
 <div class="price">NPR 1,899</div>
 <p class="vat">✓ 13% VAT included in the displayed price</p>
 </section>
-
+<a class="buy-now" href="index.html?plan=Medium%20Plan#register">
+  Buy Now — NPR 1,899
+</a>
 <h2 class="section-title">Courses Included</h2>
 
 <section class="course-grid">
