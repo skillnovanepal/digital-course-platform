@@ -1007,6 +1007,7 @@ function showPage(page,button){
  target.classList.add('active');
 
  document.querySelectorAll('.sidebar button').forEach(b=>b.classList.remove('active'));
+
  if(button){
   button.classList.add('active');
  }else{
@@ -1015,14 +1016,14 @@ function showPage(page,button){
   if(activeButton) activeButton.classList.add('active');
  }
 
- window.location.hash=page;
+ sessionStorage.setItem('dashboardPage',page);
 
  if(window.innerWidth<=700){
   document.getElementById('sidebar').classList.remove('open');
  }
 }
 
-const savedPage=window.location.hash.substring(1);
+const savedPage=sessionStorage.getItem('dashboardPage');
 if(savedPage && document.getElementById(savedPage)?.classList.contains('page')){
  showPage(savedPage,null);
 }
