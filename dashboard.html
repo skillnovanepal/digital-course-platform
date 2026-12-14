@@ -1155,24 +1155,7 @@ document.getElementById('profileAvatar').addEventListener('change',function(){
       `<img src="${event.target.result}" alt="Profile preview">`;
   };
   reader.readAsDataURL(file);
-});
 
-// Save profile
-document.getElementById('saveProfileBtn').addEventListener('click',async function(){
-  const {data:{session}} = await supabaseClient.auth.getSession();
-  if(!session) return alert('Please login again.');
-
-  const phone = document.getElementById('profilePhone').value.trim();
-  const gender = document.getElementById('profileGender').value;
-  const city = document.getElementById('profileCity').value.trim();
-  const zip = document.getElementById('profileZip').value.trim();
-
-  if(!phone || !gender || !city || !zip){
-    return alert('Please fill all required fields.');
-  }
-
-  this.disabled = true;
- 
 // USER PROFILE: LOAD AND SAVE
 
 async function setupUserProfile(){
