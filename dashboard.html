@@ -1023,6 +1023,53 @@ margin-right:auto;
   }
 }
  
+/* Mobile Hamburger Menu Design */
+@media (max-width:700px){
+
+  header{
+    position:relative;
+    z-index:1002;
+  }
+
+  body.menu-open main{
+    visibility:hidden;
+  }
+
+  .sidebar.open{
+    display:block;
+    position:fixed;
+    top:75px;
+    left:12px;
+    right:12px;
+    width:auto;
+    max-height:55vh;
+    overflow-y:auto;
+    background:#ffffff;
+    border:1px solid #d0d5dd;
+    border-radius:12px;
+    padding:12px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.18);
+    z-index:1001;
+  }
+
+  .sidebar button{
+    width:100%;
+    display:block;
+    text-align:left;
+    font-size:15px;
+    font-weight:700;
+    padding:13px;
+    margin-bottom:8px;
+    background:#ffffff;
+    border:1px solid #d0d5dd;
+    border-radius:8px;
+  }
+
+  .sidebar button:last-child{
+    margin-bottom:0;
+  }
+}
+ 
 </style>
 </head>
 <body>
@@ -2187,9 +2234,13 @@ function openCourseFullscreen(){
 renderCourseCards();
 loadMemberData();
 
+
 function toggleMenu(){
- document.getElementById('sidebar').classList.toggle('open');
+  const sidebar = document.getElementById('sidebar');
+  sidebar.classList.toggle('open');
+  document.body.classList.toggle('menu-open', sidebar.classList.contains('open'));
 }
+ 
 function showPage(page,button){
  const target=document.getElementById(page);
  if(!target) return;
@@ -2211,6 +2262,7 @@ function showPage(page,button){
 
  if(window.innerWidth<=700){
   document.getElementById('sidebar').classList.remove('open');
+  document.body.classList.remove('menu-open');
  }
 }
 
