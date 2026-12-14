@@ -418,14 +418,13 @@ h2{margin-top:0}
 
 .course-thumbnail{
  aspect-ratio:16/9;
- background:linear-gradient(135deg,#DCE8FF,#F0F4FF);
+ background:linear-gradient(135deg,#263B73,#7188C8);
  border-radius:10px;
- display:flex;
- align-items:center;
- justify-content:center;
  position:relative;
  margin-bottom:12px;
  overflow:hidden;
+ background-size:cover;
+ background-position:center;
 }
 
 .course-logo{
@@ -1285,11 +1284,8 @@ function renderCourseCards(){
   card.className='course-card-item';
 
   const thumbnail=document.createElement('div');
-  thumbnail.className='course-thumbnail';
-  const logo=document.createElement('div');
-  logo.className='course-logo';
-  logo.textContent=course.icon;
-  thumbnail.appendChild(logo);
+thumbnail.className='course-thumbnail';
+thumbnail.style.backgroundImage="url('communication-skills.jpg')";
   const play=document.createElement('button');
   play.className='course-play-btn';
   play.textContent='▶';
