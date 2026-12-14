@@ -1070,6 +1070,72 @@ margin-right:auto;
   }
 }
  
+/* Dark Blue Mobile Sidebar */
+@media (max-width:700px){
+
+  .sidebar.open{
+    display:block;
+    position:fixed;
+    top:75px;
+    left:12px;
+    right:12px;
+    width:auto;
+    height:55vh;
+    max-height:55vh;
+    overflow-y:auto;
+    background:#102A56;
+    border:1px solid #244B7A;
+    border-radius:14px;
+    padding:12px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.25);
+    z-index:1001;
+  }
+
+  .sidebar button{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    width:100%;
+    text-align:left;
+    padding:13px 12px;
+    margin-bottom:6px;
+    background:transparent;
+    color:#ffffff;
+    border:0;
+    border-radius:9px;
+    font-size:14px;
+    font-weight:700;
+  }
+
+  .sidebar button.active,
+  .sidebar button:hover{
+    background:#244B7A;
+    color:#ffffff;
+  }
+
+  .menu-icon{
+    width:24px;
+    min-width:24px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    font-size:17px;
+  }
+
+  .sidebar button:last-child{
+    margin-bottom:0;
+  }
+
+  .sidebar::-webkit-scrollbar{
+    width:5px;
+  }
+
+  .sidebar::-webkit-scrollbar-thumb{
+    background:#5279A8;
+    border-radius:10px;
+  }
+ }
+ 
 </style>
 </head>
 <body>
@@ -1092,22 +1158,23 @@ margin-right:auto;
 
 <div class="layout">
 <aside class="sidebar" id="sidebar">
- <button class="active" onclick="showPage('courses',this)">My Courses</button>
- <button onclick="showPage('affiliate',this)">Affiliate Dashboard</button>
- <button onclick="showPage('profile',this)">Profile</button>
- <button onclick="showPage('kyc',this)">KYC</button>
- <button onclick="showPage('bank',this)">Bank Details</button>
- <button onclick="showPage('plan',this)">Plan</button>
- <button onclick="showPage('link',this)">Affiliate Link</button>
- <button onclick="showPage('payouts',this)">Payouts</button>
- <button onclick="showPage('withdrawal',this)">Withdrawal Request</button>
- <button onclick="showPage('affiliates',this)">My Affiliates</button>
- <button onclick="showPage('traffic',this)">Traffic</button>
- <button onclick="showPage('marketing',this)">Marketing Material</button>
- <button onclick="showPage('social',this)">Social Media Handles</button>
- <button onclick="showPage('webinar',this)">Upcoming Webinar</button>
- <button onclick="showPage('training',this)">Training</button>
-<button onclick="showPage('certificate',this)">Certificate</button>
+ 
+<button class="active" onclick="showPage('courses',this)"><span class="menu-icon">📚</span>My Courses</button>
+<button onclick="showPage('affiliate',this)"><span class="menu-icon">📊</span>Affiliate Dashboard</button>
+<button onclick="showPage('profile',this)"><span class="menu-icon">👤</span>Profile</button>
+<button onclick="showPage('kyc',this)"><span class="menu-icon">🛡️</span>KYC</button>
+<button onclick="showPage('bank',this)"><span class="menu-icon">🏦</span>Bank Details</button>
+<button onclick="showPage('plan',this)"><span class="menu-icon">📦</span>Plan</button>
+<button onclick="showPage('link',this)"><span class="menu-icon">🔗</span>Affiliate Link</button>
+<button onclick="showPage('payouts',this)"><span class="menu-icon">💰</span>Payouts</button>
+<button onclick="showPage('withdrawal',this)"><span class="menu-icon">💸</span>Withdrawal Request</button>
+<button onclick="showPage('affiliates',this)"><span class="menu-icon">👥</span>My Affiliates</button>
+<button onclick="showPage('traffic',this)"><span class="menu-icon">📈</span>Traffic</button>
+<button onclick="showPage('marketing',this)"><span class="menu-icon">📣</span>Marketing Material</button>
+<button onclick="showPage('social',this)"><span class="menu-icon">🌐</span>Social Media Handles</button>
+<button onclick="showPage('webinar',this)"><span class="menu-icon">🎥</span>Upcoming Webinar</button>
+<button onclick="showPage('training',this)"><span class="menu-icon">🎓</span>Training</button>
+<button onclick="showPage('certificate',this)"><span class="menu-icon">🏅</span>Certificate</button>
  
 </aside>
 
