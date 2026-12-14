@@ -1031,9 +1031,7 @@ margin-right:auto;
     z-index:1002;
   }
 
-  body.menu-open main{
-    visibility:hidden;
-  }
+  
 
   .sidebar.open{
     display:block;
@@ -1073,23 +1071,27 @@ margin-right:auto;
 /* Dark Blue Mobile Sidebar */
 @media (max-width:700px){
 
+  
   .sidebar.open{
     display:block;
     position:fixed;
     top:75px;
-    left:12px;
-    right:12px;
-    width:auto;
-    height:55vh;
-    max-height:55vh;
+    left:0;
+    right:auto;
+    width:72vw;
+    max-width:340px;
+    height:calc(100vh - 75px);
+    height:calc(100dvh - 75px);
+    max-height:none;
     overflow-y:auto;
     background:#102A56;
-    border:1px solid #244B7A;
-    border-radius:14px;
+    border:0;
+    border-radius:0 12px 0 0;
     padding:12px;
-    box-shadow:0 8px 25px rgba(0,0,0,0.25);
+    box-shadow:4px 0 20px rgba(0,0,0,0.25);
     z-index:1001;
   }
+ 
 
   .sidebar button{
     display:flex;
