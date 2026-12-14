@@ -1285,7 +1285,9 @@ function renderCourseCards(){
 
   const thumbnail=document.createElement('div');
 thumbnail.className='course-thumbnail';
-thumbnail.style.backgroundImage="url('communication-skills.jpg')";
+if(course.name==='Communication Skills'){
+ thumbnail.style.backgroundImage="url('communication-skills.jpg')";
+}
   const play=document.createElement('button');
   play.className='course-play-btn';
   play.textContent='▶';
