@@ -1363,29 +1363,49 @@ margin-right:auto;
 
       <hr class="kyc-divider">
 
-      <div class="kyc-grid">
+      
+<div class="kyc-grid">
+  <div class="kyc-field">
+    <label>Type <span class="required-star">*</span></label>
+    <select id="paymentType" required onchange="togglePaymentFields()">
+      <option value="">Select Payment Type</option>
+      <option value="eSewa">eSewa</option>
+      <option value="Khalti">Khalti</option>
+      <option value="Bank">Bank</option>
+    </select>
+  </div>
+</div>
 
-        <div class="kyc-field">
-          <label>Type <span class="required-star">*</span></label>
-          <select required>
-            <option value="">Select Payment Type</option>
-            <option value="eSewa">eSewa</option>
-            <option value="Khalti">Khalti</option>
-            <option value="Bank">Bank</option>
-          </select>
-        </div>
+<div id="walletFields" class="kyc-grid" style="display:none;">
+  <div class="kyc-field">
+    <label>Account Name <span class="required-star">*</span></label>
+    <input type="text" placeholder="Enter account name">
+  </div>
+  <div class="kyc-field">
+    <label>Account Number <span class="required-star">*</span></label>
+    <input type="text" placeholder="Enter account number">
+  </div>
+</div>
 
-        <div class="kyc-field">
-          <label>Account Name <span class="required-star">*</span></label>
-          <input type="text" placeholder="Enter account name" required>
-        </div>
+<div id="bankFields" class="kyc-grid" style="display:none;">
+  <div class="kyc-field">
+    <label>Bank Holder Name <span class="required-star">*</span></label>
+    <input type="text" placeholder="Enter bank holder name">
+  </div>
+  <div class="kyc-field">
+    <label>Bank Name <span class="required-star">*</span></label>
+    <input type="text" placeholder="Enter bank name">
+  </div>
+  <div class="kyc-field">
+    <label>Account Number <span class="required-star">*</span></label>
+    <input type="text" placeholder="Enter account number">
+  </div>
+  <div class="kyc-field">
+    <label>Branch Name <span class="required-star">*</span></label>
+    <input type="text" placeholder="Enter branch name">
+  </div>
+</div>
 
-        <div class="kyc-field">
-          <label>Account Number <span class="required-star">*</span></label>
-          <input type="text" placeholder="Enter account number" required>
-        </div>
-
-      </div>
 
       <button type="submit" class="kyc-submit-btn">Save Changes</button>
 
@@ -1409,6 +1429,29 @@ function previewKycImage(event, previewId, textId){
 
   reader.readAsDataURL(file);
 }
+
+function togglePaymentFields(){
+  const type = document.getElementById('paymentType').value;
+  const wallet = document.getElementById('walletFields');
+  const bank = document.getElementById('bankFields');
+
+  const isWallet = type === 'eSewa' || type === 'Khalti';
+  const isBank = type === 'Bank';
+
+  wallet.style.display = isWallet ? 'grid' : 'none';
+  bank.style.display = isBank ? 'grid' : 'none';
+
+  wallet.querySelectorAll('input').forEach(input => {
+    input.required = isWallet;
+  });
+
+  bank.querySelectorAll('input').forEach(input => {
+    input.required = isBank;
+  });
+}
+
+
+
 </script>
 
 <section class="page" id="bank">
