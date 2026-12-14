@@ -1410,52 +1410,45 @@ function previewKycImage(event, previewId, textId){
   reader.readAsDataURL(file);
 }
 </script>
+
 <section class="page" id="bank">
-  <h2 class="kyc-heading">Bank Details</h2>
-  <hr class="kyc-divider">
+  <h2 class="kyc-heading">Bank Account Information</h2>
 
-  <div class="kyc-card">
-    <h3 class="kyc-subheading">BANK ACCOUNT INFORMATION</h3>
-    <hr class="kyc-divider">
+  <div class="profile-card">
 
-    <div class="kyc-grid">
-
-      <div class="kyc-field">
-        <label>Account Holder Name</label>
-        <input type="text" placeholder="Account Holder Name" readonly>
-      </div>
-
-      <div class="kyc-field">
-        <label>Branch Name</label>
-        <input type="text" placeholder="Branch Name" readonly>
-      </div>
-
-      <div class="kyc-field">
-        <label>Account Number</label>
-        <input type="text" placeholder="Account Number" readonly>
-      </div>
-
-      <div class="kyc-field">
-        <label>Bank Name</label>
-        <input type="text" placeholder="Bank Name" readonly>
-      </div>
-
-      <div class="kyc-field">
-        <label>eSewa Payment Number</label>
-        <input type="text" placeholder="eSewa Payment Number" readonly>
-      </div>
-
+    <div class="profile-field">
+      <label>Holder Name</label>
+      <input type="text" placeholder="Account Holder Name" readonly>
     </div>
 
-    <button type="button"
-      class="kyc-submit-btn"
-      style="background:#dc2626;"
+    <div class="profile-field">
+      <label>Branch Name</label>
+      <input type="text" placeholder="Branch Name..." readonly>
+    </div>
+
+    <div class="profile-field">
+      <label>Account Number</label>
+      <input type="text" placeholder="Account Number" readonly>
+    </div>
+
+    <div class="profile-field">
+      <label>Bank Name</label>
+      <input type="text" placeholder="Bank Name" readonly>
+    </div>
+
+    <div class="profile-field">
+      <label>E-Sewa Payment Number</label>
+      <input type="text" placeholder="E-Sewa Payment Number..." readonly>
+    </div>
+
+    <button type="button" class="bank-otp-btn"
       onclick="alert('Email OTP feature will be connected in the next step.')">
-      Get OTP on email to make changes
+      Get OTP on email to make changes &nbsp; →
     </button>
 
   </div>
 </section>
+ 
 <section class="page" id="plan"><h2>Plan</h2><div class="card">Your active plan details will appear here.</div></section>
 
 <section class="page" id="link">
