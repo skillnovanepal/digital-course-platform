@@ -1231,7 +1231,134 @@ margin-right:auto;
   </div>
 </section>
  
-<section class="page" id="kyc"><h2>KYC</h2><div class="card">KYC verification details will appear here.</div></section>
+<section class="page" id="kyc">
+  <h2 class="kyc-heading">User Profile</h2>
+  <h3 class="kyc-subheading">KYC INFORMATION</h3>
+  <hr class="kyc-divider">
+
+  <div class="kyc-card">
+    <form id="kycForm" onsubmit="event.preventDefault(); alert('KYC form design is ready. Data saving will be connected in the next step.');">
+
+      <div class="kyc-grid">
+
+        <div class="kyc-field">
+          <label>Name <span class="required-star">*</span></label>
+          <input type="text" placeholder="Enter your full name" required>
+        </div>
+
+        <div class="kyc-field">
+          <label>Father Name <span class="required-star">*</span></label>
+          <input type="text" placeholder="Enter father name" required>
+        </div>
+
+        <div class="kyc-field">
+          <label>Grandfather Name <span class="required-star">*</span></label>
+          <input type="text" placeholder="Enter grandfather name" required>
+        </div>
+
+        <div class="kyc-field">
+          <label>WhatsApp Number <span class="required-star">*</span></label>
+          <input type="tel" placeholder="Enter WhatsApp number" required>
+        </div>
+
+        <div class="kyc-field">
+          <label>PAN Number <span class="required-star">*</span></label>
+          <input type="text" placeholder="Enter PAN number" required>
+        </div>
+
+      </div>
+
+      <hr class="kyc-divider">
+
+      <div class="kyc-upload-grid">
+
+        <div class="kyc-field">
+          <label>QR Code <span class="required-star">*</span></label>
+          <label class="kyc-upload-box">
+            <span id="qrText">Upload QR Code</span>
+            <img id="qrPreview" alt="QR Code Preview" style="display:none">
+            <input type="file" accept="image/*" required hidden onchange="previewKycImage(event,'qrPreview','qrText')">
+          </label>
+        </div>
+
+        <div class="kyc-field">
+          <label>Citizenship Front Image <span class="required-star">*</span></label>
+          <label class="kyc-upload-box">
+            <span id="frontText">Upload Front Image</span>
+            <img id="frontPreview" alt="Citizenship Front Preview" style="display:none">
+            <input type="file" accept="image/*" required hidden onchange="previewKycImage(event,'frontPreview','frontText')">
+          </label>
+        </div>
+
+        <div class="kyc-field">
+          <label>Citizenship Back Image <span class="required-star">*</span></label>
+          <label class="kyc-upload-box">
+            <span id="backText">Upload Back Image</span>
+            <img id="backPreview" alt="Citizenship Back Preview" style="display:none">
+            <input type="file" accept="image/*" required hidden onchange="previewKycImage(event,'backPreview','backText')">
+          </label>
+        </div>
+
+        <div class="kyc-field">
+          <label>PAN Image</label>
+          <label class="kyc-upload-box">
+            <span id="panText">Upload PAN Image</span>
+            <img id="panPreview" alt="PAN Image Preview" style="display:none">
+            <input type="file" accept="image/*" hidden onchange="previewKycImage(event,'panPreview','panText')">
+          </label>
+        </div>
+
+      </div>
+
+      <hr class="kyc-divider">
+
+      <div class="kyc-grid">
+
+        <div class="kyc-field">
+          <label>Type <span class="required-star">*</span></label>
+          <select required>
+            <option value="">Select Payment Type</option>
+            <option value="eSewa">eSewa</option>
+            <option value="Khalti">Khalti</option>
+            <option value="Bank">Bank</option>
+          </select>
+        </div>
+
+        <div class="kyc-field">
+          <label>Account Name <span class="required-star">*</span></label>
+          <input type="text" placeholder="Enter account name" required>
+        </div>
+
+        <div class="kyc-field">
+          <label>Account Number <span class="required-star">*</span></label>
+          <input type="text" placeholder="Enter account number" required>
+        </div>
+
+      </div>
+
+      <button type="submit" class="kyc-submit-btn">Save Changes</button>
+
+    </form>
+  </div>
+</section>
+
+<script>
+function previewKycImage(event, previewId, textId){
+  const file = event.target.files[0];
+  if(!file) return;
+
+  const reader = new FileReader();
+
+  reader.onload = function(e){
+    const preview = document.getElementById(previewId);
+    preview.src = e.target.result;
+    preview.style.display = 'block';
+    document.getElementById(textId).style.display = 'none';
+  };
+
+  reader.readAsDataURL(file);
+}
+</script>
 <section class="page" id="bank"><h2>Bank Details</h2><div class="card">Bank account details will appear here.</div></section>
 <section class="page" id="plan"><h2>Plan</h2><div class="card">Your active plan details will appear here.</div></section>
 <section class="page" id="link"><h2>Affiliate Link</h2><div class="card">Your personal affiliate link will appear here.</div></section>
