@@ -670,6 +670,56 @@ flex-shrink:0;
  }
 }
  
+/* Affiliate Dashboard - Size Improvements */
+
+.affiliate-member-card{
+ min-height:132px;
+ padding:18px;
+}
+
+.affiliate-member-card .member-profile{
+ gap:14px;
+}
+
+.affiliate-member-card .member-avatar{
+ width:72px;
+ height:72px;
+ min-width:72px;
+}
+
+.affiliate-member-card .member-details{
+ display:grid;
+ grid-template-columns:minmax(0,1fr) auto;
+ align-items:center;
+ column-gap:12px;
+ row-gap:8px;
+}
+
+.affiliate-member-card .member-details strong{
+ font-size:18px;
+}
+
+.affiliate-member-card .member-plan-badge{
+ padding:5px 10px;
+ font-size:12px;
+}
+
+#affiliate .income-card{
+ width:92%;
+ margin-left:auto;
+ margin-right:auto;
+ min-height:108px;
+ padding:12px;
+}
+
+@media(max-width:500px){
+ .affiliate-member-card .member-avatar{
+  width:66px;
+  height:66px;
+  min-width:66px;
+ }
+}
+ 
 /* User Profile Page */
 
 #profile .profile-card{
