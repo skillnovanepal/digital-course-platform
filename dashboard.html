@@ -1359,13 +1359,373 @@ function previewKycImage(event, previewId, textId){
   reader.readAsDataURL(file);
 }
 </script>
-<section class="page" id="bank"><h2>Bank Details</h2><div class="card">Bank account details will appear here.</div></section>
+<section class="page" id="bank">
+  <h2 class="kyc-heading">Bank Details</h2>
+  <hr class="kyc-divider">
+
+  <div class="kyc-card">
+    <h3 class="kyc-subheading">BANK ACCOUNT INFORMATION</h3>
+    <hr class="kyc-divider">
+
+    <div class="kyc-grid">
+
+      <div class="kyc-field">
+        <label>Account Holder Name</label>
+        <input type="text" placeholder="Account Holder Name" readonly>
+      </div>
+
+      <div class="kyc-field">
+        <label>Branch Name</label>
+        <input type="text" placeholder="Branch Name" readonly>
+      </div>
+
+      <div class="kyc-field">
+        <label>Account Number</label>
+        <input type="text" placeholder="Account Number" readonly>
+      </div>
+
+      <div class="kyc-field">
+        <label>Bank Name</label>
+        <input type="text" placeholder="Bank Name" readonly>
+      </div>
+
+      <div class="kyc-field">
+        <label>eSewa Payment Number</label>
+        <input type="text" placeholder="eSewa Payment Number" readonly>
+      </div>
+
+    </div>
+
+    <button type="button"
+      class="kyc-submit-btn"
+      style="background:#dc2626;"
+      onclick="alert('Email OTP feature will be connected in the next step.')">
+      Get OTP on email to make changes
+    </button>
+
+  </div>
+</section>
 <section class="page" id="plan"><h2>Plan</h2><div class="card">Your active plan details will appear here.</div></section>
-<section class="page" id="link"><h2>Affiliate Link</h2><div class="card">Your personal affiliate link will appear here.</div></section>
-<section class="page" id="payouts"><h2>Payouts</h2><div class="card">Your payout history will appear here.</div></section>
-<section class="page" id="withdrawal"><h2>Withdrawal Request</h2><div class="card">Withdrawal request form will appear here.</div></section>
-<section class="page" id="affiliates"><h2>My Affiliates</h2><div class="card">Your direct affiliates will appear here.</div></section>
-<section class="page" id="traffic"><h2>Traffic</h2><div class="card">Affiliate traffic details will appear here.</div></section>
+
+<section class="page" id="link">
+  <h2 class="kyc-heading">Affiliate Links</h2>
+  <hr class="kyc-divider">
+
+  <div class="kyc-card">
+    <h3 class="kyc-subheading">My Referral Link</h3>
+    <div class="kyc-field">
+      <input type="text" id="myReferralLink"
+        placeholder="Your referral link will appear here" readonly>
+    </div>
+    <button type="button" class="kyc-submit-btn"
+      style="background:#dc2626;"
+      onclick="copyAffiliateValue('myReferralLink')">
+      Copy Referral Link
+    </button>
+  </div>
+
+  <div class="kyc-card">
+    <h3 class="kyc-subheading">My Referral Code</h3>
+    <div class="kyc-field">
+      <input type="text" id="myReferralCode"
+        placeholder="Your SN referral code will appear here" readonly>
+    </div>
+    <button type="button" class="kyc-submit-btn"
+      style="background:#dc2626;"
+      onclick="copyAffiliateValue('myReferralCode')">
+      Copy Referral Code
+    </button>
+  </div>
+
+  <div class="kyc-card">
+    <h3 class="kyc-subheading">Generate Link for All Packages</h3>
+
+    <div class="kyc-field">
+      <label>Select Package</label>
+      <select id="affiliatePackage">
+        <option value="">Select Package</option>
+        <option value="Short Plan">Short Plan</option>
+        <option value="Medium Plan">Medium Plan</option>
+        <option value="Large Plan">Large Plan</option>
+      </select>
+    </div>
+
+    <button type="button" class="kyc-submit-btn"
+      onclick="generateAffiliateLink()">
+      Generate Link
+    </button>
+
+    <div class="kyc-field" style="margin-top:18px;">
+      <label>Generated Package Link</label>
+      <input type="text" id="generatedPackageLink"
+        placeholder="Your generated package link will appear here" readonly>
+    </div>
+
+    <button type="button" class="kyc-submit-btn"
+      style="background:#dc2626;"
+      onclick="copyAffiliateValue('generatedPackageLink')">
+      Copy Link
+    </button>
+  </div>
+</section>
+
+<script>
+function copyAffiliateValue(id){
+  const field = document.getElementById(id);
+
+  if(!field || !field.value){
+    alert('Link or referral code is not available yet.');
+    return;
+  }
+
+  navigator.clipboard.writeText(field.value)
+    .then(() => alert('Copied successfully!'))
+    .catch(() => alert('Unable to copy. Please try again.'));
+}
+
+function generateAffiliateLink(){
+  const selected = document.getElementById('affiliatePackage').value;
+
+  if(!selected){
+    alert('Please select a package first.');
+    return;
+  }
+
+  alert('Package link generation will be connected with your referral system in the next step.');
+}
+</script>
+ 
+
+<section class="page" id="payouts">
+  <h2 class="kyc-heading">Payouts</h2>
+  <hr class="kyc-divider">
+
+  <div class="kyc-card">
+    <div class="kyc-grid">
+
+      <div class="kyc-field">
+        <label>From</label>
+        <input type="date" id="payoutFromDate">
+      </div>
+
+      <div class="kyc-field">
+        <label>Select Date Range</label>
+        <select id="payoutDateRange">
+          <option value="">Select Date Range</option>
+          <option value="7">Last 7 Days</option>
+          <option value="30">Last 30 Days</option>
+          <option value="90">Last 90 Days</option>
+          <option value="180">Last 6 Months</option>
+          <option value="365">Last 1 Year</option>
+        </select>
+      </div>
+
+    </div>
+
+    <button type="button" class="kyc-submit-btn"
+      onclick="alert('Payout date filtering will be connected with payout records in the next step.')">
+      Filter ↓
+    </button>
+  </div>
+
+  <div class="kyc-card">
+    <h3 class="kyc-subheading">Payout History</h3>
+
+    <div style="width:100%;overflow-x:auto;">
+      <table style="width:100%;min-width:750px;border-collapse:collapse;text-align:left;">
+        <thead>
+          <tr style="background:#f1f5f9;">
+            <th style="padding:12px;">S.N.</th>
+            <th style="padding:12px;">Date</th>
+            <th style="padding:12px;">Amount</th>
+            <th style="padding:12px;">Payment Mode</th>
+            <th style="padding:12px;">Payment Details</th>
+            <th style="padding:12px;">Remarks</th>
+          </tr>
+        </thead>
+        <tbody id="payoutHistoryBody">
+          <tr>
+            <td colspan="6" style="padding:20px;text-align:center;color:#667085;">
+              No payout records available.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+ 
+
+<section class="page" id="withdrawal">
+  <h2 class="kyc-heading">Withdrawal Request</h2>
+  <hr class="kyc-divider">
+
+  <div class="kyc-card">
+    <button type="button" class="kyc-submit-btn"
+      onclick="alert('Withdrawal request form will be connected in the next step.')">
+      Make Request ↓
+    </button>
+  </div>
+
+  <div class="kyc-card">
+    <h3 class="kyc-subheading">Withdrawal History</h3>
+
+    <div class="kyc-grid">
+
+      <div class="kyc-field">
+        <label>From</label>
+        <select id="withdrawalStatusFilter">
+          <option value="all">All</option>
+          <option value="pending">Pending</option>
+          <option value="success">Success</option>
+        </select>
+      </div>
+
+      <div class="kyc-field">
+        <label>Select Date Range</label>
+        <select id="withdrawalDateRange">
+          <option value="">Select Date Range</option>
+          <option value="7">Last 7 Days</option>
+          <option value="30">Last 30 Days</option>
+          <option value="90">Last 90 Days</option>
+          <option value="180">Last 6 Months</option>
+          <option value="365">Last 1 Year</option>
+        </select>
+      </div>
+
+    </div>
+
+    <button type="button" class="kyc-submit-btn"
+      onclick="alert('Withdrawal filters will be connected with records in the next step.')">
+      Filter ↓
+    </button>
+  </div>
+
+  <div class="kyc-card">
+    <div style="width:100%;overflow-x:auto;">
+      <table style="width:100%;min-width:550px;border-collapse:collapse;text-align:left;">
+        <thead>
+          <tr style="background:#e2e8f0;">
+            <th style="padding:13px;">S.N.</th>
+            <th style="padding:13px;">Amount</th>
+            <th style="padding:13px;">Status</th>
+            <th style="padding:13px;">Date</th>
+          </tr>
+        </thead>
+
+        <tbody id="withdrawalHistoryBody">
+          <tr style="background:#f1f5f9;">
+            <td colspan="4" style="padding:20px;text-align:center;color:#667085;">
+              No withdrawal requests available.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+ 
+
+<section class="page" id="affiliates">
+  <h2 class="kyc-heading">Associates</h2>
+  <hr style="border:0;border-top:1px solid #222;margin:12px 0 20px;">
+
+  <div class="kyc-card">
+    <div style="width:100%;overflow-x:auto;">
+      <table style="width:100%;min-width:1050px;border-collapse:collapse;text-align:left;">
+        <thead>
+          <tr style="background:#e2e8f0;">
+            <th style="padding:13px;">S.N.</th>
+            <th style="padding:13px;">Name</th>
+            <th style="padding:13px;">Email</th>
+            <th style="padding:13px;">Enrollment Date &amp; Time</th>
+            <th style="padding:13px;">Contact Number</th>
+            <th style="padding:13px;">Package Name</th>
+            <th style="padding:13px;">Amount</th>
+          </tr>
+        </thead>
+
+        <tbody id="affiliatesTableBody">
+          <tr>
+            <td colspan="7" style="padding:20px;text-align:center;color:#667085;">
+              No associates available.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+ 
+
+<section class="page" id="traffic">
+  <h2 class="kyc-heading">Traffic Overview</h2>
+  <hr class="kyc-divider">
+
+  <div class="kyc-card">
+
+    <div class="kyc-grid">
+
+      <div class="kyc-field">
+        <label>Date Range</label>
+        <input type="date" id="trafficDateRange">
+      </div>
+
+      <div class="kyc-field">
+        <label>Package Type</label>
+        <select id="trafficPackageType">
+          <option value="">All Packages</option>
+          <option value="Short Plan">Short Plan</option>
+          <option value="Medium Plan">Medium Plan</option>
+          <option value="Large Plan">Large Plan</option>
+          <option value="High Plan">High Plan</option>
+        </select>
+      </div>
+
+      <div class="kyc-field" style="grid-column:1/-1;">
+        <label>Search</label>
+        <input type="search" id="trafficSearch"
+          placeholder="Enter Name, Phone or Email">
+      </div>
+
+    </div>
+
+    <button type="button" class="kyc-submit-btn"
+      onclick="alert('Traffic filters will be connected with affiliate records in the next step.')">
+      Filter ↓
+    </button>
+
+  </div>
+
+  <div class="kyc-card">
+    <div style="width:100%;overflow-x:auto;">
+      <table style="width:100%;min-width:1250px;border-collapse:collapse;text-align:left;">
+        <thead>
+          <tr style="background:#e2e8f0;">
+            <th style="padding:13px;">S.N.</th>
+            <th style="padding:13px;">Name</th>
+            <th style="padding:13px;">Email</th>
+            <th style="padding:13px;">Enrollment Date</th>
+            <th style="padding:13px;">Contact Number</th>
+            <th style="padding:13px;">Package Name</th>
+            <th style="padding:13px;">Sponsor</th>
+            <th style="padding:13px;">Level</th>
+            <th style="padding:13px;">Amount (Commission)</th>
+          </tr>
+        </thead>
+
+        <tbody id="trafficTableBody">
+          <tr>
+            <td colspan="9" style="padding:20px;text-align:center;color:#667085;">
+              No traffic records available.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+ 
 <section class="page" id="marketing"><h2>Marketing Material</h2><div class="card">Marketing resources will appear here.</div></section>
 <section class="page" id="social"><h2>Social Media Handles</h2><div class="card">Social media details will appear here.</div></section>
 <section class="page" id="webinar"><h2>Upcoming Webinar</h2><div class="card">Upcoming webinar details will appear here.</div></section>
