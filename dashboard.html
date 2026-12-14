@@ -386,6 +386,9 @@ h2{margin-top:0}
  .fullscreen-btn{width:100%}
 }
  /* My Courses Cards */
+
+/* My Courses - Premium Course Cards */
+
 .course-grid{
  display:grid;
  grid-template-columns:repeat(2,minmax(0,1fr));
@@ -395,34 +398,34 @@ h2{margin-top:0}
 
 .course-card-item{
  background:#fff;
- border:1px solid #e5e7eb;
+ border:1px solid #E2E8F0;
  border-radius:14px;
  padding:12px;
- text-align:center;
- box-shadow:0 3px 10px rgba(0,0,0,0.05);
- transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+ text-align:left;
+ box-shadow:0 4px 12px rgba(15,35,75,0.07);
+ transition:transform .2s ease,box-shadow .2s ease;
+ overflow:hidden;
 }
+
 .course-card-item:hover{
- transform:translateY(-4px);
- box-shadow:0 8px 20px rgba(36,87,214,0.15);
- border-color:#2457d6;
+ transform:translateY(-3px);
+ box-shadow:0 8px 20px rgba(36,87,214,0.13);
 }
 
 .course-card-item:active{
- transform:scale(0.98);
+ transform:scale(.98);
 }
+
 .course-thumbnail{
  aspect-ratio:16/9;
- background:linear-gradient(135deg,#dceaff,#edf2ff);
+ background:linear-gradient(135deg,#DCE8FF,#F0F4FF);
  border-radius:10px;
  display:flex;
  align-items:center;
  justify-content:center;
- margin-bottom:10px;
-}
-.course-thumbnail{
- flex-direction:column;
- gap:8px;
+ position:relative;
+ margin-bottom:12px;
+ overflow:hidden;
 }
 
 .course-logo{
@@ -434,29 +437,34 @@ h2{margin-top:0}
  justify-content:center;
  background:#fff;
  border-radius:16px;
- box-shadow:0 3px 10px rgba(36,87,214,0.12);
+ box-shadow:0 3px 12px rgba(36,87,214,.12);
 }
+
 .course-play-btn{
- width:36px;
- height:36px;
- border:0;
+ width:40px;
+ height:40px;
+ border:2px solid #fff;
  border-radius:50%;
- background:#2457d6;
+ background:#2457D6;
  color:#fff;
  font-size:17px;
  cursor:pointer;
- margin-top:4px;
-box-shadow:0 3px 8px rgba(36,87,214,0.25);
+ box-shadow:0 3px 10px rgba(36,87,214,.3);
 }
 
 .course-card-item h3{
  font-size:15px;
+ font-weight:700;
+ color:#172B4D;
+ text-align:left;
+ line-height:1.4;
  margin:8px 0;
 }
 
 .course-card-item p{
  color:#667085;
  font-size:12px;
+ text-align:left;
  margin:5px 0;
 }
 
@@ -471,6 +479,8 @@ box-shadow:0 3px 8px rgba(36,87,214,0.25);
  .course-card-item h3{
   font-size:13px;
  }
+}
+ 
 }/* Affiliate Dashboard Final Design */
 
 /* Affiliate Dashboard - Final Design */
