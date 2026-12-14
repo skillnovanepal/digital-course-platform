@@ -628,6 +628,120 @@ box-shadow:0 3px 8px rgba(36,87,214,0.25);
   min-width:56px;
  }
 }
+ 
+/* User Profile Page */
+
+#profile .profile-card{
+  background:#fff;
+  border:1px solid #e5e7eb;
+  border-radius:12px;
+  padding:18px;
+  margin-bottom:18px;
+}
+
+#profile .profile-section-title{
+  font-size:17px;
+  font-weight:700;
+  color:#2457d6;
+  margin:0 0 16px;
+}
+
+#profile .profile-field{
+  margin-bottom:15px;
+}
+
+#profile .profile-field label{
+  display:block;
+  font-size:13px;
+  font-weight:600;
+  color:#344054;
+  margin-bottom:7px;
+}
+
+#profile .profile-field input,
+#profile .profile-field select,
+#profile .profile-field textarea{
+  width:100%;
+  min-height:43px;
+  padding:10px 12px;
+  border:1px solid #d0d5dd;
+  border-radius:7px;
+  background:#fff;
+  color:#344054;
+  font-size:14px;
+  box-sizing:border-box;
+}
+
+#profile .profile-field input[readonly]{
+  background:#f2f4f7;
+  color:#667085;
+}
+
+#profile .profile-field textarea{
+  resize:vertical;
+}
+
+#profile .required-star{
+  color:#e03131;
+}
+
+#profile .sponsor-photo{
+  width:76px;
+  height:76px;
+  border-radius:9px;
+  border:1px solid #e5e7eb;
+  background:#f2f4f7;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  color:#667085;
+  font-size:12px;
+}
+
+#profile .sponsor-photo img,
+#profile .avatar-preview img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+#profile .avatar-preview{
+  width:112px;
+  height:112px;
+  border-radius:50%;
+  border:2px solid #d0d5dd;
+  background:#f2f4f7;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  color:#667085;
+  font-size:12px;
+  text-align:center;
+  margin:14px auto;
+}
+
+#profile .save-profile-btn{
+  width:100%;
+  padding:13px;
+  border:0;
+  border-radius:7px;
+  background:#d93636;
+  color:#fff;
+  font-size:15px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+#profile .profile-footer{
+  text-align:center;
+  color:#667085;
+  font-size:12px;
+  line-height:1.7;
+  margin-top:20px;
+}
+ 
 </style>
 </head>
 <body>
@@ -783,7 +897,105 @@ box-shadow:0 3px 8px rgba(36,87,214,0.25);
 </section>
  
 
-<section class="page" id="profile"><h2>Profile</h2><div class="card">Member profile details will appear here.</div></section>
+
+<section class="page" id="profile">
+  <h2>User Profile</h2>
+
+  <div class="profile-card">
+    <h3 class="profile-section-title">Sponsor Information</h3>
+
+    <div class="profile-field">
+      <label>Sponsor Name</label>
+      <input id="sponsorName" type="text" value="Loading..." readonly>
+    </div>
+
+    <div class="profile-field">
+      <label>Sponsor Email</label>
+      <input id="sponsorEmail" type="email" value="Loading..." readonly>
+    </div>
+
+    <div class="profile-field">
+      <label>Sponsor Phone</label>
+      <input id="sponsorPhone" type="text" value="Loading..." readonly>
+    </div>
+
+    <div class="profile-field">
+      <label>Sponsor Photo</label>
+      <div class="sponsor-photo" id="sponsorPhoto">No Image</div>
+    </div>
+  </div>
+
+  <div class="profile-card">
+    <h3 class="profile-section-title">Personal Information</h3>
+
+    <div class="profile-field">
+      <label>Registration Date</label>
+      <input id="registrationDate" type="text" value="Loading..." readonly>
+    </div>
+
+    <div class="profile-field">
+      <label>Name <span class="required-star">*</span></label>
+      <input id="profileFullName" type="text" readonly>
+    </div>
+
+    <div class="profile-field">
+      <label>Email <span class="required-star">*</span></label>
+      <input id="profileEmail" type="email" readonly>
+    </div>
+
+    <div class="profile-field">
+      <label>Phone <span class="required-star">*</span></label>
+      <input id="profilePhone" type="tel" placeholder="Enter Mobile Number" required>
+    </div>
+
+    <div class="profile-field">
+      <label>Gender <span class="required-star">*</span></label>
+      <select id="profileGender" required>
+        <option value="">Select Gender</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+      </select>
+    </div>
+
+    <div class="profile-field">
+      <label>Date of Birth</label>
+      <input id="profileDob" type="date">
+    </div>
+
+    <div class="profile-field">
+      <label>Address</label>
+      <textarea id="profileAddress" rows="3" placeholder="Enter Address"></textarea>
+    </div>
+
+    <div class="profile-field">
+      <label>City <span class="required-star">*</span></label>
+      <input id="profileCity" type="text" placeholder="Enter City" required>
+    </div>
+
+    <div class="profile-field">
+      <label>ZIP Code <span class="required-star">*</span></label>
+      <input id="profileZip" type="text" placeholder="Enter ZIP Code" required>
+    </div>
+
+    <div class="profile-field">
+      <label>Avatar</label>
+      <input id="profileAvatar" type="file" accept="image/jpeg,image/png,image/webp">
+      <div class="avatar-preview" id="profileAvatarPreview">
+        No Image Available
+      </div>
+    </div>
+
+    <button class="save-profile-btn" type="button" id="saveProfileBtn">
+      Save Changes
+    </button>
+
+    <div class="profile-footer">
+      © 2026 Skill Nova Nepal<br>
+      All Rights Reserved
+    </div>
+  </div>
+</section>
+ 
 <section class="page" id="kyc"><h2>KYC</h2><div class="card">KYC verification details will appear here.</div></section>
 <section class="page" id="bank"><h2>Bank Details</h2><div class="card">Bank account details will appear here.</div></section>
 <section class="page" id="plan"><h2>Plan</h2><div class="card">Your active plan details will appear here.</div></section>
@@ -842,6 +1054,297 @@ async function loadMemberData(){
  document.getElementById('memberId').textContent=data.member_id || 'Not assigned';
  document.getElementById('memberPlan').textContent='Not assigned';
 }
+ 
+// USER PROFILE: LOAD AND SAVE
+
+async function setupUserProfile(){
+  const {data:{session}} = await supabaseClient.auth.getSession();
+  if(!session) return;
+
+  const user = session.user;
+
+  document.getElementById('profileEmail').value = user.email || '';
+  document.getElementById('registrationDate').value =
+    user.created_at ? new Date(user.created_at).toLocaleDateString() : '';
+
+  const {data,error} = await supabaseClient
+    .from('profiles')
+    .select('full_name,mobile,gender,date_of_birth,address,city,zip_code,avatar_url,referred_by')
+    .eq('id',user.id)
+    .single();
+
+  if(error){
+    console.error('Profile load error:',error);
+    return;
+  }
+
+  document.getElementById('profileFullName').value = data.full_name || '';
+  document.getElementById('profilePhone').value = data.mobile || '';
+  document.getElementById('profileGender').value = data.gender || '';
+  document.getElementById('profileDob').value = data.date_of_birth || '';
+  document.getElementById('profileAddress').value = data.address || '';
+  document.getElementById('profileCity').value = data.city || '';
+  document.getElementById('profileZip').value = data.zip_code || '';
+
+  // Sponsor information
+  if(data.referred_by){
+    const {data:sponsor} = await supabaseClient
+      .from('profiles')
+      .select('full_name,mobile,avatar_url')
+      .eq('id',data.referred_by)
+      .single();
+
+    if(sponsor){
+      document.getElementById('sponsorName').value = sponsor.full_name || '';
+      document.getElementById('sponsorPhone').value = sponsor.mobile || '';
+      document.getElementById('sponsorEmail').value = 'Not available yet';
+
+      if(sponsor.avatar_url){
+        const {data:photo} = await supabaseClient.storage
+          .from('profile-avatars')
+          .createSignedUrl(sponsor.avatar_url,3600);
+
+        if(photo?.signedUrl){
+          document.getElementById('sponsorPhoto').innerHTML =
+            `<img src="${photo.signedUrl}" alt="Sponsor photo">`;
+        }
+      }
+    }
+  }else{
+    document.getElementById('sponsorName').value = 'Skill Nova Nepal';
+    document.getElementById('sponsorEmail').value = '—';
+    document.getElementById('sponsorPhone').value = '—';
+  }
+
+  // Existing profile photo
+  if(data.avatar_url){
+    const {data:photo} = await supabaseClient.storage
+      .from('profile-avatars')
+      .createSignedUrl(data.avatar_url,3600);
+
+    if(photo?.signedUrl){
+      document.getElementById('profileAvatarPreview').innerHTML =
+        `<img src="${photo.signedUrl}" alt="Profile photo">`;
+
+      document.querySelector('.member-avatar').innerHTML =
+        `<img src="${photo.signedUrl}" alt="Member photo">`;
+    }
+  }
+}
+
+// Selected photo preview
+document.getElementById('profileAvatar').addEventListener('change',function(){
+  const file = this.files[0];
+  if(!file) return;
+
+  if(file.size > 2 * 1024 * 1024){
+    alert('Photo must be 2 MB or smaller.');
+    this.value = '';
+    return;
+  }
+
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)){
+    alert('Only JPG, PNG or WEBP photos are allowed.');
+    this.value = '';
+    return;
+  }
+
+  const reader = new FileReader();
+  reader.onload = function(event){
+    document.getElementById('profileAvatarPreview').innerHTML =
+      `<img src="${event.target.result}" alt="Profile preview">`;
+  };
+  reader.readAsDataURL(file);
+});
+
+// Save profile
+document.getElementById('saveProfileBtn').addEventListener('click',async function(){
+  const {data:{session}} = await supabaseClient.auth.getSession();
+  if(!session) return alert('Please login again.');
+
+  const phone = document.getElementById('profilePhone').value.trim();
+  const gender = document.getElementById('profileGender').value;
+  const city = document.getElementById('profileCity').value.trim();
+  const zip = document.getElementById('profileZip').value.trim();
+
+  if(!phone || !gender || !city || !zip){
+    return alert('Please fill all required fields.');
+  }
+
+  this.disabled = true;
+  this.textContent = 'Saving...';
+
+  try{
+
+ 
+// USER PROFILE: LOAD AND SAVE
+
+async function setupUserProfile(){
+  const {data:{session}} = await supabaseClient.auth.getSession();
+  if(!session) return;
+
+  const user = session.user;
+
+  document.getElementById('profileEmail').value = user.email || '';
+  document.getElementById('registrationDate').value =
+    user.created_at ? new Date(user.created_at).toLocaleDateString() : '';
+
+  const {data,error} = await supabaseClient
+    .from('profiles')
+    .select('full_name,mobile,gender,date_of_birth,address,city,zip_code,avatar_url,referred_by')
+    .eq('id',user.id)
+    .single();
+
+  if(error){
+    console.error('Profile load error:',error);
+    return;
+  }
+
+  document.getElementById('profileFullName').value = data.full_name || '';
+  document.getElementById('profilePhone').value = data.mobile || '';
+  document.getElementById('profileGender').value = data.gender || '';
+  document.getElementById('profileDob').value = data.date_of_birth || '';
+  document.getElementById('profileAddress').value = data.address || '';
+  document.getElementById('profileCity').value = data.city || '';
+  document.getElementById('profileZip').value = data.zip_code || '';
+
+  // Sponsor information
+  if(data.referred_by){
+    const {data:sponsor} = await supabaseClient
+      .from('profiles')
+      .select('full_name,mobile,avatar_url')
+      .eq('id',data.referred_by)
+      .single();
+
+    if(sponsor){
+      document.getElementById('sponsorName').value = sponsor.full_name || '';
+      document.getElementById('sponsorPhone').value = sponsor.mobile || '';
+      document.getElementById('sponsorEmail').value = 'Not available yet';
+
+      if(sponsor.avatar_url){
+        const {data:photo} = await supabaseClient.storage
+          .from('profile-avatars')
+          .createSignedUrl(sponsor.avatar_url,3600);
+
+        if(photo?.signedUrl){
+          document.getElementById('sponsorPhoto').innerHTML =
+            `<img src="${photo.signedUrl}" alt="Sponsor photo">`;
+        }
+      }
+    }
+  }else{
+    document.getElementById('sponsorName').value = 'Skill Nova Nepal';
+    document.getElementById('sponsorEmail').value = '—';
+    document.getElementById('sponsorPhone').value = '—';
+  }
+
+  // Existing profile photo
+  if(data.avatar_url){
+    const {data:photo} = await supabaseClient.storage
+      .from('profile-avatars')
+      .createSignedUrl(data.avatar_url,3600);
+
+    if(photo?.signedUrl){
+      document.getElementById('profileAvatarPreview').innerHTML =
+        `<img src="${photo.signedUrl}" alt="Profile photo">`;
+
+      document.querySelector('.member-avatar').innerHTML =
+        `<img src="${photo.signedUrl}" alt="Member photo">`;
+    }
+  }
+}
+
+// Selected photo preview
+document.getElementById('profileAvatar').addEventListener('change',function(){
+  const file = this.files[0];
+  if(!file) return;
+
+  if(file.size > 2 * 1024 * 1024){
+    alert('Photo must be 2 MB or smaller.');
+    this.value = '';
+    return;
+  }
+
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)){
+    alert('Only JPG, PNG or WEBP photos are allowed.');
+    this.value = '';
+    return;
+  }
+
+  const reader = new FileReader();
+  reader.onload = function(event){
+    document.getElementById('profileAvatarPreview').innerHTML =
+      `<img src="${event.target.result}" alt="Profile preview">`;
+  };
+  reader.readAsDataURL(file);
+});
+
+// Save profile
+document.getElementById('saveProfileBtn').addEventListener('click',async function(){
+  const {data:{session}} = await supabaseClient.auth.getSession();
+  if(!session) return alert('Please login again.');
+
+  const phone = document.getElementById('profilePhone').value.trim();
+  const gender = document.getElementById('profileGender').value;
+  const city = document.getElementById('profileCity').value.trim();
+  const zip = document.getElementById('profileZip').value.trim();
+
+  if(!phone || !gender || !city || !zip){
+    return alert('Please fill all required fields.');
+  }
+
+  this.disabled = true;
+  this.textContent = 'Saving...';
+
+  try{
+    let avatarPath = null;
+    const file = document.getElementById('profileAvatar').files[0];
+
+    if(file){
+      const ext = file.type === 'image/jpeg' ? 'jpg' :
+                  file.type === 'image/png' ? 'png' : 'webp';
+
+      avatarPath = `${session.user.id}/${Date.now()}.${ext}`;
+
+      const {error:uploadError} = await supabaseClient.storage
+        .from('profile-avatars')
+        .upload(avatarPath,file,{contentType:file.type});
+
+      if(uploadError) throw uploadError;
+    }
+
+    const updates = {
+      mobile:phone,
+      gender:gender,
+      date_of_birth:document.getElementById('profileDob').value || null,
+      address:document.getElementById('profileAddress').value.trim(),
+      city:city,
+      zip_code:zip
+    };
+
+    if(avatarPath) updates.avatar_url = avatarPath;
+
+    const {error:saveError} = await supabaseClient
+      .from('profiles')
+      .update(updates)
+      .eq('id',session.user.id);
+
+    if(saveError) throw saveError;
+
+    alert('Profile updated successfully!');
+    await setupUserProfile();
+
+  }catch(error){
+    console.error('Profile save error:',error);
+    alert('Could not save profile: ' + error.message);
+  }finally{
+    this.disabled = false;
+    this.textContent = 'Save Changes';
+  }
+});
+
+setupUserProfile();
+ 
 const courseCatalog = [
  {name:'Communication Skills',plan:'Short',count:15,icon:'💬'},
  {name:'Affiliate Marketing',plan:'Short',count:5,icon:'🔗'},
