@@ -685,9 +685,9 @@ margin-right:auto;
 }
 
 .affiliate-member-card .member-avatar{
- width:82px;
- height:82px;
- min-width:82px;
+ width:85px;
+ height:85px;
+ min-width:85px;
 }
 
 .affiliate-member-card .member-details{
@@ -721,8 +721,6 @@ margin-right:auto;
  max-width:100%;
  font-size:20px;
  white-space:nowrap;
- overflow:hidden;
- text-overflow:ellipsis;
  vertical-align:bottom;
 }
 
@@ -741,9 +739,9 @@ margin-right:auto;
 
 @media(max-width:500px){
  .affiliate-member-card .member-avatar{
-  width:66px;
-  height:66px;
-  min-width:66px;
+  width:85px;
+  height:85px;
+  min-width:85px;
  }
 }
  
@@ -961,7 +959,12 @@ margin-right:auto;
 
     <div>
      <p>ID: <strong id="memberId">Loading...</strong>
-      <button class="copy-btn" onclick="copyMemberId()" title="Copy ID" aria-label="Copy ID">📋</button>
+      <button class="copy-btn" onclick="copyMemberId()" title="Copy ID" aria-label="Copy ID">
+ <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="8" y="8" width="12" height="12" rx="2"/>
+  <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>
+ </svg>
+      </button>
      </p>
     </div>
    </div>
