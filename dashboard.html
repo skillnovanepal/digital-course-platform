@@ -1050,12 +1050,12 @@ async function loadMemberData(){
   return;
  }
 
- document.getElementById('memberName').textContent=data.full_name || 'Member';
+ docu/ment.getElementById('memberName').textContent=data.full_name || 'Member';
  document.getElementById('memberId').textContent=data.member_id || 'Not assigned';
  document.getElementById('memberPlan').textContent='Not assigned';
 }
  
-// USER PROFILE: LOAD AND SAVE
+/ USER PROFILE: LOAD AND SAVE
 
 async function setupUserProfile(){
   const {data:{session}} = await supabaseClient.auth.getSession();
@@ -1072,90 +1072,6 @@ async function setupUserProfile(){
     .select('full_name,mobile,gender,date_of_birth,address,city,zip_code,avatar_url,referred_by')
     .eq('id',user.id)
     .single();
-
-  if(error){
-    console.error('Profile load error:',error);
-    return;
-  }
-
-  document.getElementById('profileFullName').value = data.full_name || '';
-  document.getElementById('profilePhone').value = data.mobile || '';
-  document.getElementById('profileGender').value = data.gender || '';
-  document.getElementById('profileDob').value = data.date_of_birth || '';
-  document.getElementById('profileAddress').value = data.address || '';
-  document.getElementById('profileCity').value = data.city || '';
-  document.getElementById('profileZip').value = data.zip_code || '';
-
-  // Sponsor information
-  if(data.referred_by){
-    const {data:sponsor} = await supabaseClient
-      .from('profiles')
-      .select('full_name,mobile,avatar_url')
-      .eq('id',data.referred_by)
-      .single();
-
-    if(sponsor){
-      document.getElementById('sponsorName').value = sponsor.full_name || '';
-      document.getElementById('sponsorPhone').value = sponsor.mobile || '';
-      document.getElementById('sponsorEmail').value = 'Not available yet';
-
-      if(sponsor.avatar_url){
-        const {data:photo} = await supabaseClient.storage
-          .from('profile-avatars')
-          .createSignedUrl(sponsor.avatar_url,3600);
-
-        if(photo?.signedUrl){
-          document.getElementById('sponsorPhoto').innerHTML =
-            `<img src="${photo.signedUrl}" alt="Sponsor photo">`;
-        }
-      }
-    }
-  }else{
-    document.getElementById('sponsorName').value = 'Skill Nova Nepal';
-    document.getElementById('sponsorEmail').value = '—';
-    document.getElementById('sponsorPhone').value = '—';
-  }
-
-  // Existing profile photo
-  if(data.avatar_url){
-    const {data:photo} = await supabaseClient.storage
-      .from('profile-avatars')
-      .createSignedUrl(data.avatar_url,3600);
-
-    if(photo?.signedUrl){
-      document.getElementById('profileAvatarPreview').innerHTML =
-        `<img src="${photo.signedUrl}" alt="Profile photo">`;
-
-      document.querySelector('.member-avatar').innerHTML =
-        `<img src="${photo.signedUrl}" alt="Member photo">`;
-    }
-  }
-}
-
-// Selected photo preview
-document.getElementById('profileAvatar').addEventListener('change',function(){
-  const file = this.files[0];
-  if(!file) return;
-
-  if(file.size > 2 * 1024 * 1024){
-    alert('Photo must be 2 MB or smaller.');
-    this.value = '';
-    return;
-  }
-
-  if(!['image/jpeg','image/png','image/webp'].includes(file.type)){
-    alert('Only JPG, PNG or WEBP photos are allowed.');
-    this.value = '';
-    return;
-  }
-
-  const reader = new FileReader();
-  reader.onload = function(event){
-    document.getElementById('profileAvatarPreview').innerHTML =
-      `<img src="${event.target.result}" alt="Profile preview">`;
-  };
-  reader.readAsDataURL(file);
-
 // USER PROFILE: LOAD AND SAVE
 
 async function setupUserProfile(){
