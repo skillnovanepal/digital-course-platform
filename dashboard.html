@@ -1050,28 +1050,12 @@ async function loadMemberData(){
   return;
  }
 
- docu/ment.getElementById('memberName').textContent=data.full_name || 'Member';
+ document.getElementById('memberName').textContent=data.full_name || 'Member';
  document.getElementById('memberId').textContent=data.member_id || 'Not assigned';
  document.getElementById('memberPlan').textContent='Not assigned';
 }
  
-/ USER PROFILE: LOAD AND SAVE
 
-async function setupUserProfile(){
-  const {data:{session}} = await supabaseClient.auth.getSession();
-  if(!session) return;
-
-  const user = session.user;
-
-  document.getElementById('profileEmail').value = user.email || '';
-  document.getElementById('registrationDate').value =
-    user.created_at ? new Date(user.created_at).toLocaleDateString() : '';
-
-  const {data,error} = await supabaseClient
-    .from('profiles')
-    .select('full_name,mobile,gender,date_of_birth,address,city,zip_code,avatar_url,referred_by')
-    .eq('id',user.id)
-    .single();
 // USER PROFILE: LOAD AND SAVE
 
 async function setupUserProfile(){
