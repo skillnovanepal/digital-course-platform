@@ -594,7 +594,7 @@ function openLogin(){
 const planPrices = {
  'Mini Plan':'699',
  'Standard Plan':'1,899',
- 'Advanced Plan':'2,899',
+ 'Advance Plan':'2,899',
  'Master Plan':'5,899'
 };
 
@@ -637,11 +637,11 @@ document.querySelectorAll('.choose-plan').forEach(button=>{
   const plan = button.dataset.plan.split(' — ')[0];
 
   const planLinks = {
-   'Mini Plan':'Mini%20plan.html',
-   'Standard Plan':'Standard%20plan.html',
-   'Advance Plan':'Advance%20plan.html',
-   'Master Plan':'Master%20plan.html'
-  };
+ 'Mini Plan':'Short%20plan.html',
+ 'Standard Plan':'Medium%20plan.html',
+ 'Advance Plan':'Large%20plan.html',
+ 'Master Plan':'High%20plan.html'
+};
 
   if(planLinks[plan]){
    window.location.href = planLinks[plan];
