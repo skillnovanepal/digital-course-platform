@@ -726,6 +726,12 @@ document.getElementById('registerForm').addEventListener('submit',async event=>{
 if(requestedPlan && Object.prototype.hasOwnProperty.call(planPrices, requestedPlan)){
  openRegister(requestedPlan);
 }
+ const requestedReferralCode = new URLSearchParams(window.location.search).get('ref');
+
+if(requestedReferralCode){
+ document.getElementById('masterPromoCode').value =
+  requestedReferralCode.toUpperCase();
+}
 document.getElementById('year').textContent=new Date().getFullYear();
 
 </script>
