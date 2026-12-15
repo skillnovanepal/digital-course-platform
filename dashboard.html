@@ -1997,7 +1997,7 @@ async function loadMemberData(){
 
  const {data,error}=await supabaseClient
   .from('profiles')
-  .select('full_name,member_id')
+  .select('full_name,member_id,selected_plan')
   .eq('id',session.user.id)
   .single();
 
