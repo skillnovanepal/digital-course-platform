@@ -699,6 +699,7 @@ document.getElementById('registerForm').addEventListener('submit',async event=>{
     full_name:document.getElementById('fullName').value.trim(),
     mobile:document.getElementById('mobileNumber').value.trim(),
     promo_code:promoInput.value.trim().toUpperCase(),
+    selected_plan:new URLSearchParams(window.location.search).get('plan') || '',
     joining_purpose:document.getElementById('joiningPurpose').value
    }}
   });
