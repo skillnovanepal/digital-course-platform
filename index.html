@@ -332,13 +332,13 @@ footer{background:#041334;color:white;padding:35px 0 20px}
     
    </article>
    <article class="plan medium">
-    <div class="pass-letter">M</div><div class="plan-content"><h3>Basic Plan</h3><ul><li>All Mini Plan Courses — FREE</li><li>Communication Skills</li><li>Affiliate Marketing</li><li>Personality Development</li><li>CapCut Video Editing</li><li>Canva Design Mastery</li><li>Professional Video Editing: Basic to Advanced</li></ul><div class="price-old">NPR 2,499</div><div class="price">NPR 1,899</div><span class="vat">13% VAT included</span><button class="btn choose-plan" data-plan="Basic Plan — NPR 1,899">Choose This Plan →</button></div>
+    <div class="pass-letter">S</div><div class="plan-content"><h3>Standard Plan</h3><ul><li>All Mini Plan Courses — FREE</li><li>Communication Skills</li><li>Affiliate Marketing</li><li>Personality Development</li><li>CapCut Video Editing</li><li>Canva Design Mastery</li><li>Professional Video Editing: Basic to Advanced</li></ul><div class="price-old">NPR 2,499</div><div class="price">NPR 1,899</div><span class="vat">13% VAT included</span><button class="btn choose-plan" data-plan="Standard Plan — NPR 1,899">Choose This Plan →</button></div>
    </article>
    <article class="plan large">
-    <div class="pass-letter">L</div><div class="plan-content"><h3>Standard Plan</h3><ul><li>All Basic Plan Courses — FREE</li><li>Communication Skills</li><li>Affiliate Marketing</li><li>Personality Development</li><li>CapCut Video Editing</li><li>Canva Design Mastery</li><li>Professional Video Editing: Basic to Advanced</li><li>AI Tools</li><li>Daraz Affiliate</li><li>Live Classes &amp; Support</li></ul><div class="price-old">NPR 3,499</div><div class="price">NPR 2,899</div><span class="vat">13% VAT included</span><button class="btn choose-plan" data-plan="Standard Plan — NPR 2,899">Choose This Plan →</button></div>
+    <div class="pass-letter">A</div><div class="plan-content"><h3>Advance Plan</h3><ul><li>All Standard Plan Courses — FREE</li><li>Communication Skills</li><li>Affiliate Marketing</li><li>Personality Development</li><li>CapCut Video Editing</li><li>Canva Design Mastery</li><li>Professional Video Editing: Basic to Advanced</li><li>AI Tools</li><li>Daraz Affiliate</li><li>Live Classes &amp; Support</li></ul><div class="price-old">NPR 3,499</div><div class="price">NPR 2,899</div><span class="vat">13% VAT included</span><button class="btn choose-plan" data-plan="Advance Plan — NPR 2,899">Choose This Plan →</button></div>
    </article>
    <article class="plan high">
-    <div class="pass-letter">H</div><div class="plan-content"><h3>Prime Plan</h3><ul><li>All Standard Plan Courses — FREE</li><li>Communication Skills</li><li>Affiliate Marketing</li><li>Personality Development</li><li>CapCut Video Editing</li><li>Canva Design Mastery</li><li>Professional Video Editing: Basic to Advanced</li><li>AI Tools</li><li>Daraz Affiliate</li><li>Live Classes &amp; Support</li><li>MeroShare</li><li>YouTube Mastery</li></ul><div class="price-old">NPR 7,599</div><div class="price">NPR 5,899</div><span class="vat">13% VAT included</span><button class="btn choose-plan" data-plan="Prime Plan — NPR 5,899">Choose This Plan →</button></div>
+    <div class="pass-letter">M</div><div class="plan-content"><h3>Master Plan</h3><ul><li>All Advance Plan Courses — FREE</li><li>Communication Skills</li><li>Affiliate Marketing</li><li>Personality Development</li><li>CapCut Video Editing</li><li>Canva Design Mastery</li><li>Professional Video Editing: Basic to Advanced</li><li>AI Tools</li><li>Daraz Affiliate</li><li>Live Classes &amp; Support</li><li>MeroShare</li><li>YouTube Mastery</li></ul><div class="price-old">NPR 7,599</div><div class="price">NPR 5,899</div><span class="vat">13% VAT included</span><button class="btn choose-plan" data-plan="Master Plan — NPR 5,899">Choose This Plan →</button></div>
    </article>
   </div>
   <p class="plan-note">Plan details and course access will be confirmed before enrollment.</p>
@@ -592,10 +592,10 @@ function openLogin(){
  window.scrollTo({top:0,behavior:'smooth'});
 }
 const planPrices = {
- 'Short Plan':'699',
- 'Medium Plan':'1,899',
- 'Large Plan':'2,899',
- 'High Plan':'5,899'
+ 'Mini Plan':'699',
+ 'Standard Plan':'1,899',
+ 'Advanced Plan':'2,899',
+ 'Prime Plan':'5,899'
 };
 
 function openRegister(plan){
@@ -637,10 +637,10 @@ document.querySelectorAll('.choose-plan').forEach(button=>{
   const plan = button.dataset.plan.split(' — ')[0];
 
   const planLinks = {
-   'Short Plan':'Short%20plan.html',
-   'Medium Plan':'Medium%20plan.html',
-   'Large Plan':'Large%20plan.html',
-   'High Plan':'High%20plan.html'
+   'Mini Plan':'Mini%20plan.html',
+   'Standard Plan':'Standard%20plan.html',
+   'Advance Plan':'Advance%20plan.html',
+   'Master Plan':'Master%20plan.html'
   };
 
   if(planLinks[plan]){
