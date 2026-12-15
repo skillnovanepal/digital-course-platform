@@ -1709,13 +1709,25 @@ function copyAffiliateValue(id){
 
 function generateAffiliateLink(){
   const selected = document.getElementById('affiliatePackage').value;
+  const referralCode = document.getElementById('myReferralCode').value.trim();
 
   if(!selected){
     alert('Please select a package first.');
     return;
   }
 
-  alert('Package link generation will be connected with your referral system in the next step.');
+  if(!referralCode){
+    alert('Your referral code is not available. Please refresh the dashboard.');
+    return;
+  }
+
+  const referralUrl = new URL('index.html', window.location.href);
+
+  referralUrl.searchParams.set('plan', selected);
+  referralUrl.searchParams.set('ref', referralCode);
+  referralUrl.hash = 'register';
+
+  document.getElementById('generatedPackageLink').value = referralUrl.href;
 }
 </script>
  
