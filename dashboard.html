@@ -1858,10 +1858,23 @@ function generateAffiliateLink(){
   <div class="kyc-card">
     <div class="kyc-grid">
 
-      <div class="kyc-field">
-        <label>From</label>
-        <input type="date" id="payoutFromDate">
-      </div>
+      
+<div class="kyc-field">
+  <label>From - To (Date Range)</label>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+    <div>
+      <label style="font-size:12px;">Start Date</label>
+      <input type="date" id="payoutFromDate">
+    </div>
+
+    <div>
+      <label style="font-size:12px;">End Date</label>
+      <input type="date" id="payoutToDate">
+    </div>
+  </div>
+</div>
+      
 
       <div class="kyc-field">
         <label>Select Date Range</label>
