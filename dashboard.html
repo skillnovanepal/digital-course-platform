@@ -1569,8 +1569,8 @@ margin-right:auto;
         </div>
 
         <div class="kyc-field">
-          <label>PAN Number <span class="required-star">*</span></label>
-          <input type="text" placeholder="Enter PAN number" required>
+          <label>PAN Number (Optional)</label>
+<input type="text" placeholder="Enter PAN number">
         </div>
 
       </div>
@@ -1580,11 +1580,11 @@ margin-right:auto;
       <div class="kyc-upload-grid">
 
         <div class="kyc-field">
-          <label>QR Code <span class="required-star">*</span></label>
+          <label>QR Code</label>
           <label class="kyc-upload-box">
             <span id="qrText">Upload QR Code</span>
             <img id="qrPreview" alt="QR Code Preview" style="display:none">
-            <input type="file" accept="image/*" required hidden onchange="previewKycImage(event,'qrPreview','qrText')">
+            <input type="file" accept="image/*" hidden onchange="previewKycImage(event,'qrPreview','qrText')">
           </label>
         </div>
 
