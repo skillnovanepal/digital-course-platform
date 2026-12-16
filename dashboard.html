@@ -2214,7 +2214,7 @@ const supabaseClient=window.supabase.createClient(
   const filePath = `${userId}/${Date.now()}_${fieldName}.${extension}`;
 
   const { data, error } = await supabaseClient.storage
-    .from('kyc-documents')
+    .from('kyc-document')
     .upload(filePath, file);
 
   if (error) throw error;
