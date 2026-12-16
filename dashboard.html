@@ -2813,6 +2813,11 @@ function showPage(page,button){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
  target.classList.add('active');
   
+if(['marketing','traffic','withdrawal','payouts','link','plan','bank','social','webinar'].includes(page)){
+  window.scrollTo(0,0);
+}
+  
+  
 
  document.querySelectorAll('.sidebar button').forEach(b=>b.classList.remove('active'));
 
