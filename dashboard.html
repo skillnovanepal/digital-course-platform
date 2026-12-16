@@ -2809,13 +2809,7 @@ function showPage(page,button){
 
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
  target.classList.add('active');
-  if(page === 'social'){
-  requestAnimationFrame(() => {
-    const headerHeight = document.querySelector('header').offsetHeight;
-    const pageTop = target.getBoundingClientRect().top + window.scrollY;
-    window.scrollTo(0, Math.max(0, pageTop - headerHeight));
-  });
-  }
+  
 
  document.querySelectorAll('.sidebar button').forEach(b=>b.classList.remove('active'));
 
