@@ -1041,6 +1041,125 @@ margin-right:auto;
   }
 }
  
+/* KYC Matching Style - Other Dashboard Sections */
+#link .kyc-heading,
+#payouts .kyc-heading,
+#withdrawal .kyc-heading,
+#traffic .kyc-heading {
+  font-size:22px;
+  font-weight:700;
+  color:#172033;
+  margin:0 0 6px;
+}
+
+#link .kyc-divider,
+#payouts .kyc-divider,
+#withdrawal .kyc-divider,
+#traffic .kyc-divider {
+  border:0;
+  border-top:1px solid #e5e7eb;
+  margin:12px 0 20px;
+}
+
+#link .kyc-card,
+#payouts .kyc-card,
+#withdrawal .kyc-card,
+#traffic .kyc-card {
+  background:#fff;
+  border:1px solid #e5e7eb;
+  border-radius:12px;
+  padding:20px;
+  margin-bottom:18px;
+}
+
+#link .kyc-grid,
+#payouts .kyc-grid,
+#withdrawal .kyc-grid,
+#traffic .kyc-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+}
+
+#link .kyc-field,
+#payouts .kyc-field,
+#withdrawal .kyc-field,
+#traffic .kyc-field {
+  min-width:0;
+}
+
+#link .kyc-field label,
+#payouts .kyc-field label,
+#withdrawal .kyc-field label,
+#traffic .kyc-field label {
+  display:block;
+  font-size:14px;
+  font-weight:600;
+  color:#344054;
+  margin-bottom:7px;
+}
+
+#link .kyc-field input,
+#link .kyc-field select,
+#payouts .kyc-field input,
+#payouts .kyc-field select,
+#withdrawal .kyc-field input,
+#withdrawal .kyc-field select,
+#traffic .kyc-field input,
+#traffic .kyc-field select {
+  width:100%;
+  min-height:44px;
+  padding:10px 12px;
+  border:1px solid #d0d5dd;
+  border-radius:8px;
+  background:#fff;
+  font-size:14px;
+  color:#172033;
+  box-sizing:border-box;
+}
+
+#link .kyc-submit-btn,
+#payouts .kyc-submit-btn,
+#withdrawal .kyc-submit-btn,
+#traffic .kyc-submit-btn {
+  width:100%;
+  min-height:46px;
+  border:0;
+  border-radius:8px;
+  background:#2457d6;
+  color:#fff;
+  font-size:15px;
+  font-weight:700;
+  cursor:pointer;
+  margin-top:20px;
+}
+
+#link .kyc-subheading,
+#payouts .kyc-subheading,
+#withdrawal .kyc-subheading,
+#traffic .kyc-subheading {
+  font-size:17px;
+  font-weight:700;
+  margin:0 0 10px;
+  color:#172033;
+}
+
+@media(max-width:600px){
+  #link .kyc-card,
+  #payouts .kyc-card,
+  #withdrawal .kyc-card,
+  #traffic .kyc-card {
+    padding:15px;
+  }
+
+  #link .kyc-grid,
+  #payouts .kyc-grid,
+  #withdrawal .kyc-grid,
+  #traffic .kyc-grid {
+    grid-template-columns:1fr;
+  }
+}
+  
 /* Mobile Hamburger Menu Design */
 @media (max-width:700px){
 
