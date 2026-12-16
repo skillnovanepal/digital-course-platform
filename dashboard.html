@@ -2422,8 +2422,6 @@ async function loadKYCStatus() {
           const img = document.getElementById(imageId);
           img.src = imageData.signedUrl;
           img.style.display = 'block';
-          img.style.cursor = 'pointer';
-          img.onclick = () => window.open(imageData.signedUrl, '_blank');
           document.getElementById(textId).style.display = 'none';
         }
       }
