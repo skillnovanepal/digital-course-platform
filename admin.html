@@ -1,1 +1,349 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skill Nova Nepal - Admin Panel</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f4f7fc;
+  color:#172033;
+}
+header{
+  background:#fff;
+  padding:16px 22px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #e5e7eb;
+}
+header h2{margin:0;color:#2457d6;font-size:20px}
+button{
+  border:0;
+  border-radius:7px;
+  padding:10px 15px;
+  cursor:pointer;
+  font-size:14px;
+}
+.logout{background:#fee2e2;color:#b42318}
+main{max-width:1100px;margin:25px auto;padding:0 16px}
+.card{
+  background:#fff;
+  border:1px solid #e5e7eb;
+  border-radius:12px;
+  padding:18px;
+  margin-bottom:18px;
+}
+.top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.top h2{margin:0;font-size:21px}
+.refresh{background:#2457d6;color:#fff}
+.notice{color:#667085;font-size:14px}
+.application{
+  border:1px solid #e5e7eb;
+  border-radius:10px;
+  padding:17px;
+  margin-top:15px;
+}
+.application h3{margin:0 0 12px}
+.details{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  font-size:14px;
+  overflow-wrap:anywhere;
+}
+.details p{margin:5px 0}
+.documents{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:15px;
+}
+.documents a{
+  display:inline-block;
+  background:#eaf0ff;
+  color:#2457d6;
+  padding:9px 12px;
+  border-radius:7px;
+  text-decoration:none;
+  font-size:13px;
+}
+.actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:17px;
+}
+.approve{background:#15803d;color:#fff}
+.reject{background:#dc2626;color:#fff}
+.status{
+  display:inline-block;
+  padding:5px 10px;
+  border-radius:20px;
+  font-size:12px;
+  background:#fff3cd;
+  color:#8a5a00;
+}
+.empty{text-align:center;color:#667085;padding:25px}
+#errorBox{color:#b42318;white-space:pre-wrap}
+@media(max-width:600px){
+  .details{grid-template-columns:1fr}
+  header{padding:14px}
+  main{margin:16px auto}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>Skill Nova Nepal | Admin</h2>
+  <button class="logout" id="logoutBtn">Logout</button>
+</header>
+
+<main>
+  <div class="card top">
+    <div>
+      <h2>KYC Applications</h2>
+      <p class="notice">Review member documents and approve or reject KYC.</p>
+    </div>
+    <button class="refresh" id="refreshBtn">Refresh</button>
+  </div>
+
+  <div class="card">
+    <p id="message" class="notice">Checking admin access...</p>
+    <div id="errorBox"></div>
+    <div id="applications"></div>
+  </div>
+</main>
+
+<script>
+const SUPABASE_URL = 'https://gnkmzvzabgsiubgbaral.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_tOembmrxDNsr1fKbIydOaw_5_tcq1Y0';
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+const message = document.getElementById('message');
+const applications = document.getElementById('applications');
+const errorBox = document.getElementById('errorBox');
+
+let currentAdmin = null;
+
+function escapeHTML(value){
+  return String(value ?? '').replace(/[&<>"']/g, function(char){
+    return {
+      '&':'&amp;',
+      '<':'&lt;',
+      '>':'&gt;',
+      '"':'&quot;',
+      "'":'&#39;'
+    }[char];
+  });
+}
+
+async function checkAdmin(){
+  message.textContent = 'Checking login...';
+
+  const {data:{session},error:sessionError} =
+    await supabaseClient.auth.getSession();
+
+  if(sessionError || !session){
+    window.location.href = 'index.html';
+    return;
+  }
+
+  currentAdmin = session.user;
+
+  const {data:isAdmin,error:adminError} =
+    await supabaseClient.rpc('is_admin');
+
+  if(adminError || isAdmin !== true){
+    document.body.innerHTML =
+      '<div style="padding:40px;text-align:center;font-family:Arial">' +
+      '<h2>Access Denied</h2>' +
+      '<p>This account does not have admin permission.</p>' +
+      '<button onclick="window.location.href=\'dashboard.html\'">Go to Dashboard</button>' +
+      '</div>';
+    return;
+  }
+
+  await loadApplications();
+}
+
+async function getDocumentLink(path){
+  if(!path) return null;
+
+  const {data,error} = await supabaseClient.storage
+    .from('kyc-documents')
+    .createSignedUrl(path,300);
+
+  if(error){
+    console.error(error);
+    return null;
+  }
+
+  return data.signedUrl;
+}
+
+async function loadApplications(){
+  message.textContent = 'Loading KYC applications...';
+  applications.innerHTML = '';
+  errorBox.textContent = '';
+
+  const {data,error} = await supabaseClient
+    .from('kyc_submissions')
+    .select('*')
+    .order('submitted_at',{ascending:false});
+
+  if(error){
+    message.textContent = 'Could not load applications.';
+    errorBox.textContent = error.message;
+    return;
+  }
+
+  message.textContent = 'Total applications: ' + data.length;
+
+  if(!data.length){
+    applications.innerHTML =
+      '<div class="empty">No KYC applications found.</div>';
+    return;
+  }
+
+  for(const item of data){
+    const frontLink = await getDocumentLink(item.citizenship_front_path);
+    const backLink = await getDocumentLink(item.citizenship_back_path);
+    const panLink = await getDocumentLink(item.pan_card_path);
+
+    const status = (item.status || 'pending').toLowerCase();
+
+    const card = document.createElement('div');
+    card.className = 'application';
+
+    card.innerHTML = `
+      <h3>${escapeHTML(item.full_name || 'Member')}</h3>
+      <span class="status">${escapeHTML(status.toUpperCase())}</span>
+
+      <div class="details">
+        <div>
+          <p><b>User ID:</b> ${escapeHTML(item.user_id)}</p>
+          <p><b>Father's Name:</b> ${escapeHTML(item.father_name)}</p>
+          <p><b>WhatsApp:</b> ${escapeHTML(item.whatsapp_number)}</p>
+          <p><b>Submitted:</b> ${escapeHTML(item.submitted_at)}</p>
+        </div>
+        <div>
+          <p><b>Payment Type:</b> ${escapeHTML(item.payment_type)}</p>
+          <p><b>Account Name:</b> ${escapeHTML(item.account_name)}</p>
+          <p><b>Account Number:</b> ${escapeHTML(item.account_number)}</p>
+          <p><b>Bank:</b> ${escapeHTML(item.bank_name)}</p>
+          <p><b>Bank Holder:</b> ${escapeHTML(item.bank_holder_name)}</p>
+          <p><b>Bank Account:</b> ${escapeHTML(item.bank_account_number)}</p>
+          <p><b>Branch:</b> ${escapeHTML(item.bank_branch)}</p>
+        </div>
+      </div>
+
+      <div class="documents">
+        ${frontLink ? `<a href="${frontLink}" target="_blank" rel="noopener">Citizenship Front</a>` : ''}
+        ${backLink ? `<a href="${backLink}" target="_blank" rel="noopener">Citizenship Back</a>` : ''}
+        ${panLink ? `<a href="${panLink}" target="_blank" rel="noopener">PAN Card</a>` : ''}
+      </div>
+
+      ${item.rejection_reason ?
+        `<p><b>Rejection Reason:</b> ${escapeHTML(item.rejection_reason)}</p>` : ''}
+
+      ${status === 'pending' ? `
+        <div class="actions">
+          <button class="approve" data-action="approve">Approve KYC</button>
+          <button class="reject" data-action="reject">Reject KYC</button>
+        </div>
+      ` : ''}
+    `;
+
+    const approveButton = card.querySelector('[data-action="approve"]');
+    const rejectButton = card.querySelector('[data-action="reject"]');
+
+    if(approveButton){
+      approveButton.addEventListener('click',() => reviewKYC(item,'approved'));
+    }
+
+    if(rejectButton){
+      rejectButton.addEventListener('click',() => reviewKYC(item,'rejected'));
+    }
+
+    applications.appendChild(card);
+  }
+}
+
+async function reviewKYC(item,newStatus){
+  let reason = null;
+
+  if(newStatus === 'rejected'){
+    reason = prompt('Please enter the rejection reason:');
+
+    if(reason === null) return;
+
+    reason = reason.trim();
+
+    if(!reason){
+      alert('Please enter a rejection reason.');
+      return;
+    }
+  }
+
+  const confirmAction = confirm(
+    'Are you sure you want to ' + newStatus + ' this KYC?'
+  );
+
+  if(!confirmAction) return;
+
+  const {error} = await supabaseClient
+    .from('kyc_submissions')
+    .update({
+      status:newStatus,
+      rejection_reason:reason,
+      reviewed_at:new Date().toISOString(),
+      reviewed_by:currentAdmin.id
+    })
+    .eq('id',item.id);
+
+  if(error){
+    alert('Update failed: ' + error.message);
+    return;
+  }
+
+  alert('KYC ' + newStatus + ' successfully.');
+  await loadApplications();
+}
+
+document.getElementById('refreshBtn').addEventListener('click',loadApplications);
+
+document.getElementById('logoutBtn').addEventListener('click',async function(){
+  const {error} = await supabaseClient.auth.signOut();
+
+  if(error){
+    alert('Logout failed: ' + error.message);
+    return;
+  }
+
+  window.location.href = 'index.html';
+});
+
+checkAdmin();
+</script>
+
+</body>
+</html>
