@@ -1542,10 +1542,7 @@ margin-right:auto;
   <h2 class="kyc-heading">User Profile</h2>
   <h3 class="kyc-subheading">KYC INFORMATION</h3>
   <hr class="kyc-divider">
-<div id="kycStatusBox" style="margin:15px 0;padding:15px;border:1px solid #ccc;border-radius:8px;">
-  <h3>KYC Status</h3>
-  <p id="kycStatusText">Loading KYC status...</p>
-</div>
+
   <div class="kyc-card">
     <form id="kycForm" onsubmit="event.preventDefault();">
 
@@ -1668,6 +1665,10 @@ margin-right:auto;
       <button type="submit" id="kycSubmitBtn" class="kyc-submit-btn">Save Changes</button>
 
     </form>
+    <div id="kycStatusBox" style="display:none; margin:15px 0; padding:12px 15px; border:1px solid #16a34a; border-radius:6px; color:#15803d; text-align:center; font-weight:600;">
+  <p id="kycStatusText">KYC already verified. You cannot change your details.</p>
+    </div>
+</div>
   </div>
 </section>
 
