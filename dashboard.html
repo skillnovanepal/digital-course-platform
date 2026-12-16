@@ -1550,27 +1550,27 @@ margin-right:auto;
 
         <div class="kyc-field">
           <label>Name <span class="required-star">*</span></label>
-          <input type="text" placeholder="Enter your full name" required>
+          <input type="text" id="kycFullName" placeholder="Enter your full name" required>
         </div>
 
         <div class="kyc-field">
           <label>Father Name <span class="required-star">*</span></label>
-          <input type="text" placeholder="Enter father name" required>
+          <input type="text" id="kycFatherName" placeholder="Enter father name" required>
         </div>
 
         <div class="kyc-field">
           <label>Grandfather Name <span class="required-star">*</span></label>
-          <input type="text" placeholder="Enter grandfather name" required>
+          <input type="text" id="kycGrandfatherName" placeholder="Enter grandfather name" required>
         </div>
 
         <div class="kyc-field">
           <label>WhatsApp Number <span class="required-star">*</span></label>
-          <input type="tel" placeholder="Enter WhatsApp number" required>
+          <input type="tel" id="kycWhatsapp" placeholder="Enter WhatsApp number" required>
         </div>
 
         <div class="kyc-field">
           <label>PAN Number (Optional)</label>
-<input type="text" placeholder="Enter PAN number">
+<input type="text" id="kycPanNumber" placeholder="Enter PAN number">
         </div>
 
       </div>
@@ -1584,7 +1584,7 @@ margin-right:auto;
           <label class="kyc-upload-box">
             <span id="qrText">Upload QR Code</span>
             <img id="qrPreview" alt="QR Code Preview" style="display:none">
-            <input type="file" accept="image/*" hidden onchange="previewKycImage(event,'qrPreview','qrText')">
+            <input type="file" id="kycQrFile" accept="image/*" hidden onchange="previewKycImage(event,'qrPreview','qrText')">
           </label>
         </div>
 
@@ -1593,7 +1593,7 @@ margin-right:auto;
           <label class="kyc-upload-box">
             <span id="frontText">Upload Front Image</span>
             <img id="frontPreview" alt="Citizenship Front Preview" style="display:none">
-            <input type="file" accept="image/*" required hidden onchange="previewKycImage(event,'frontPreview','frontText')">
+            <input type="file" id="kycCitizenshipFront" accept="image/*" required hidden onchange="previewKycImage(event,'frontPreview','frontText')">
           </label>
         </div>
 
@@ -1602,7 +1602,7 @@ margin-right:auto;
           <label class="kyc-upload-box">
             <span id="backText">Upload Back Image</span>
             <img id="backPreview" alt="Citizenship Back Preview" style="display:none">
-            <input type="file" accept="image/*" required hidden onchange="previewKycImage(event,'backPreview','backText')">
+            <input type="file" id="kycCitizenshipBack" accept="image/*" required hidden onchange="previewKycImage(event,'backPreview','backText')">
           </label>
         </div>
 
@@ -1611,7 +1611,7 @@ margin-right:auto;
           <label class="kyc-upload-box">
             <span id="panText">Upload PAN Image</span>
             <img id="panPreview" alt="PAN Image Preview" style="display:none">
-            <input type="file" accept="image/*" hidden onchange="previewKycImage(event,'panPreview','panText')">
+            <input type="file" id="kycPanImage" accept="image/*" hidden onchange="previewKycImage(event,'panPreview','panText')">
           </label>
         </div>
 
@@ -1634,30 +1634,30 @@ margin-right:auto;
 <div id="walletFields" class="kyc-grid" style="display:grid;">
   <div class="kyc-field">
     <label>Account Name <span class="required-star">*</span></label>
-    <input type="text" placeholder="Enter account name">
+    <input type="text" id="kycWalletAccountName" placeholder="Enter account name">
   </div>
   <div class="kyc-field">
     <label>Account Number <span class="required-star">*</span></label>
-    <input type="text" placeholder="Enter account number">
+    <input type="text" id="kycWalletAccountNumber" placeholder="Enter account number">
   </div>
 </div>
 
 <div id="bankFields" class="kyc-grid" style="display:none;">
   <div class="kyc-field">
     <label>Bank Holder Name <span class="required-star">*</span></label>
-    <input type="text" placeholder="Enter bank holder name">
+    <input type="text" id="kycBankHolderName" placeholder="Enter bank holder name">
   </div>
   <div class="kyc-field">
     <label>Bank Name <span class="required-star">*</span></label>
-    <input type="text" placeholder="Enter bank name">
+    <input type="text" id="kycBankName" placeholder="Enter bank name">
   </div>
   <div class="kyc-field">
     <label>Account Number <span class="required-star">*</span></label>
-    <input type="text" placeholder="Enter account number">
+    <input type="text" id="kycBankAccountNumber" placeholder="Enter account number">
   </div>
   <div class="kyc-field">
     <label>Branch Name <span class="required-star">*</span></label>
-    <input type="text" placeholder="Enter branch name">
+    <input type="text" id="kycBranchName" placeholder="Enter branch name">
   </div>
 </div>
 
