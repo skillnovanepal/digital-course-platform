@@ -2813,24 +2813,29 @@ function showPage(page,button){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
  target.classList.add('active');
   
+document.querySelectorAll('.sidebar button').forEach(b=>b.classList.remove('active'));
 
-if(['marketing','traffic','withdrawal','payouts','link','plan','bank','social','webinar'].includes(page)){
-  requestAnimationFrame(() => {
-    const headerHeight = window.innerWidth <= 700
-      ? (document.querySelector('header')?.offsetHeight || 0)
-      : 0;
-
-    const targetTop = target.getBoundingClientRect().top + window.scrollY;
-
-    window.scrollTo({
-      top: Math.max(0, targetTop - headerHeight),
-      behavior: 'auto'
-    });
-  });
+if(button){
+  button.classList.add('active');
+}else{
+  const activeButton=[...document.querySelectorAll('.sidebar button')]
+    .find(b=>b.getAttribute('onclick')?.includes("'"+page+"'"));
+  if(activeButton) activeButton.classList.add('active');
 }
+
+sessionStorage.setItem('dashboardPage',page);
+
+if(window.innerWidth<=700){
+  document.getElementById('sidebar').classList.remove('open');
+  document.body.classList.remove('menu-open');
+}
+
+requestAnimationFrame(() => {
+  window.scrollTo({top: 0, behavior: 'auto'});
+});
   
   
-  
+
 
  document.querySelectorAll('.sidebar button').forEach(b=>b.classList.remove('active'));
 
