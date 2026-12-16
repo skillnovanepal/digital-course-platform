@@ -2833,23 +2833,17 @@ if(window.innerWidth<=700){
 requestAnimationFrame(() => {
   const pagesToScroll = [
     'bank','plan','link','payouts','withdrawal',
-    'marketing','social','webinar','training','certificate'
+    'affiliates','traffic','marketing','social',
+    'webinar','training','certificate'
   ];
 
   if(pagesToScroll.includes(page)){
-    const headerHeight = window.innerWidth <= 700
-      ? (document.querySelector('header')?.offsetHeight || 0)
-      : 0;
-
-    const targetTop = target.getBoundingClientRect().top + window.scrollY;
-
-    window.scrollTo({
-      top: Math.max(0, targetTop - headerHeight),
-      behavior: 'auto'
+    target.scrollIntoView({
+      behavior: 'auto',
+      block: 'start'
     });
   }
 });
-
   
 }
 
