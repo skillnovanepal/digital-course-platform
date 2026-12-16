@@ -1544,7 +1544,7 @@ margin-right:auto;
   <hr class="kyc-divider">
 
   <div class="kyc-card">
-    <form id="kycForm" onsubmit="event.preventDefault(); alert('KYC form design is ready. Data saving will be connected in the next step.');">
+    <form id="kycForm" onsubmit="event.preventDefault();">
 
       <div class="kyc-grid">
 
@@ -1661,8 +1661,8 @@ margin-right:auto;
   </div>
 </div>
 
-
-      <button type="submit" class="kyc-submit-btn">Save Changes</button>
+<p id="kycMessage" style="margin:10px 0; text-align:center;"></p>
+      <button type="submit" id="kycSubmitBtn" class="kyc-submit-btn">Save Changes</button>
 
     </form>
   </div>
@@ -2199,6 +2199,28 @@ const supabaseClient=window.supabase.createClient(
  SUPABASE_URL,
  SUPABASE_PUBLISHABLE_KEY
 );
+  async function uploadKycFile(file, userId, fieldName) {
+  if (!file) return null;
+
+  if (!file.type.startsWith('image/')) {
+    throw new Error('Please upload an image file.');
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    throw new Error('Each image must be smaller than 5 MB.');
+  }
+
+  const extension = file.name.split('.').pop().toLowerCase();
+  const filePath = `${userId}/${Date.now()}_${fieldName}.${extension}`;
+
+  const { data, error } = await supabaseClient.storage
+    .from('kyc-documents')
+    .upload(filePath, file);
+
+  if (error) throw error;
+
+  return data.path;
+  }
 
 async function loadMemberData(){
  const {data:{session},error:sessionError}=await supabaseClient.auth.getSession();
