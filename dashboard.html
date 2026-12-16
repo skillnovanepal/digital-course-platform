@@ -1542,7 +1542,10 @@ margin-right:auto;
   <h2 class="kyc-heading">User Profile</h2>
   <h3 class="kyc-subheading">KYC INFORMATION</h3>
   <hr class="kyc-divider">
-
+<div id="kycStatusBox" style="margin:15px 0;padding:15px;border:1px solid #ccc;border-radius:8px;">
+  <h3>KYC Status</h3>
+  <p id="kycStatusText">Loading KYC status...</p>
+</div>
   <div class="kyc-card">
     <form id="kycForm" onsubmit="event.preventDefault();">
 
@@ -2351,7 +2354,48 @@ document.getElementById('kycForm').addEventListener('submit', async function(eve
     submitBtn.textContent = 'Save Changes';
   }
 });
-  
+  async function loadKYCStatus() {
+  const statusText = document.getElementById('kycStatusText');
+
+  try {
+    const { data: { session } } = await supabaseClient.auth.getSession();
+
+    if (!session) {
+      statusText.textContent = 'Please login to view KYC status.';
+      return;
+    }
+
+    const { data, error } = await supabaseClient
+      .from('kyc_submissions')
+      .select('status, rejection_reason, submitted_at')
+      .eq('user_id', session.user.id)
+      .order('submitted_at', { ascending: false })
+      .limit(1)
+      .maybeSingle();
+
+    if (error) throw error;
+
+    if (!data) {
+      statusText.textContent = 'KYC not submitted yet.';
+      return;
+    }
+
+    const status = (data.status || '').toLowerCase();
+
+    if (status === 'approved') {
+      statusText.textContent = '✅ KYC Approved';
+    } else if (status === 'rejected') {
+      statusText.textContent = '❌ KYC Rejected. Reason: ' + (data.rejection_reason || 'Not provided');
+    } else {
+      statusText.textContent = '⏳ KYC Pending';
+    }
+
+  } catch (error) {
+    statusText.textContent = 'Unable to load KYC status.';
+    console.error('KYC status error:', error);
+  }
+      }
+  loadKYCStatus();
 async function loadMemberData(){
  const {data:{session},error:sessionError}=await supabaseClient.auth.getSession();
 
