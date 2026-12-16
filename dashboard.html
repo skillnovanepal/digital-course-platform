@@ -2813,9 +2813,22 @@ function showPage(page,button){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
  target.classList.add('active');
   
+
 if(['marketing','traffic','withdrawal','payouts','link','plan','bank','social','webinar'].includes(page)){
-  window.scrollTo(0,0);
+  requestAnimationFrame(() => {
+    const headerHeight = window.innerWidth <= 700
+      ? (document.querySelector('header')?.offsetHeight || 0)
+      : 0;
+
+    const targetTop = target.getBoundingClientRect().top + window.scrollY;
+
+    window.scrollTo({
+      top: Math.max(0, targetTop - headerHeight),
+      behavior: 'auto'
+    });
+  });
 }
+  
   
   
 
