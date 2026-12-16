@@ -2831,7 +2831,6 @@ if(window.innerWidth<=700){
 }
 
 requestAnimationFrame(() => {
-requestAnimationFrame(() => {
   const pagesToScroll = [
     'bank','plan','link','payouts','withdrawal',
     'affiliates','traffic','marketing','social',
@@ -2839,10 +2838,17 @@ requestAnimationFrame(() => {
   ];
 
   if(pagesToScroll.includes(page)){
-    target.scrollIntoView({
-      behavior: 'auto',
-      block: 'start'
-    });
+    const heading = target.querySelector('h2');
+
+    if(heading){
+      const headerHeight = document.querySelector('header').offsetHeight;
+      const top = heading.getBoundingClientRect().top + window.scrollY - headerHeight;
+
+      window.scrollTo({
+        top: Math.max(0, top),
+        behavior: 'auto'
+      });
+    }
   }
 });
   
