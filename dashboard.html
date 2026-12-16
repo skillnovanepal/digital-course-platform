@@ -2035,21 +2035,34 @@ function generateAffiliateLink(){
 
     <div class="kyc-grid">
 
-      <div class="kyc-field">
-        <label>Date Range</label>
-        <input type="date" id="trafficDateRange">
-      </div>
+      
+<div class="kyc-field">
+  <label>Date Range</label>
 
-      <div class="kyc-field">
-        <label>Package Type</label>
-        <select id="trafficPackageType">
-          <option value="">All Packages</option>
-          <option value="Short Plan">Short Plan</option>
-          <option value="Medium Plan">Medium Plan</option>
-          <option value="Large Plan">Large Plan</option>
-          <option value="High Plan">High Plan</option>
-        </select>
-      </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+    <div>
+      <label style="font-size:12px;">Start Date</label>
+      <input type="date" id="trafficStartDate">
+    </div>
+
+    <div>
+      <label style="font-size:12px;">End Date</label>
+      <input type="date" id="trafficEndDate">
+    </div>
+  </div>
+</div>
+
+<div class="kyc-field">
+  <label>Package Type</label>
+  <select id="trafficPackageType">
+    <option value="">All Packages</option>
+    <option value="Mini Plan">Mini Plan</option>
+    <option value="Standard Plan">Standard Plan</option>
+    <option value="Advance Plan">Advance Plan</option>
+    <option value="Master Plan">Master Plan</option>
+  </select>
+</div>
+      
 
       <div class="kyc-field" style="grid-column:1/-1;">
         <label>Search</label>
