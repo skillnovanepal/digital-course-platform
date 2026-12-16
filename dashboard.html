@@ -2355,48 +2355,88 @@ document.getElementById('kycForm').addEventListener('submit', async function(eve
     submitBtn.textContent = 'Save Changes';
   }
 });
-  async function loadKYCStatus() {
+  
+async function loadKYCStatus() {
+  const statusBox = document.getElementById('kycStatusBox');
   const statusText = document.getElementById('kycStatusText');
+  const submitBtn = document.getElementById('kycSubmitBtn');
 
   try {
     const { data: { session } } = await supabaseClient.auth.getSession();
-
-    if (!session) {
-      statusText.textContent = 'Please login to view KYC status.';
-      return;
-    }
+    if (!session) return;
 
     const { data, error } = await supabaseClient
       .from('kyc_submissions')
-      .select('status, rejection_reason, submitted_at')
+      .select('*')
       .eq('user_id', session.user.id)
       .order('submitted_at', { ascending: false })
       .limit(1)
       .maybeSingle();
 
     if (error) throw error;
+    if (!data) return;
 
-    if (!data) {
-      statusText.textContent = 'KYC not submitted yet.';
-      return;
-    }
+    document.getElementById('kycFullName').value = data.full_name || '';
+    document.getElementById('kycFatherName').value = data.father_name || '';
+    document.getElementById('kycGrandfatherName').value = data.grandfather_name || '';
+    document.getElementById('kycWhatsapp').value = data.whatsapp_number || '';
+    document.getElementById('kycPanNumber').value = data.pan_number || '';
+
+    document.getElementById('paymentType').value = data.payment_type || 'eSewa';
+    togglePaymentFields();
+
+    document.getElementById('kycWalletAccountName').value = data.account_name || '';
+    document.getElementById('kycWalletAccountNumber').value = data.account_number || '';
+    document.getElementById('kycBankHolderName').value = data.bank_holder_name || '';
+    document.getElementById('kycBankName').value = data.bank_name || '';
+    document.getElementById('kycBankAccountNumber').value = data.bank_account_number || '';
+    document.getElementById('kycBranchName').value = data.bank_branch || '';
 
     const status = (data.status || '').toLowerCase();
 
     if (status === 'approved') {
-      statusText.textContent = '✅ KYC Approved';
-    } else if (status === 'rejected') {
-      statusText.textContent = '❌ KYC Rejected. Reason: ' + (data.rejection_reason || 'Not provided');
-    } else {
-      statusText.textContent = '⏳ KYC Pending';
+      statusText.textContent =
+        'KYC already verified. You cannot change your details.';
+      statusBox.style.display = 'block';
+      submitBtn.style.display = 'none';
+
+      document.querySelectorAll('#kycForm input, #kycForm select')
+        .forEach(field => field.disabled = true);
+
+      const images = [
+        [data.qr_code_path, 'qrPreview', 'qrText'],
+        [data.citizenship_front_path, 'frontPreview', 'frontText'],
+        [data.citizenship_back_path, 'backPreview', 'backText'],
+        [data.pan_card_path, 'panPreview', 'panText']
+      ];
+
+      for (const [path, imageId, textId] of images) {
+        if (!path) continue;
+
+        const { data: imageData, error: imageError } =
+          await supabaseClient.storage
+            .from('kyc-document')
+            .createSignedUrl(path, 3600);
+
+        if (!imageError && imageData) {
+          const img = document.getElementById(imageId);
+          img.src = imageData.signedUrl;
+          img.style.display = 'block';
+          img.style.cursor = 'pointer';
+          img.onclick = () => window.open(imageData.signedUrl, '_blank');
+          document.getElementById(textId).style.display = 'none';
+        }
+      }
     }
 
   } catch (error) {
-    statusText.textContent = 'Unable to load KYC status.';
-    console.error('KYC status error:', error);
+    console.error('KYC loading error:', error);
+    statusText.textContent = 'Unable to load KYC details.';
   }
-  }
-  loadKYCStatus();
+}
+
+loadKYCStatus();
+                    
 async function loadMemberData(){
  const {data:{session},error:sessionError}=await supabaseClient.auth.getSession();
 
