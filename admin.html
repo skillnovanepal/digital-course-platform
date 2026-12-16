@@ -189,7 +189,7 @@ async function getDocumentLink(path){
   if(!path) return null;
 
   const {data,error} = await supabaseClient.storage
-    .from('kyc-documents')
+    .from('kyc-document')
     .createSignedUrl(path,300);
 
   if(error){
