@@ -2394,6 +2394,7 @@ document.getElementById('kycForm').addEventListener('submit', async function(eve
     statusText.textContent = 'Unable to load KYC status.';
     console.error('KYC status error:', error);
   }
+  }
   loadKYCStatus();
 async function loadMemberData(){
  const {data:{session},error:sessionError}=await supabaseClient.auth.getSession();
