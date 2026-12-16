@@ -228,6 +228,7 @@ async function loadApplications(){
     const frontLink = await getDocumentLink(item.citizenship_front_path);
     const backLink = await getDocumentLink(item.citizenship_back_path);
     const panLink = await getDocumentLink(item.pan_card_path);
+    const qrLink = await getDocumentLink(item.qr_code_path);
 
     const status = (item.status || 'pending').toLowerCase();
 
@@ -243,6 +244,7 @@ async function loadApplications(){
           <p><b>User ID:</b> ${escapeHTML(item.user_id)}</p>
           <p><b>Father's Name:</b> ${escapeHTML(item.father_name)}</p>
           <p><b>Grandfather's Name:</b> ${escapeHTML(item.grandfather_name)}</p>
+          <p><b>PAN Number:</b> ${escapeHTML(item.pan_number || 'Not provided')}</p>
           <p><b>WhatsApp:</b> ${escapeHTML(item.whatsapp_number)}</p>
           <p><b>Submitted:</b> ${escapeHTML(item.submitted_at)}</p>
         </div>
