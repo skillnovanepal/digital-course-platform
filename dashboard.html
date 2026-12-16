@@ -2222,6 +2222,136 @@ const supabaseClient=window.supabase.createClient(
   return data.path;
   }
 
+document.getElementById('kycForm').addEventListener('submit', async function(event) {
+  event.preventDefault();
+
+  const message = document.getElementById('kycMessage');
+  const submitBtn = document.getElementById('kycSubmitBtn');
+
+  try {
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Submitting...';
+    message.textContent = 'Please wait...';
+
+    const { data: sessionData, error: sessionError } =
+      await supabaseClient.auth.getSession();
+
+    if (sessionError) throw sessionError;
+
+    const session = sessionData.session;
+
+    if (!session) {
+      throw new Error('Please login first.');
+    }
+
+    const userId = session.user.id;
+
+    const paymentType =
+      document.getElementById('paymentType').value;
+
+    const isBank = paymentType.toLowerCase() === 'bank';
+
+    const accountName = isBank
+      ? null
+      : document.getElementById('kycWalletAccountName').value.trim();
+
+    const accountNumber = isBank
+      ? null
+      : document.getElementById('kycWalletAccountNumber').value.trim();
+
+    const bankHolderName = isBank
+      ? document.getElementById('kycBankHolderName').value.trim()
+      : null;
+
+    const bankName = isBank
+      ? document.getElementById('kycBankName').value.trim()
+      : null;
+
+    const bankAccountNumber = isBank
+      ? document.getElementById('kycBankAccountNumber').value.trim()
+      : null;
+
+    const bankBranch = isBank
+      ? document.getElementById('kycBranchName').value.trim()
+      : null;
+
+    if (isBank) {
+      if (!bankHolderName || !bankName || !bankAccountNumber || !bankBranch) {
+        throw new Error('Please fill all bank details.');
+      }
+    } else {
+      if (!accountName || !accountNumber) {
+        throw new Error('Please fill wallet account details.');
+      }
+    }
+
+    const qrPath = await uploadKycFile(
+      document.getElementById('kycQrFile').files[0],
+      userId,
+      'qr_code'
+    );
+
+    const frontPath = await uploadKycFile(
+      document.getElementById('kycCitizenshipFront').files[0],
+      userId,
+      'citizenship_front'
+    );
+
+    const backPath = await uploadKycFile(
+      document.getElementById('kycCitizenshipBack').files[0],
+      userId,
+      'citizenship_back'
+    );
+
+    const panPath = await uploadKycFile(
+      document.getElementById('kycPanImage').files[0],
+      userId,
+      'pan_card'
+    );
+
+    const kycData = {
+      user_id: userId,
+      full_name: document.getElementById('kycFullName').value.trim(),
+      father_name: document.getElementById('kycFatherName').value.trim(),
+      grandfather_name: document.getElementById('kycGrandfatherName').value.trim(),
+      whatsapp_number: document.getElementById('kycWhatsapp').value.trim(),
+      pan_number: document.getElementById('kycPanNumber').value.trim() || null,
+      qr_code_path: qrPath,
+      citizenship_front_path: frontPath,
+      citizenship_back_path: backPath,
+      pan_card_path: panPath,
+      payment_type: paymentType,
+      account_name: accountName,
+      account_number: accountNumber,
+      bank_holder_name: bankHolderName,
+      bank_name: bankName,
+      bank_account_number: bankAccountNumber,
+      bank_branch: bankBranch,
+      status: 'pending'
+    };
+
+    const { error: insertError } = await supabaseClient
+      .from('kyc_submissions')
+      .insert([kycData]);
+
+    if (insertError) throw insertError;
+
+    message.textContent = 'KYC submitted successfully! Status: Pending.';
+    message.style.color = 'green';
+
+    document.getElementById('kycForm').reset();
+
+  } catch (error) {
+    message.textContent = error.message;
+    message.style.color = 'red';
+    console.error('KYC Submission Error:', error);
+
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Submit KYC';
+  }
+});
+  
 async function loadMemberData(){
  const {data:{session},error:sessionError}=await supabaseClient.auth.getSession();
 
