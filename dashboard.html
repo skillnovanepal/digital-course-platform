@@ -2837,14 +2837,7 @@ requestAnimationFrame(() => {
   
 
 
- document.querySelectorAll('.sidebar button').forEach(b=>b.classList.remove('active'));
-
- if(button){
-  button.classList.add('active');
- }else{
-  const activeButton=[...document.querySelectorAll('.sidebar button')]
-   .find(b=>b.getAttribute('onclick')?.includes("'"+page+"'"));
-  if(activeButton) activeButton.classList.add('active');
+ 
  }
 
  sessionStorage.setItem('dashboardPage',page);
