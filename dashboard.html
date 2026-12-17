@@ -2837,16 +2837,17 @@ requestAnimationFrame(() => {
     'webinar','training','certificate'
   ];
 
-  if(pagesToScroll.includes(page)){
+  if (pagesToScroll.includes(page)) {
     const heading = target.querySelector('h2');
+    const header = document.querySelector('header');
 
-    if(heading){
-      const headerHeight = document.querySelector('header').offsetHeight;
-      const top = heading.getBoundingClientRect().top + window.scrollY - headerHeight;
+    if (heading && header) {
+      heading.style.scrollMarginTop =
+        (header.offsetHeight + 8) + 'px';
 
-      window.scrollTo({
-        top: Math.max(0, top),
-        behavior: 'auto'
+      heading.scrollIntoView({
+        behavior: 'auto',
+        block: 'start'
       });
     }
   }
