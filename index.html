@@ -679,6 +679,124 @@ letter-spacing:0.5px;
   align-items:flex-end;
   gap:5px;
  }
+ 
+/* STANDARD, ADVANCE AND MASTER PLAN DESIGN */
+
+.plan.Standard,
+.plan.Advance,
+.plan.Master{
+  grid-template-columns:30% minmax(0,1fr);
+  gap:16px;
+  padding:12px;
+  min-height:0;
+  border-radius:30px;
+}
+
+.plan.Standard{
+  background:linear-gradient(135deg,#f5faff,#edf5ff);
+  border:2px solid #70aaff;
+  box-shadow:0 12px 35px #1759e825;
+}
+
+.plan.Advance{
+  background:linear-gradient(135deg,#fff8fc,#fff0f7);
+  border:2px solid #f18abb;
+  box-shadow:0 12px 35px #e13d9125;
+}
+
+.plan.Master{
+  background:linear-gradient(135deg,#fffdf5,#fff7df);
+  border:2px solid #e8c45d;
+  box-shadow:0 12px 35px #d69b1625;
+}
+
+.plan.Standard .plan-cover,
+.plan.Advance .plan-cover,
+.plan.Master .plan-cover{
+  min-height:100%;
+  border-radius:24px;
+}
+
+.plan.Standard .plan-cover{
+  background:linear-gradient(145deg,#8fc5ff,#1759e8);
+}
+
+.plan.Advance .plan-cover{
+  background:linear-gradient(145deg,#ffacd0,#e13d91);
+}
+
+.plan.Master .plan-cover{
+  background:linear-gradient(145deg,#ffe99b,#d69b16);
+}
+
+.plan.Standard .plan-cover img,
+.plan.Advance .plan-cover img,
+.plan.Master .plan-cover img{
+  animation:miniBookFloat 3.8s ease-in-out infinite;
+  max-height:300px;
+}
+
+.plan.Standard .plan-content,
+.plan.Advance .plan-content,
+.plan.Master .plan-content{
+  padding:14px 4px;
+}
+
+.plan.Standard .btn{
+  background:linear-gradient(100deg,#53a0ff,#1759e8);
+}
+
+.plan.Advance .btn{
+  background:linear-gradient(100deg,#ff83bb,#e13d91);
+}
+
+.plan.Master .btn{
+  background:linear-gradient(100deg,#ffe17b,#d69b16);
+}
+
+.plan.Standard li:before,
+.plan.Advance li:before,
+.plan.Master li:before{
+  content:"✓";
+  width:17px;
+  height:17px;
+  background:#1759e8;
+  color:#fff;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:11px;
+  font-weight:900;
+  left:0;
+  top:3px;
+}
+
+.plan.Advance li:before{background:#e13d91;}
+.plan.Master li:before{background:#d69b16;}
+
+@media(max-width:620px){
+  .plan.Standard,
+  .plan.Advance,
+  .plan.Master{
+    grid-template-columns:30% minmax(0,1fr);
+    gap:12px;
+    padding:9px;
+  }
+
+  .plan.Standard .plan-cover,
+  .plan.Advance .plan-cover,
+  .plan.Master .plan-cover{
+    border-radius:22px;
+  }
+
+  .plan.Standard .plan-content,
+  .plan.Advance .plan-content,
+  .plan.Master .plan-content{
+    padding:12px 2px;
+  }
+}
+ 
 </style>
 </head>
 <body>
