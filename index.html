@@ -559,6 +559,77 @@ footer{background:#041334;color:white;padding:35px 0 20px}
  .footer-top{align-items:flex-start;flex-direction:column}.footer-links{gap:12px}
  .auth-card{padding:24px 19px}
 }
+ 
+/* MINI PLAN - FLOATING BOOK DESIGN */
+.plan.Mini{
+  grid-template-columns:30% minmax(0,1fr);
+  gap:16px;
+  padding:12px;
+  min-height:640px;
+  background:linear-gradient(135deg,#fcf9ff,#f7f0ff);
+  border:2px solid #b58af4;
+  border-radius:30px;
+  border-top:2px solid #b58af4;
+  box-shadow:0 12px 35px #8750dc25;
+}
+
+.plan.Mini .plan-cover{
+  min-height:100%;
+  border-radius:24px;
+  background:linear-gradient(145deg,#cdaaff,#a36aff 48%,#7135dc);
+  box-shadow:inset 0 0 25px #ffffff30;
+}
+
+.plan.Mini .plan-cover img{
+  width:100%;
+  max-width:100%;
+  max-height:340px;
+  object-fit:contain;
+  animation:miniBookFloat 3.8s ease-in-out infinite;
+}
+
+@keyframes miniBookFloat{
+  0%,100%{
+    transform:translateY(0) rotate(-2deg);
+  }
+  50%{
+    transform:translateY(-10px) rotate(1deg);
+  }
+}
+
+.plan.Mini .plan-content{
+  padding:14px 4px;
+}
+
+.plan.Mini .plan h3{
+  color:#24134f;
+}
+
+.plan.Mini .btn{
+  border-radius:40px;
+  background:linear-gradient(100deg,#a36aff,#7135dc,#c49bff);
+  box-shadow:0 9px 20px #7135dc35;
+  padding:15px 12px;
+}
+
+@media(max-width:620px){
+  .plan.Mini{
+    grid-template-columns:30% minmax(0,1fr);
+    gap:12px;
+    padding:9px;
+    min-height:620px;
+  }
+  .plan.Mini .plan-cover{
+    border-radius:22px;
+  }
+  .plan.Mini .plan-content{
+    padding:12px 2px;
+  }
+  .plan.Mini .plan-cover img{
+    max-height:300px;
+  }
+}
+ 
 </style>
 </head>
 <body>
