@@ -2838,18 +2838,10 @@ requestAnimationFrame(() => {
   ];
 
   if (pagesToScroll.includes(page)) {
-    const heading = target.querySelector('h2');
-    const header = document.querySelector('header');
-
-    if (heading && header) {
-      heading.style.scrollMarginTop =
-        (header.offsetHeight + 8) + 'px';
-
-      heading.scrollIntoView({
-        behavior: 'auto',
-        block: 'start'
-      });
-    }
+    window.scrollTo({
+      top: 0,
+      behavior: 'auto'
+    });
   }
 });
   
