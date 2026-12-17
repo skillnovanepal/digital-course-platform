@@ -68,26 +68,144 @@ h1 span{color:var(--gold)}
 h2{font-size:clamp(27px,3.5vw,39px);line-height:1.2;color:var(--navy);margin:8px 0 12px}
 .section-heading p{color:var(--muted)}
 .plans-section{background:linear-gradient(#fff,#f0f5ff)}
-.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:1000px;margin:auto}
-.plan{position:relative;overflow:hidden;display:grid;grid-template-columns:76px minmax(0,1fr);gap:17px;padding:24px;border:1px solid #ffffff60;border-radius:22px;color:white;box-shadow:0 7px 0 #081c54,0 18px 32px #102b6030;transition:.25s}
-.plan:hover{transform:translateY(-5px);box-shadow:0 10px 0 #081c54,0 24px 38px #102b6035}
-.plan:after{content:"";position:absolute;width:170px;height:170px;border:1px solid #ffffff28;border-radius:50%;right:-65px;top:55px;box-shadow:0 0 0 22px #ffffff09,0 0 0 44px #ffffff06;pointer-events:none}
-.short{background:linear-gradient(145deg,#258bff,#1738d7 72%,#101c9d)}
-.medium{background:linear-gradient(145deg,#237bff,#1545ba 72%,#0b286d)}
-.large{background:linear-gradient(145deg,#286fe5,#1738a0 72%,#101b60)}
-.high{background:linear-gradient(145deg,#102d6c,#071b49 72%,#04102d)}
-.pass-letter{height:92px;width:76px;display:grid;place-items:center;border:1px solid #ffffff70;border-radius:16px;background:linear-gradient(145deg,#8bc2ff55,#ffffff10);font-size:42px;font-weight:900;box-shadow:0 6px 0 #061747,inset 0 2px 4px #ffffff70;position:relative;z-index:1}
-.plan-content{min-width:0;position:relative;z-index:1}
-.plan h3{font-size:23px;line-height:1.25;margin:4px 0 12px}
-.plan ul{list-style:none;margin-bottom:15px}
-.plan li{font-size:13px;line-height:1.5;padding-left:19px;margin:7px 0;position:relative}
-.plan li:before{content:"✓";position:absolute;left:0;color:#ffdc78;font-weight:900}
-.popular{position:absolute;right:12px;top:12px;background:var(--gold);color:var(--navy);border-radius:30px;padding:4px 9px;font-size:10px;font-weight:900}
-.price-old{text-decoration:line-through;color:#ffffffb5;font-size:13px}
-.price{font-size:28px;font-weight:900;line-height:1.3}
-.vat{display:inline-block;background:#ffffffdc;color:#19325c;border-radius:7px;padding:3px 8px;font-size:10px;margin-top:5px}
-.plan .btn{display:block;text-align:center;background:white;color:var(--navy);margin-top:15px;box-shadow:0 4px 0 #061747}
-.plan-note{text-align:center;font-size:12px;color:var(--muted);margin-top:20px}
+
+.plans{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:24px;
+  max-width:1000px;
+  margin:auto;
+}
+
+.plan{
+  position:relative;
+  display:grid;
+  grid-template-columns:100px minmax(0,1fr);
+  gap:20px;
+  padding:24px;
+  background:#fff;
+  color:#17132c;
+  border:1px solid #e5dcff;
+  border-radius:20px;
+  box-shadow:0 8px 25px #7135dc18;
+  transition:.25s;
+  overflow:hidden;
+}
+
+.plan:hover{
+  transform:translateY(-5px);
+  box-shadow:0 15px 32px #7135dc25;
+}
+
+.plan-mini,
+.plan-standard,
+.plan-advance,
+.plan-master{
+  border-top:5px solid #7135dc;
+}
+
+.pass-letter{
+  width:100px;
+  height:145px;
+  display:grid;
+  place-items:center;
+  align-self:start;
+  border-radius:10px 15px 15px 10px;
+  background:linear-gradient(145deg,#a36aff,#7135dc);
+  color:white;
+  font-size:45px;
+  font-weight:900;
+  box-shadow:5px 7px 0 #4b249c;
+  border-left:6px solid #4b249c;
+}
+
+.plan-content{
+  min-width:0;
+  position:relative;
+  z-index:1;
+}
+
+.plan h3{
+  font-size:23px;
+  color:#24134f;
+  line-height:1.3;
+  margin:4px 0 12px;
+}
+
+.plan ul{
+  list-style:none;
+  margin-bottom:15px;
+}
+
+.plan li{
+  font-size:13px;
+  line-height:1.6;
+  padding-left:20px;
+  margin:7px 0;
+  position:relative;
+  color:#55516a;
+}
+
+.plan li:before{
+  content:"✓";
+  position:absolute;
+  left:0;
+  color:#7135dc;
+  font-weight:900;
+}
+
+.popular{
+  position:absolute;
+  right:12px;
+  top:12px;
+  background:#7135dc;
+  color:white;
+  border-radius:30px;
+  padding:5px 11px;
+  font-size:10px;
+  font-weight:900;
+}
+
+.price-old{
+  text-decoration:line-through;
+  color:#999;
+  font-size:13px;
+}
+
+.price{
+  font-size:28px;
+  font-weight:900;
+  line-height:1.3;
+  color:#7135dc;
+}
+
+.vat{
+  display:inline-block;
+  background:#f1eaff;
+  color:#4b249c;
+  border-radius:7px;
+  padding:4px 9px;
+  font-size:11px;
+  margin-top:5px;
+}
+
+.plan .btn{
+  display:block;
+  text-align:center;
+  background:#7135dc;
+  color:white;
+  margin-top:15px;
+  border-radius:10px;
+  box-shadow:0 4px 0 #4b249c;
+}
+
+.plan-note{
+  text-align:center;
+  font-size:12px;
+  color:#696579;
+  margin-top:20px;
+}
+ 
 .courses-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
 .course-card{border:1px solid #e0e7f3;border-radius:18px;overflow:hidden;background:white;box-shadow:0 8px 24px #102b6010}
 .course-art{min-height:125px;display:grid;place-items:center;color:white;font-size:19px;font-weight:900;text-align:center;padding:14px}
@@ -325,19 +443,19 @@ footer{background:#041334;color:white;padding:35px 0 20px}
  <div class="container">
   <div class="section-heading"><span class="kicker">Premium Digital Skill Pass</span><h2>Choose Your Perfect Plan</h2><p>Explore learning plans designed to help you develop practical skills and move forward with confidence.</p></div>
   <div class="plans">
-   <article class="plan short">
+   <article class="plan Mini">
     <span class="popular">START HERE</span><div class="pass-letter">M</div>
     
 <div class="plan-content"><h3>Mini Plan</h3><ul><li>Communication Skills</li><li>Affiliate Marketing</li><li>Personality Development</li></ul><div class="price-old">NPR 999</div><div class="price">NPR 699</div><span class="vat">13% VAT included</span><button class="btn choose-plan" data-plan="Mini Plan — NPR 699">Choose This Plan →</button></div>
     
    </article>
-   <article class="plan medium">
+   <article class="plan Standard">
     <div class="pass-letter">S</div><div class="plan-content"><h3>Standard Plan</h3><ul><li>All Mini Plan Courses — FREE</li><li>Communication Skills</li><li>Affiliate Marketing</li><li>Personality Development</li><li>CapCut Video Editing</li><li>Canva Design Mastery</li><li>Professional Video Editing: Basic to Advanced</li></ul><div class="price-old">NPR 2,499</div><div class="price">NPR 1,899</div><span class="vat">13% VAT included</span><button class="btn choose-plan" data-plan="Standard Plan — NPR 1,899">Choose This Plan →</button></div>
    </article>
-   <article class="plan large">
+   <article class="plan Advance">
     <div class="pass-letter">A</div><div class="plan-content"><h3>Advance Plan</h3><ul><li>All Standard Plan Courses — FREE</li><li>Communication Skills</li><li>Affiliate Marketing</li><li>Personality Development</li><li>CapCut Video Editing</li><li>Canva Design Mastery</li><li>Professional Video Editing: Basic to Advanced</li><li>AI Tools</li><li>Daraz Affiliate</li><li>Live Classes &amp; Support</li></ul><div class="price-old">NPR 3,499</div><div class="price">NPR 2,899</div><span class="vat">13% VAT included</span><button class="btn choose-plan" data-plan="Advance Plan — NPR 2,899">Choose This Plan →</button></div>
    </article>
-   <article class="plan high">
+   <article class="plan Master">
     <div class="pass-letter">M</div><div class="plan-content"><h3>Master Plan</h3><ul><li>All Advance Plan Courses — FREE</li><li>Communication Skills</li><li>Affiliate Marketing</li><li>Personality Development</li><li>CapCut Video Editing</li><li>Canva Design Mastery</li><li>Professional Video Editing: Basic to Advanced</li><li>AI Tools</li><li>Daraz Affiliate</li><li>Live Classes &amp; Support</li><li>MeroShare</li><li>YouTube Mastery</li></ul><div class="price-old">NPR 7,599</div><div class="price">NPR 5,899</div><span class="vat">13% VAT included</span><button class="btn choose-plan" data-plan="Master Plan — NPR 5,899">Choose This Plan →</button></div>
    </article>
   </div>
