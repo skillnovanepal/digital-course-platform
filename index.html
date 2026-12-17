@@ -81,10 +81,10 @@ h2{font-size:clamp(27px,3.5vw,39px);line-height:1.2;color:var(--navy);margin:8px
 .plan{
   position:relative;
   display:grid;
-  grid-template-columns:135px minmax(0,1fr);
-  gap:24px;
-  padding:28px 24px;
-  background:linear-gradient(135deg,#ffffff,#faf7ff);
+  grid-template-columns:150px minmax(0,1fr);
+  gap:22px;
+  padding:22px;
+  background:#fff;
   color:#17132c;
   border:1px solid #e4d8ff;
   border-radius:22px;
@@ -92,7 +92,52 @@ h2{font-size:clamp(27px,3.5vw,39px);line-height:1.2;color:var(--navy);margin:8px
   transition:.3s;
   overflow:hidden;
 }
-
+.plan-cover{
+  position:relative;
+  min-height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:16px 10px;
+  border-radius:16px;
+  background:linear-gradient(145deg,#a36aff,#7135dc);
+  overflow:hidden;
+}
+.plan.Standard .plan-cover{
+  background:linear-gradient(145deg,#53a0ff,#1759e8);
+}
+.plan.Advance .plan-cover{
+  background:linear-gradient(145deg,#ff83bb,#e13d91);
+}
+.plan.Master .plan-cover{
+  background:linear-gradient(145deg,#ffe17b,#d69b16);
+}
+ .plan-cover .pass-letter{
+  width:100px;
+  height:145px;
+  margin:auto;
+  border-radius:5px 13px 13px 5px;
+  border-left:8px solid #4b249c;
+  box-shadow:8px 10px 0 #0003;
+  transform:perspective(500px) rotateY(-10deg) rotateZ(-2deg);
+}
+.plan.Standard .plan-cover .pass-letter{
+  border-left-color:#103a9b;
+}
+.plan.Advance .plan-cover .pass-letter{
+  border-left-color:#9d205d;
+}
+.plan.Master .plan-cover .pass-letter{
+  border-left-color:#98680b;
+}
+ .plan-cover img{
+  display:block;
+  width:100%;
+  max-width:145px;
+  max-height:190px;
+  object-fit:contain;
+  filter:drop-shadow(7px 9px 5px #0004);
+ }
 .plan:hover{
   transform:translateY(-6px);
   box-shadow:0 18px 38px #7135dc30;
@@ -567,7 +612,7 @@ footer{background:#041334;color:white;padding:35px 0 20px}
   <div class="plans">
    <article class="plan Mini">
     <span class="popular">START HERE</span>
-<div class="pass-letter">
+<div class="plan-cover">
   <img src="mini-book.png" alt="Mini Plan Book">
 </div>
     
@@ -575,7 +620,7 @@ footer{background:#041334;color:white;padding:35px 0 20px}
     
    </article>
    <article class="plan Standard">
-    <div class="pass-letter">S</div><div class="plan-content"><h3>Standard Plan</h3><ul><li>All Mini Plan Courses — FREE</li><li>Communication Skills</li><li>Affiliate Marketing</li><li>Personality Development</li><li>CapCut Video Editing</li><li>Canva Design Mastery</li><li>Professional Video Editing: Basic to Advanced</li></ul><div class="price-old">NPR 2,499</div><div class="price">NPR 1,899</div><span class="vat">13% VAT included</span><button class="btn choose-plan" data-plan="Standard Plan — NPR 1,899">Choose This Plan →</button></div>
+   <div class="plan-cover"><div class="pass-letter">S</div><div class="plan-content"><h3>Standard Plan</h3><ul><li>All Mini Plan Courses — FREE</li><li>Communication Skills</li><li>Affiliate Marketing</li><li>Personality Development</li><li>CapCut Video Editing</li><li>Canva Design Mastery</li><li>Professional Video Editing: Basic to Advanced</li></ul><div class="price-old">NPR 2,499</div><div class="price">NPR 1,899</div><span class="vat">13% VAT included</span><button class="btn choose-plan" data-plan="Standard Plan — NPR 1,899">Choose This Plan →</button></div>
    </article>
    <article class="plan Advance">
     <div class="pass-letter">A</div><div class="plan-content"><h3>Advance Plan</h3><ul><li>All Standard Plan Courses — FREE</li><li>Communication Skills</li><li>Affiliate Marketing</li><li>Personality Development</li><li>CapCut Video Editing</li><li>Canva Design Mastery</li><li>Professional Video Editing: Basic to Advanced</li><li>AI Tools</li><li>Daraz Affiliate</li><li>Live Classes &amp; Support</li></ul><div class="price-old">NPR 3,499</div><div class="price">NPR 2,899</div><span class="vat">13% VAT included</span><button class="btn choose-plan" data-plan="Advance Plan — NPR 2,899">Choose This Plan →</button></div>
