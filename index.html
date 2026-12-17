@@ -230,7 +230,25 @@ h2{font-size:clamp(27px,3.5vw,39px);line-height:1.2;color:var(--navy);margin:8px
   color:#7135dc;
   font-weight:900;
 }
+.plan li:before{
+  content:"✓";
+  position:absolute;
+  left:0;
+  color:#7135dc;
+  font-weight:900;
+}
 
+/* MINI PLAN ROUND TICK */
+.plan.Mini li:before{
+  width:17px;
+  height:17px;
+  background:#7135dc;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  top:3px;
+}
 .popular{
   position:absolute;
   right:15px;
