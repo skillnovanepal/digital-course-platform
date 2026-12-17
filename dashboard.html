@@ -1278,26 +1278,7 @@ margin-right:auto;
     border-radius:10px;
   }
  }
- /* Bank Details Scroll Fix */
-#bank.active {
-  display: flex;
-  flex-direction: column;
-  height: calc(100vh - 130px);
-  overflow: hidden;
-}
 
-#bank > .kyc-heading {
-  flex: 0 0 auto;
-  margin-bottom: 12px;
-}
-
-#bank .bank-scroll-area {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior: contain;
-}
 </style>
 </head>
 <body>
@@ -1737,7 +1718,6 @@ togglePaymentFields();
 
 <section class="page" id="bank">
   <h2 class="kyc-heading">Bank Account Information</h2>
-<div class="bank-scroll-area">
   <div class="profile-card">
 
     <div class="profile-field">
@@ -1769,7 +1749,6 @@ togglePaymentFields();
       onclick="alert('Email OTP feature will be connected in the next step.')">
       Get OTP on email to make changes &nbsp; →
     </button>
-  </div>
   </div>
 </section>
  
@@ -2851,7 +2830,7 @@ if(window.innerWidth<=700){
 
 requestAnimationFrame(() => {
   const pagesToScroll = [
-    'plan','link','payouts','withdrawal',
+    'bank''plan','link','payouts','withdrawal',
     'affiliates','traffic','marketing','social',
     'webinar','training','certificate'
   ];
