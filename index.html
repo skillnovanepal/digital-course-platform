@@ -1850,7 +1850,66 @@ if(requestedReferralCode){
  document.getElementById('masterPromoCode').value =
   requestedReferralCode.toUpperCase();
 }
-document.getElementById('year').textContent=new Date().getFullYear();
+ 
+const spotlightCourses = [
+ ["Daraz Affiliate","Learn how affiliate selling works and explore online business opportunities."],
+ ["MeroShare","Understand the basics of MeroShare and its online services."],
+ ["YouTube Mastery","Learn how to build and grow your YouTube channel."],
+ ["AI Tools","Discover useful AI tools for learning, creativity and productivity."],
+ ["Professional Video Editing – Basic to Advanced","Build video editing skills from beginner to advanced level."],
+ ["CapCut Editing","Learn creative video editing using CapCut."],
+ ["Canva Mastery","Create attractive graphics and professional designs with Canva."],
+ ["Affiliate Marketing","Learn digital promotion and affiliate marketing skills."],
+ ["MS Excel","Develop spreadsheet, formulas and data management skills."],
+ ["MS Word","Learn document creation and professional formatting."],
+ ["Computer Courses","Build essential computer knowledge and practical skills."],
+ ["Computer Online Classes","Learn computer skills through online classes."],
+ ["Student-Demanded Notes","Get learning notes based on students' needs and demands."]
+];
+
+let spotlightIndex = 0;
+const spotlightTitle = document.getElementById('spotlight-title');
+const spotlightDesc = document.getElementById('spotlight-desc');
+const spotlightNumber = document.getElementById('spotlight-number');
+const spotlightDots = document.getElementById('spotlight-dots');
+
+function showSpotlight(index){
+ spotlightIndex = index;
+ spotlightTitle.textContent = spotlightCourses[index][0];
+ spotlightDesc.textContent = spotlightCourses[index][1];
+ spotlightNumber.textContent =
+  String(index + 1).padStart(2,'0') + ' / ' +
+  String(spotlightCourses.length).padStart(2,'0');
+
+ spotlightDots.querySelectorAll('button').forEach((dot,i)=>{
+  dot.classList.toggle('active',i === index);
+  dot.setAttribute('aria-current',i === index ? 'true' : 'false');
+ });
+}
+
+spotlightCourses.forEach((course,index)=>{
+ const dot = document.createElement('button');
+ dot.type = 'button';
+ dot.className = 'spotlight-dot';
+ dot.setAttribute('aria-label','Show ' + course[0]);
+ dot.addEventListener('click',()=>{
+  showSpotlight(index);
+  resetSpotlightTimer();
+ });
+ spotlightDots.appendChild(dot);
+});
+
+let spotlightTimer;
+function resetSpotlightTimer(){
+ clearInterval(spotlightTimer);
+ spotlightTimer = setInterval(()=>{
+  showSpotlight((spotlightIndex + 1) % spotlightCourses.length);
+ },2000);
+}
+
+showSpotlight(0);
+resetSpotlightTimer();
+ 
 
 </script>
 
