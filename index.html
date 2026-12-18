@@ -43,6 +43,19 @@ header{position:sticky;top:0;z-index:100;background:#fffffffa;box-shadow:0 3px 1
 .btn:hover{transform:translateY(-2px)}
 .btn-gold{background:var(--blue);color:white;font-weight:900}
 .btn-blue{background:var(--blue);color:white}
+ .welcome-buttons{
+  display:flex;
+  flex-direction:row;
+  flex-wrap:nowrap;
+  gap:12px;
+  width:100%;
+}
+.welcome-buttons .btn{
+  flex:1;
+  min-width:0;
+  text-align:center;
+  white-space:nowrap;
+}
 .hero{color:#17132c;background:linear-gradient(135deg,#f1e8ff,#dfcaff,#f8f4ff);overflow:hidden}
 
 .hero-grid{
