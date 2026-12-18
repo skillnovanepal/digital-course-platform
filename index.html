@@ -44,9 +44,28 @@ header{position:sticky;top:0;z-index:100;background:#fffffffa;box-shadow:0 3px 1
 .btn-gold{background:var(--blue);color:white;font-weight:900}
 .btn-blue{background:var(--blue);color:white}
 .hero{color:#17132c;background:linear-gradient(135deg,#f1e8ff,#dfcaff,#f8f4ff);overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:35px;min-height:430px}
-.hero-copy{padding:48px 0}
-.eyebrow{display:inline-block;border:1px solid #7135dc40;background:#7135dc16;color:#7135dc;padding:7px 14px;border-radius:50px;font-size:12px;font-weight:800;margin-bottom:18px}
+
+.hero-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  align-items:center;
+  gap:0;
+  min-height:auto;
+}
+.hero-copy{
+  padding:40px 0 28px;
+}
+.eyebrow{
+  display:inline-block;
+  border:1px solid #7135dc40;
+  background:#7135dc16;
+  color:#7135dc;
+  padding:7px 14px;
+  border-radius:50px;
+  font-size:12px;
+  font-weight:800;
+  margin-bottom:18px;
+}
 h1{font-size:clamp(36px,5vw,58px);line-height:1.1;margin-bottom:18px}
 h1 span{color:#7135dc}
 .hero p{color:#706a7e;margin-bottom:25px;max-width:510px}
@@ -55,9 +74,17 @@ h1 span{color:#7135dc}
   border-radius:30px;
   background:url("hero-image.png") center/contain no-repeat;
   position:relative;
+  margin-bottom:20px;
+}
+.hero-image-two{
+  height:350px;
+  border-radius:30px;
+  background:url("hero-image-2.png") center/contain no-repeat;
+  margin-bottom:25px;
 }
 .image-note{position:absolute;bottom:18px;right:18px;padding:13px 17px;border-radius:14px;background:white;color:var(--navy);font-weight:800}
 .image-note small{display:block;color:var(--muted);font-weight:400}
+ 
 .benefits{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;padding:25px 0;background:white}
 .benefit{text-align:center;padding:8px}
 .benefit-icon{width:43px;height:43px;display:grid;place-items:center;margin:0 auto 8px;border-radius:14px;background:linear-gradient(145deg,#a77af5,#7135dc);color:white;font-size:20px}
@@ -979,12 +1006,17 @@ letter-spacing:0.5px;
 <section class="hero" id="home">
  <div class="container hero-grid">
   <div class="hero-copy">
-   <span class="eyebrow">YOUR SKILLS. YOUR FUTURE.</span>
-   <h1>Build In-Demand Skills <span>For a Better Tomorrow</span></h1>
+      <span class="eyebrow">YOUR SKILLS. YOUR FUTURE.</span>
+
+   <div class="hero-image" role="img" aria-label="Digital skills learning">
+     <div class="image-note">Learn. Grow. Earn.<small>Your journey starts here.</small></div>
+   </div>
+
+   <div class="hero-image-two" role="img" aria-label="More digital skills learning"></div>
+
    <p>Discover practical digital skills, grow your confidence, and explore new opportunities with Skill Nova Nepal.</p>
    <a class="btn btn-gold" href="#plans">Explore Our Plans →</a>
   </div>
-  <div class="hero-image" role="img" aria-label="Digital skills learning"><div class="image-note">Learn. Grow. Earn.<small>Your journey starts here.</small></div></div>
  </div>
 </section>
 
