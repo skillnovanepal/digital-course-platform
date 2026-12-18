@@ -45,40 +45,23 @@ header{position:sticky;top:0;z-index:100;background:#fffffffa;box-shadow:0 3px 1
 .btn-blue{background:var(--blue);color:white}
  .welcome-buttons{
   display:flex;
-  flex-direction:row;
-  flex-wrap:nowrap;
-  justify-content:center;
-  gap:10px;
+  justify-content:flex-start;
   width:100%;
 }
+
 .welcome-buttons .btn{
-  flex:0 1 auto;
-  min-width:0;
-  padding:11px 12px;
-  font-size:15px;
- .welcome-buttons .btn{
+  display:block;
   width:50%;
   max-width:360px;
-  font-size:15px;
-  text-align:center;
-  white-space:nowrap;
   flex:0 0 50%;
-  margin-right:auto;
- }
+  padding:15px 20px;
+  font-size:15px;
+  font-weight:900;
   text-align:center;
   white-space:nowrap;
-}
- .welcome-buttons .btn{
-  display:block;
-  width:100%;
-  max-width:360px;
-  padding:15px 20px;
-  font-size:17px;
-  font-weight:900;
   border-radius:10px;
   box-shadow:0 4px 0 #103a9b;
-  text-align:center;
- }
+}
 .hero{color:#172033;background:linear-gradient(135deg,#f4f7ff,#e3f0ff,#ffffff);overflow:hidden}
 
 .hero-grid{
