@@ -523,6 +523,11 @@ box-shadow:0 5px 0 #103a9b, 0 7px 14px #1759e840;
 .spotlight-dot{width:9px;height:9px;padding:0;border:0;border-radius:20px;background:#b9c5dc;cursor:pointer;transition:all .25s}
 .spotlight-dot.active{width:24px;background:#ffc83d}
 @media(max-width:600px){.spotlight-stage{min-height:225px;padding:25px 16px;border-radius:17px}.spotlight-title{font-size:27px}.spotlight-desc{font-size:13px}.spotlight-dots{gap:7px}}
+ .spotlight-heading{font-size:36px!important;font-weight:900!important;color:#071b49}
+.spotlight-arrows{display:flex;justify-content:center;gap:18px;margin-top:16px}
+.spotlight-arrows button{width:42px;height:42px;border:0;border-radius:50%;background:#1759e8;color:#fff;font-size:19px;font-weight:800;cursor:pointer}
+.spotlight-arrows button:active{background:#071b49}
+@media(max-width:600px){.spotlight-heading{font-size:29px!important}}
 .about-section{background:#f4f7ff}
 .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:45px;align-items:center}
 .about-copy p{color:var(--muted);margin:15px 0}
@@ -1406,7 +1411,7 @@ letter-spacing:0.5px;
  <div class="container">
   <div class="section-heading">
    <span class="kicker">Learning Spotlight</span>
-   <h2>Explore Our Courses</h2>
+   <h2 class="spotlight-heading">Explore Our Courses</h2>
    <p>Discover practical skills and learning opportunities for your future.</p>
   </div>
 
@@ -1417,6 +1422,10 @@ letter-spacing:0.5px;
      <div class="spotlight-kicker">SKILL NOVA NEPAL</div>
      <h3 class="spotlight-title" id="spotlight-title">Daraz Affiliate</h3>
      <p class="spotlight-desc" id="spotlight-desc">Learn digital skills and discover new opportunities.</p>
+    </div>
+    <div class="spotlight-arrows">
+ <button type="button" id="spotlight-prev" aria-label="Previous course">❮</button>
+ <button type="button" id="spotlight-next" aria-label="Next course">❯</button>
     </div>
    </div>
    <div class="spotlight-dots" id="spotlight-dots"></div>
