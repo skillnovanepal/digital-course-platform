@@ -938,13 +938,16 @@ letter-spacing:0.5px;
   position:relative;
   z-index:1;
 }
- /* BOLD PREMIUM PRICE FONT */
-.plan .mini-price-badge strong{
-  font-family:"Arial Black", Impact, sans-serif;
-  font-size:23px;
-  font-weight:900;
-  letter-spacing:-0.5px;
-  line-height:1.2;
+/* FORCE BOLD PRICE FONT ON ALL PLANS */
+.plan.Mini .mini-price-badge strong,
+.plan.Standard .mini-price-badge strong,
+.plan.Advance .mini-price-badge strong,
+.plan.Master .mini-price-badge strong{
+  font-family:"Arial Black", "Roboto", sans-serif !important;
+  font-size:23px !important;
+  font-weight:900 !important;
+  letter-spacing:-0.5px !important;
+  line-height:1.2 !important;
 }
 </style>
 </head>
