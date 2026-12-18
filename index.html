@@ -900,6 +900,45 @@ letter-spacing:0.5px;
   box-sizing:border-box;
 }
  
+/* PLAN COVER SERIAL NUMBERS */
+.plan-cover{
+  position:relative;
+  overflow:hidden;
+}
+
+.plan-cover::before{
+  position:absolute;
+  top:10px;
+  left:12px;
+  font-size:48px;
+  font-weight:900;
+  line-height:1;
+  color:#ffffff;
+  opacity:0.28;
+  z-index:0;
+}
+
+.plan.Mini .plan-cover::before{
+  content:"01";
+}
+
+.plan.Standard .plan-cover::before{
+  content:"02";
+}
+
+.plan.Advance .plan-cover::before{
+  content:"03";
+}
+
+.plan.Master .plan-cover::before{
+  content:"04";
+}
+
+.plan-cover img{
+  position:relative;
+  z-index:1;
+}
+ 
 </style>
 </head>
 <body>
