@@ -595,9 +595,98 @@ box-shadow:0 5px 0 #103a9b, 0 7px 14px #1759e840;
 .process-number{font-size:28px;font-weight:900;color:var(--blue)}
 .process-card h3{color:var(--navy);margin:8px 0}
 .process-card p{color:var(--muted);font-size:14px}
-.faq-item{padding:17px 0;border-bottom:1px solid #e1e8f5}
-.faq-item h3{font-size:16px;color:var(--navy);margin-bottom:5px}
-.faq-item p{font-size:14px;color:var(--muted)}
+.faq-section{
+  padding:55px 0;
+  background:#ffffff;
+}
+
+.faq-heading{
+  margin-bottom:28px;
+}
+
+.faq-heading h2{
+  font-size:clamp(28px,5vw,38px);
+  color:#071b49;
+  font-weight:800;
+  line-height:1.25;
+}
+
+.faq-heading p{
+  font-size:16px;
+  font-style:italic;
+  color:#526078;
+  line-height:1.7;
+  margin-top:14px;
+}
+
+.faq-item{
+  margin-bottom:16px;
+  border:1px solid #dfe5ef;
+  border-radius:12px;
+  overflow:hidden;
+  background:#ffffff;
+}
+
+.faq-item summary{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:17px 18px;
+  cursor:pointer;
+  list-style:none;
+  font-size:16px;
+  font-weight:800;
+  color:#172033;
+}
+
+.faq-item summary::-webkit-details-marker{
+  display:none;
+}
+
+.faq-toggle{
+  width:42px;
+  height:42px;
+  min-width:42px;
+  display:grid;
+  place-items:center;
+  border-radius:10px;
+  background:#eaf1ff;
+  color:#1759e8;
+  font-size:25px;
+  transition:.2s;
+}
+
+.faq-item[open] summary{
+  background:#071b49;
+  color:#ffffff;
+}
+
+.faq-item[open] .faq-toggle{
+  background:#eaf1ff;
+  color:#1759e8;
+  transform:rotate(180deg);
+}
+
+.faq-answer{
+  padding:22px 24px;
+  border-top:1px solid #e5eaf4;
+}
+
+.faq-answer p{
+  font-size:15px;
+  line-height:1.9;
+  color:#172033;
+  margin:0;
+  text-align:justify;
+}
+
+@media(max-width:480px){
+  .faq-heading p{font-size:15px}
+  .faq-item summary{font-size:15px;padding:14px 12px}
+  .faq-toggle{width:38px;height:38px;min-width:38px}
+  .faq-answer{padding:18px}
+}
 .contact-band{background:var(--navy);color:white;padding:38px 0}
 .contact-inner{display:flex;justify-content:space-between;align-items:center;gap:20px}
 .contact-inner h2{color:white}
@@ -2055,13 +2144,46 @@ letter-spacing:0.5px;
 
 
 
-<section class="section" id="faq"><div class="container">
- <div class="section-heading"><span class="kicker">Questions &amp; Answers</span><h2>Frequently Asked Questions</h2></div>
- <div class="faq-item"><h3>How do I choose a plan?</h3><p>Compare the included courses and select the plan that fits your learning goals.</p></div>
- <div class="faq-item"><h3>How do I register?</h3><p>Select a plan and fill out the registration form. The form is currently a visual demo.</p></div>
- <div class="faq-item"><h3>How do referrals work?</h3><p>Referral and commission features will be enabled after a secure member system is connected.</p></div>
- <div class="faq-item"><h3>Can I pay online right now?</h3><p>Online payment is not connected yet. Please wait for official payment instructions.</p></div>
-</div></section>
+<section class="section faq-section" id="faq">
+  <div class="container">
+
+    <div class="section-heading faq-heading">
+      <h2>Have Questions? We Have Answers!</h2>
+      <p>Find quick answers to the most common queries about our platform and services.</p>
+    </div>
+
+    <details class="faq-item" name="skill-faq" open>
+      <summary>
+        <span>1. What is Skill for Nepal?</span>
+        <span class="faq-toggle">⌄</span>
+      </summary>
+      <div class="faq-answer">
+        <p>Skill for Nepal is an online education platform that provides digital courses, study-materials, and interactive learning for students. Through the platform, learners can access lectures, resources, and assessments via internet — from anywhere.</p>
+      </div>
+    </details>
+
+    <details class="faq-item" name="skill-faq">
+      <summary>
+        <span>2. Who can join Skill for Nepal?</span>
+        <span class="faq-toggle">⌄</span>
+      </summary>
+      <div class="faq-answer">
+        <p>Students from any background who have access to a computer or smartphone and a stable internet connection can register. Whether you are in Nepal or abroad, Skill for Nepal aims to make learning accessible to all.</p>
+      </div>
+    </details>
+
+    <details class="faq-item" name="skill-faq">
+      <summary>
+        <span>3. What types of courses does Skill for Nepal offer?</span>
+        <span class="faq-toggle">⌄</span>
+      </summary>
+      <div class="faq-answer">
+        <p>Courses may include academic subjects, exam preparation, skill-development modules, and possibly live or recorded lectures — depending on the programme.</p>
+      </div>
+    </details>
+
+  </div>
+</section>
 
 <section class="contact-band" id="contact"><div class="container contact-inner"><div><h2>Ready to Start Your Learning Journey?</h2><p>Explore the plans and find a starting point for your digital skills journey.</p></div><a class="btn btn-gold" href="#courses">Explore Courses→</a></div></section>
 </main>
