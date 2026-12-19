@@ -1179,61 +1179,87 @@ letter-spacing:0.5px;
   color:#172033;
 }
 
+/* Skill Nova Nepal - Bright Stats Section */
 .about-stats{
   display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:14px;
-  margin:35px 0 55px;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px;
+  margin:40px 0 50px;
+  padding:35px 10px;
+  background:linear-gradient(135deg,#ffffff,#f4f8ff);
+  border-radius:22px;
+  box-shadow:0 8px 30px rgba(23,89,232,0.07);
 }
 
 .about-stat-card{
-  min-height:140px;
-  padding:22px 12px;
-  border-radius:15px;
+  min-height:220px;
+  padding:20px 8px;
   text-align:center;
   display:flex;
   flex-direction:column;
   align-items:center;
   justify-content:center;
-  box-shadow:0 5px 18px #102b6010;
+  background:transparent;
+  border-radius:0;
+  box-shadow:none;
+  position:relative;
 }
 
-.about-stat-card:nth-child(1){
-  background:linear-gradient(135deg,#071b49,#1759e8);
-  color:#fff;
-}
-
-.about-stat-card:nth-child(2){
-  background:linear-gradient(135deg,#800020,#c43d68);
-  color:#fff;
-}
-
-.about-stat-card:nth-child(3){
-  background:linear-gradient(135deg,#48318b,#8959d9);
-  color:#fff;
-}
-
-.about-stat-card:nth-child(4){
-  background:linear-gradient(135deg,#a66b00,#ffc83d);
-  color:#fff;
-}
-
-.about-stat-card h3,
-.about-stat-card p{
-  color:#fff;
-}
-
-.about-stat-card:nth-child(4){
-  background:#fff4e5;
+.about-stat-card:not(:last-child)::after{
+  content:"";
+  position:absolute;
+  right:-6px;
+  top:20%;
+  height:60%;
+  width:2px;
+  background:#dce7fa;
 }
 
 .about-stat-card h3{
-  font-size:30px;
+  font-size:clamp(30px,4vw,58px);
   font-weight:900;
+  margin:12px 0;
   color:#1759e8;
-  margin-bottom:8px;
 }
 
+.about-stat-card:nth-child(2) h3{
+  color:#b87900;
+}
+
+.about-stat-card:nth-child(3) h3{
+  color:#21834a;
+}
+
+.about-stat-card:nth-child(4) h3{
+  color:#c42d70;
+}
+
+.about-stat-card p{
+  font-size:13px;
+  font-weight:800;
+  color:#071b49;
+  line-height:1.5;
+  text-transform:uppercase;
+}
+
+@media(max-width:600px){
+  .about-stats{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    padding:20px 8px;
+  }
+
+  .about-stat-card{
+    min-height:160px;
+  }
+
+  .about-stat-card:nth-child(2)::after{
+    display:none;
+  }
+
+  .about-stat-card h3{
+    font-size:36px;
+  }
+}
 .about-stat-card p{
   font-size:12px;
   font-weight:800;
