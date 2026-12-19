@@ -1410,8 +1410,8 @@ letter-spacing:0.5px;
 <section class="section" id="courses">
  <div class="container">
   <div class="section-heading">
-   <span class="kicker">Learning Spotlight</span>
-   <h2 class="spotlight-heading">Explore Our Courses</h2>
+   <span class="kicker">Explore Our Courses</span>
+   <h2 class="spotlight-heading">Learning Spotlight</h2>
    <p>Discover practical skills and learning opportunities for your future.</p>
   </div>
 
@@ -1908,7 +1908,9 @@ spotlightCourses.forEach((course,index)=>{
  spotlightDots.appendChild(dot);
 });
 
+
 let spotlightTimer;
+
 function resetSpotlightTimer(){
  clearInterval(spotlightTimer);
  spotlightTimer = setInterval(()=>{
@@ -1916,8 +1918,19 @@ function resetSpotlightTimer(){
  },2000);
 }
 
+document.getElementById('spotlight-prev').addEventListener('click',()=>{
+ showSpotlight((spotlightIndex - 1 + spotlightCourses.length) % spotlightCourses.length);
+ resetSpotlightTimer();
+});
+
+document.getElementById('spotlight-next').addEventListener('click',()=>{
+ showSpotlight((spotlightIndex + 1) % spotlightCourses.length);
+ resetSpotlightTimer();
+});
+
 showSpotlight(0);
 resetSpotlightTimer();
+
  
 
 </script>
