@@ -1215,15 +1215,93 @@ letter-spacing:0.5px;
   margin:25px 0 40px;
 }
 
+
 .journey-steps p{
   display:flex;
-  align-items:flex-start;
+  align-items:center;
   gap:12px;
-  padding:12px 0;
+  padding:12px 14px;
+  margin:0 0 12px;
   font-size:15px;
-  line-height:1.8;
+  line-height:1.6;
   color:#172033;
+  background:#ffffff;
+  border:1px solid #e5ecfb;
+  border-radius:16px;
+  box-shadow:0 5px 16px rgba(7,27,73,.05);
 }
+
+.journey-step-icon{
+  width:44px;
+  height:44px;
+  min-width:44px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:12px;
+  color:#ffffff;
+}
+
+.journey-step-icon svg{
+  width:22px;
+  height:22px;
+  display:block;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.journey-step-content{
+  flex:1;
+  min-width:0;
+}
+
+.journey-step-content strong{
+  display:block;
+  white-space:nowrap;
+  font-size:15px;
+  font-weight:800;
+  color:#071b49;
+  line-height:1.3;
+  margin-bottom:4px;
+}
+
+.journey-step-content span{
+  display:block;
+  font-size:13px;
+  line-height:1.5;
+  color:#526078;
+}
+
+.journey-step-number{
+  font-size:13px;
+  font-weight:800;
+  color:#1759e8;
+  background:#eaf1ff;
+  border-radius:20px;
+  padding:5px 9px;
+}
+
+@media(max-width:480px){
+  .journey-steps p{
+    padding:11px 10px;
+    gap:10px;
+  }
+  .journey-step-icon{
+    width:40px;
+    height:40px;
+    min-width:40px;
+  }
+  .journey-step-content strong{
+    font-size:14px;
+  }
+  .journey-step-content span{
+    font-size:12px;
+  }
+}
+
 
 /* Skill Nova Nepal - Bright Stats Section */
 .about-stats{
