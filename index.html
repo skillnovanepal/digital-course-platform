@@ -1724,25 +1724,24 @@ letter-spacing:0.5px;
     <div class="about-stats">
 
       <div class="about-stat-card">
-        <h3 class="count-up" data-target="10">0+</h3>
-        <p>Digital Skills & Courses</p>
-      </div>
+  <h3 class="count-up" data-target="10">0+</h3>
+  <p>Expert Trainers</p>
+</div>
 
-      <div class="about-stat-card">
-        <h3 class="count-up" data-target="10">0+</h3>
-        <p>Live Training Sessions</p>
-      </div>
+<div class="about-stat-card">
+  <h3 class="count-up" data-target="900">0+</h3>
+  <p>Happy Learners</p>
+</div>
 
-      <div class="about-stat-card">
-        <h3 class="count-up" data-target="5">0+</h3>
-        <p>Learning Communities</p>
-      </div>
+<div class="about-stat-card">
+  <h3 class="count-up" data-target="300">0+</h3>
+  <p>Live Training Sessions</p>
+</div>
 
-      <div class="about-stat-card">
-        <h3 class="count-up" data-target="1200">0+</h3>
-        <p>Learning Opportunities</p>
-      </div>
-
+<div class="about-stat-card">
+  <h3 class="count-up" data-target="8" data-suffix=" Lakh">0 Lakh+</h3>
+  <p>Community Earnings</p>
+</div>
     </div>
   </div>
  </section>
@@ -2288,7 +2287,7 @@ const statObserver = new IntersectionObserver((entries) => {
           clearInterval(timer);
         }
 
-        counter.textContent = Math.floor(current).toLocaleString() + '+';
+        counter.textContent = Math.floor(current).toLocaleString() + (counter.dataset.suffix || '') + '+';
       }, stepTime);
 
       statObserver.unobserve(counter);
