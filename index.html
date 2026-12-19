@@ -1456,21 +1456,37 @@ padding:20px 10px;
 }
 
 @media(max-width:600px){
+  #stats{
+    padding:0 0 10px;
+  }
+
   .about-stats{
     grid-template-columns:repeat(2,minmax(0,1fr));
-    padding:20px 8px;
+    gap:0;
+    margin:0;
+    padding:0 8px;
   }
 
   .about-stat-card{
-    min-height:160px;
-  }
-
-  .about-stat-card:nth-child(2)::after{
-    display:none;
+    min-height:110px;
+    padding:8px 4px;
   }
 
   .about-stat-card h3{
     font-size:36px;
+    margin:4px 0;
+  }
+
+  .about-stat-card p{
+    margin:4px 0;
+  }
+
+  .instructor-section{
+    padding:20px 0;
+  }
+
+  .instructor-section .section-heading{
+    margin-bottom:20px;
   }
 }
 
