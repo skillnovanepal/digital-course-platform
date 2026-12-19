@@ -522,8 +522,50 @@ box-shadow:0 5px 0 #103a9b, 0 7px 14px #1759e840;
 .spotlight-dots{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-top:18px}
 .spotlight-dot{width:9px;height:9px;padding:0;border:0;border-radius:20px;background:#b9c5dc;cursor:pointer;transition:all .25s}
 .spotlight-dot.active{width:24px;background:#ffc83d}
-@media(max-width:600px){.spotlight-stage{min-height:225px;padding:25px 16px;border-radius:17px}.spotlight-title{font-size:27px}.spotlight-desc{font-size:13px}.spotlight-dots{gap:7px}}
- .spotlight-heading{font-size:36px!important;font-weight:900!important;color:#071b49}
+
+.spotlight-arrows{
+  position:absolute;
+  top:50%;
+  left:0;
+  right:0;
+  transform:translateY(-50%);
+  display:flex;
+  justify-content:space-between;
+  padding:0 12px;
+  z-index:3;
+  margin:0;
+}
+
+.spotlight-arrows button{
+  width:34px;
+  height:34px;
+  border:1px solid rgba(255,200,61,.65);
+  border-radius:50%;
+  background:rgba(7,27,73,.75);
+  color:#ffc83d;
+  font-size:15px;
+  font-weight:700;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:background .2s, transform .2s;
+}
+
+.spotlight-arrows button:hover{
+  background:#1759e8;
+  transform:scale(1.05);
+}
+
+.spotlight-arrows button:active{
+  transform:scale(.95);
+}
+
+.spotlight-stage{
+  padding-left:55px;
+  padding-right:55px;
+}
+
 .spotlight-arrows{display:flex;justify-content:center;gap:18px;margin-top:16px}
 .spotlight-arrows button{width:42px;height:42px;border:0;border-radius:50%;background:#1759e8;color:#fff;font-size:19px;font-weight:800;cursor:pointer}
 .spotlight-arrows button:active{background:#071b49}
