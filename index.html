@@ -1517,19 +1517,19 @@ letter-spacing:0.5px;
 
     <div class="about-stats">
       <div class="about-stat-card">
-        <h3>10+</h3>
+        <h3 class="count-up" data-target="10">0+</h3>
         <p>Digital Skills & Courses</p>
       </div>
       <div class="about-stat-card">
-        <h3>10+</h3>
+        <h3 class="count-up" data-target="10">0+</h3>
         <p>Live Training Sessions</p>
       </div>
       <div class="about-stat-card">
-        <h3>5+</h3>
+        <<h3 class="count-up" data-target="5">0+</h3>
         <p>Learning Communities</p>
       </div>
       <div class="about-stat-card">
-        <h3>14,000+</h3>
+        <h3 class="count-up" data-target="1200">0+</h3>
         <p>Learning Opportunities</p>
       </div>
     </div>
@@ -1995,7 +1995,35 @@ showSpotlight(0);
 resetSpotlightTimer();
 
  
+const statCounters = document.querySelectorAll('.count-up');
 
+const statObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const counter = entry.target;
+      const target = Number(counter.dataset.target);
+      let current = 0;
+      const duration = 1800;
+      const stepTime = 20;
+      const increment = target / (duration / stepTime);
+
+      const timer = setInterval(() => {
+        current += increment;
+
+        if (current >= target) {
+          current = target;
+          clearInterval(timer);
+        }
+
+        counter.textContent = Math.floor(current).toLocaleString() + '+';
+      }, stepTime);
+
+      statObserver.unobserve(counter);
+    }
+  });
+}, { threshold: 0.5 });
+
+statCounters.forEach(counter => statObserver.observe(counter));
 </script>
 
 </body>
