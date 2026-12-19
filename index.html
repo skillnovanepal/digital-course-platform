@@ -1386,29 +1386,40 @@ letter-spacing:0.5px;
 }
 
 .about-mission{
-  margin-top:25px;
-}
-
-.about-mission h2{
-  font-size:clamp(25px,4vw,34px);
-  font-weight:800;
-  line-height:1.4;
-  margin:15px 0;
+  margin-top:0;
 }
 
 .about-mission>p{
   color:#172033;
   font-size:15px;
-  line-height:1.8;
-  margin:18px 0 25px;
+  line-height:1.7;
+  margin:0 0 12px;
 }
 
 .mission-points p{
-  padding:10px 0;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:7px 0;
+  margin:0;
   font-size:14px;
   font-weight:700;
   color:#172033;
   line-height:1.6;
+}
+
+.mission-arrow{
+  width:25px;
+  height:25px;
+  min-width:25px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:50%;
+  background:#eaf1ff;
+  color:#1759e8;
+  font-size:16px;
+  font-weight:800;
 }
 
 @media(max-width:620px){
@@ -2029,20 +2040,16 @@ letter-spacing:0.5px;
 
 
     
+<div class="about-mission">
+  <p>Our mission is to help people in Nepal develop practical digital skills, explore learning opportunities, and build confidence for a brighter digital future.</p>
 
-    <div class="about-mission" 
-      <h2>Empowering Nepal’s <span style="color:#1759e8;">Digital Entrepreneurs</span> to Innovate, Thrive, and Succeed</h2>
-      <p>Our mission is to help people in Nepal develop practical digital skills, explore learning opportunities, and build confidence for a brighter digital future.</p>
-
-      <div class="mission-points">
-        <p>🟡 Vision for a Brighter Digital Future</p>
-        <p>🟡 Growth through Innovation and Learning</p>
-        <p>🟡 Entrepreneurship and New Opportunities</p>
-        <p>🟡 Mentorship, Support, and Leadership</p>
-      </div>
-    </div>
-
+  <div class="mission-points">
+    <p><span class="mission-arrow">➜</span> Vision for a Brighter Digital Future</p>
+    <p><span class="mission-arrow">➜</span> Growth through Innovation and Learning</p>
+    <p><span class="mission-arrow">➜</span> Entrepreneurship and New Opportunities</p>
+    <p><span class="mission-arrow">➜</span> Mentorship, Support, and Leadership</p>
   </div>
+</div>
 </section>
  
 
