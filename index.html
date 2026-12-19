@@ -1294,6 +1294,87 @@ letter-spacing:0.5px;
 
 }
  
+/* Meet Our Instructors */
+.instructor-section{
+  background:linear-gradient(135deg,#f4f8ff,#ffffff,#edf4ff);
+  padding:70px 0;
+}
+
+.instructor-section .section-heading{
+  margin-bottom:40px;
+}
+
+.instructor-profile{
+  max-width:950px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  align-items:center;
+  gap:35px;
+  padding:28px;
+  background:#ffffff;
+  border-radius:25px;
+  border:1px solid #e2eaff;
+  box-shadow:0 15px 40px rgba(7,27,73,.09);
+}
+
+.instructor-photo{
+  width:100%;
+  overflow:hidden;
+  border-radius:20px;
+  background:#edf3ff;
+}
+
+.instructor-photo img{
+  display:block;
+  width:100%;
+  height:auto;
+  object-fit:contain;
+}
+
+.instructor-info{
+  padding:15px;
+}
+
+.instructor-info .kicker{
+  color:#1759e8;
+  letter-spacing:1.5px;
+}
+
+.instructor-info h3{
+  font-size:clamp(24px,3vw,32px);
+  line-height:1.3;
+  color:#071b49;
+  margin:14px 0;
+}
+
+.instructor-info p{
+  color:#63718b;
+  font-size:15px;
+  line-height:1.9;
+}
+
+@media(max-width:700px){
+  .instructor-section{
+    padding:45px 0;
+  }
+
+  .instructor-profile{
+    grid-template-columns:1fr;
+    gap:18px;
+    padding:15px;
+  }
+
+  .instructor-info{
+    padding:12px 8px 18px;
+    text-align:center;
+  }
+
+  .instructor-info h3{
+    font-size:25px;
+  }
+}
+
 </style>
 </head>
 <body>
