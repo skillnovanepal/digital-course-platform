@@ -1335,7 +1335,73 @@ letter-spacing:0.5px;
   object-position:center;
   margin:0 auto;
 }
+/* Floating Instructor Badges */
+.instructor-photo{
+  position:relative;
+}
 
+.floating-badge{
+  position:absolute;
+  z-index:5;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:12px 20px;
+  background:#ffffff;
+  color:#071b49;
+  border-radius:50px;
+  font-size:15px;
+  font-weight:700;
+  box-shadow:0 8px 25px rgba(7,27,73,.15);
+  white-space:nowrap;
+  animation:badgeFloat 3s ease-in-out infinite;
+}
+
+.floating-badge span{
+  font-size:22px;
+}
+
+.certificate-badge{
+  top:12%;
+  left:4%;
+}
+
+.training-badge{
+  bottom:12%;
+  right:4%;
+  animation-delay:1.5s;
+}
+
+@keyframes badgeFloat{
+  0%,100%{
+    transform:translateY(0);
+  }
+  50%{
+    transform:translateY(-10px);
+  }
+}
+
+@media(max-width:700px){
+  .floating-badge{
+    padding:9px 14px;
+    font-size:13px;
+    gap:7px;
+  }
+
+  .floating-badge span{
+    font-size:19px;
+  }
+
+  .certificate-badge{
+    top:10%;
+    left:3%;
+  }
+
+  .training-badge{
+    bottom:10%;
+    right:3%;
+  }
+}
 .instructor-info{
   padding:15px;
 }
