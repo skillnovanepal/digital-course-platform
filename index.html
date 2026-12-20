@@ -2388,7 +2388,7 @@ padding:20px 10px;
       <span>I agree to the <a href="Privacy.html" target="_blank">Privacy Policy</a> and <a href="Terms.html" target="_blank">Terms &amp; Conditions</a>.</span>
     </label>
 
-    <button class="btn btn-blue auth-submit" type="submit">ORDER NOW</button>
+    <button class="btn btn-blue auth-submit" type="submit">Place Order</button>
 
   </form>
 </div>
@@ -2714,6 +2714,7 @@ document.getElementById('registerForm').addEventListener('submit',async event=>{
    password:document.getElementById('registerPassword').value,
    options:{data:{
     full_name:document.getElementById('fullName').value.trim(),
+    address:document.getElementById('Address').value.trim(),
     mobile:document.getElementById('mobileNumber').value.trim(),
     promo_code:promoInput.value.trim().toUpperCase(),
     selected_plan:new URLSearchParams(window.location.search).get('plan') || '',
