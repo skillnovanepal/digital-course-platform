@@ -198,6 +198,7 @@ async function checkAdmin(){
   }
 
   await loadApplications();
+  await loadAccountRequests();
 }
 async function loadAccountRequests(){
   const msg = document.getElementById('accountMessage');
