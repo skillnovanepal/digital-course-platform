@@ -221,7 +221,28 @@ body{
  color:#63718b;
  font-size:13px;
 }
+.payment-option{
+ width:100%;
+ padding:16px;
+ border:0;
+ border-radius:10px;
+ background:#e53945;
+ color:white;
+ font-size:18px;
+ font-weight:800;
+ text-align:left;
+ cursor:pointer;
+}
 
+.payment-option::after{
+ content:"▼";
+ float:right;
+}
+
+#qrPaymentDetails{
+ display:none;
+ margin-top:20px;
+}
 @media(max-width:480px){
  .container{
   margin:20px auto;
@@ -250,9 +271,16 @@ body{
 <div class="card">
 
 <div class="heading">
- <h1>QR PAYMENT</h1>
- <p>Complete your package payment</p>
+ <h1>PAYMENT METHOD</h1>
+ <p>Select your preferred payment method</p>
 </div>
+
+<button type="button" class="payment-option"
+ onclick="toggleQRPayment()">
+ Pay with QR
+</button>
+
+<div id="qrPaymentDetails">
 
 <div class="qr-card">
 
@@ -383,6 +411,12 @@ document.getElementById("paymentForm")
  .scrollIntoView({behavior:"smooth"});
 
 });
+ function toggleQRPayment(){
+ const section=document.getElementById("qrPaymentDetails");
+
+ section.style.display =
+  section.style.display==="block" ? "none" : "block";
+ }
 </script>
 
 </body>
