@@ -2725,6 +2725,9 @@ mobileMenu.querySelectorAll('a').forEach(link=>{
   if(section)section.scrollIntoView({behavior:'smooth'});
  });
 });
+ if(window.location.hash === '#login'){
+ openLogin();
+ }
 document.querySelectorAll('.choose-plan').forEach(button=>{
  button.addEventListener('click',()=>{
   const plan = button.dataset.plan.split(' — ')[0];
