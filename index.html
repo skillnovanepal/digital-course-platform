@@ -2396,7 +2396,19 @@ padding:20px 10px;
   <div id="loginPanel"><h2>Welcome Back!</h2><p class="auth-subtitle">Log in to access your member dashboard.</p>
    <form id="loginForm">
     <label for="loginEmail">Email Address</label><input id="loginEmail" type="email" placeholder="Enter your email address" required>
-    <label for="loginPassword">Password</label><input id="loginPassword" type="password" placeholder="Enter your password" required>
+    <label for="loginPassword">Password</label>
+<div class="password-field">
+ <input id="loginPassword" type="password" placeholder="Enter your password" required>
+ <button type="button" class="password-toggle" onclick="togglePassword('loginPassword',this)" aria-label="Show password">
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+   <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/>
+   <circle cx="12" cy="12" r="3"/>
+  </svg>
+ </button>
+</div>
+<a href="#" id="forgotPasswordLink" class="forgot-password">
+ <span class="question-icon">?</span> Forgot Password?
+</a>
     <button class="btn btn-blue auth-submit" type="submit">Login</button>
    </form>
   </div>
@@ -2419,7 +2431,15 @@ padding:20px 10px;
     <input id="registerEmail" type="email" placeholder="Enter your email address" required>
 
     <label for="registerPassword">Password <span style="color:red">*</span></label>
-    <input id="registerPassword" type="password" minlength="8" placeholder="Create a password (8+ characters)" required>
+    <div class="password-field">
+ <input id="registerPassword" type="password" minlength="8" placeholder="Create a password (8+ characters)" required>
+ <button type="button" class="password-toggle" onclick="togglePassword('registerPassword',this)" aria-label="Show password">
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+   <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/>
+   <circle cx="12" cy="12" r="3"/>
+  </svg>
+ </button>
+    </div>
 
     <label for="masterPromoCode">Master Promo Code</label>
     <input id="masterPromoCode" type="text" placeholder="Enter master promo code">
@@ -2439,10 +2459,10 @@ padding:20px 10px;
     </label>
 
     <button class="btn btn-blue auth-submit" type="submit">Place Order</button>
-
+<p class="auth-note" id="authNote" hidden></p>
   </form>
 </div>
-  <p class="auth-note" id="authNote">Preview only: secure login and registration are not connected yet. Details are not saved.</p>
+  
   <button class="back-home" id="backHome" type="button">← Back to Home</button>
  </div></div>
 </section>
