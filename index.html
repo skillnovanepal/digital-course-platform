@@ -826,7 +826,7 @@ footer{background:#041334;color:white;padding:35px 0 20px}
 }
 
 
-.auth-screen{min-height:calc(100vh - 76px);background:linear-gradient(135deg,#1759e8,#3287ff);padding:35px 0;display:none}
+.auth-screen{min-height:calc(100vh - 76px);background:linear-gradient(135deg,#f4f7ff,#e3f0ff,#ffffff);padding:35px 0;display:none}
 .auth-card{max-width:460px;margin:0 auto;background:white;padding:30px;border:1px solid #e4eaf5;border-radius:24px;box-shadow:0 18px 45px #071b4918}
 .auth-logo{width:52px;height:52px;margin:0 auto 15px;display:grid;place-items:center;background:linear-gradient(145deg,#3287ff,#102d6c);color:white;border-radius:15px;font-size:30px;font-weight:900}
 .auth-card h2{text-align:center}
@@ -2359,8 +2359,8 @@ padding:20px 10px;
     <label for="fullName">Full Name <span style="color:red">*</span></label>
     <input id="fullName" type="text" placeholder="Enter your full name" required>
 
-    <label for="billingAddress">Address</label>
-    <input id="billingAddress" type="text" placeholder="Enter your address">
+    <label for="billingAddress">Address <span style="color:red">*</span></label>
+    <input id="billingAddress" type="text" placeholder="Enter your address" required>
 
     <label for="mobileNumber">Mobile Number <span style="color:red">*</span></label>
     <input id="mobileNumber" type="tel" placeholder="Enter your mobile number" required>
@@ -2376,7 +2376,7 @@ padding:20px 10px;
 
     <p id="promoStatus" style="font-size:13px;margin-top:5px;"></p>
 
-    <label for="joiningPurpose">Choose Joining Purpose <span style="color:red">*</span></label>
+    <label for="joiningPurpose">Choose Joining Purpose</label>
     <select id="joiningPurpose" required style="width:100%;padding:13px 14px;border:1px solid #dce4f2;border-radius:11px;">
       <option value="">Choose Joining Purpose</option>
       <option value="affiliate">Affiliate</option>
