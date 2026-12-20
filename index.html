@@ -2409,6 +2409,7 @@ padding:20px 10px;
 <a href="#" id="forgotPasswordLink" class="forgot-password">
  <span class="question-icon">?</span> Forgot Password?
 </a>
+    <p class="auth-note" id="loginAuthNote" hidden></p>
     <button class="btn btn-blue auth-submit" type="submit">Login</button>
    </form>
   </div>
@@ -2584,6 +2585,7 @@ padding:20px 10px;
 const SUPABASE_URL='https://gnkmzvzabgsiubgbaral.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_tOembmrxDNsr1fKbIydOaw_5_tcq1Y0';
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+ const loginAuthNote=document.getElementById('loginAuthNote');
  document.getElementById('forgotPasswordLink').addEventListener('click',async function(event){
  event.preventDefault();
 
