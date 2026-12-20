@@ -2629,6 +2629,19 @@ async function validatePromoCode(){
  }
 }
 
+let promoCheckTimer;
+
+promoInput.addEventListener('input',()=>{
+ clearTimeout(promoCheckTimer);
+ promoStatus.textContent='';
+
+ promoCheckTimer=setTimeout(()=>{
+  if(promoInput.value.trim()){
+   validatePromoCode();
+  }
+ },500);
+});
+
 promoInput.addEventListener('blur',validatePromoCode);
 function togglePassword(inputId,button){
  const passwordInput=document.getElementById(inputId);
