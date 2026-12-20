@@ -2747,6 +2747,9 @@ document.querySelectorAll('.choose-plan').forEach(button=>{
 document.getElementById('backHome').addEventListener('click',()=>goHome());
 document.getElementById('loginForm').addEventListener('submit',async event=>{
  event.preventDefault();
+ if(!event.submitter){
+ return;
+ }
 const form=event.currentTarget;
  const button=event.currentTarget.querySelector('button[type="submit"]');
  const originalText=button.textContent;
