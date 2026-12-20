@@ -2371,7 +2371,7 @@ padding:20px 10px;
     <label for="fullName">Full Name <span style="color:red">*</span></label>
     <input id="fullName" type="text" placeholder="Enter your full name" required>
 
-    <label for="billingAddress">Billng Address <span style="color:red">*</span></label>
+    <label for="billingAddress">Address <span style="color:red">*</span></label>
     <input id="billingAddress" type="text" placeholder="Enter your address" required>
 
     <label for="mobileNumber">Mobile Number <span style="color:red">*</span></label>
@@ -2726,7 +2726,7 @@ document.getElementById('registerForm').addEventListener('submit',async event=>{
    password:document.getElementById('registerPassword').value,
    options:{data:{
     full_name:document.getElementById('fullName').value.trim(),
-    address:document.getElementById('Address').value.trim(),
+    address:document.getElementById('billingAddress').value.trim(),
     mobile:document.getElementById('mobileNumber').value.trim(),
     promo_code:promoInput.value.trim().toUpperCase(),
     selected_plan:new URLSearchParams(window.location.search).get('plan') || '',
