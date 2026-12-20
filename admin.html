@@ -199,7 +199,108 @@ async function checkAdmin(){
 
   await loadApplications();
 }
+async function loadAccountRequests(){
+  const msg = document.getElementById('accountMessage');
+  const list = document.getElementById('accountRequests');
+  const errBox = document.getElementById('accountErrorBox');
 
+  msg.textContent = 'Loading account requests...';
+  list.innerHTML = '';
+  errBox.textContent = '';
+
+  const {data,error} = await supabaseClient.rpc('admin_get_account_requests');
+
+  if(error){
+    msg.textContent = 'Could not load account requests.';
+    errBox.textContent = error.message;
+    return;
+  }
+
+  msg.textContent = 'Total accounts: ' + data.length;
+
+  if(!data.length){
+    list.innerHTML = '<div class="empty">No account requests found.</div>';
+    return;
+  }
+
+  for(const item of data){
+    const status = (item.account_status || 'pending').toLowerCase();
+    const card = document.createElement('div');
+    card.className = 'application';
+
+    card.innerHTML = `
+      <h3>${escapeHTML(item.full_name || 'Member')}</h3>
+      <span class="status">${escapeHTML(status.toUpperCase())}</span>
+
+      <div class="details">
+        <div>
+          <p><b>Email:</b> ${escapeHTML(item.email)}</p>
+          <p><b>Mobile:</b> ${escapeHTML(item.mobile)}</p>
+          <p><b>Member ID:</b> ${escapeHTML(item.member_id)}</p>
+          <p><b>Joining Purpose:</b> ${escapeHTML(item.joining_purpose)}</p>
+        </div>
+        <div>
+          <p><b>Plan:</b> ${escapeHTML(item.selected_plan)}</p>
+          <p><b>Sponsor Code:</b> ${escapeHTML(item.promo_code_used)}</p>
+          <p><b>Registered:</b> ${escapeHTML(item.created_at)}</p>
+          ${item.account_rejection_reason ?
+            `<p><b>Rejection Reason:</b> ${escapeHTML(item.account_rejection_reason)}</p>` : ''}
+        </div>
+      </div>
+
+      ${status === 'pending' ? `
+        <div class="actions">
+          <button class="approve" data-action="approve">Approve Account</button>
+          <button class="reject" data-action="reject">Reject Account</button>
+        </div>
+      ` : ''}
+    `;
+
+    const approve = card.querySelector('[data-action="approve"]');
+    const reject = card.querySelector('[data-action="reject"]');
+
+    if(approve){
+      approve.addEventListener('click',() => updateAccountStatus(item,'active'));
+    }
+
+    if(reject){
+      reject.addEventListener('click',() => updateAccountStatus(item,'rejected'));
+    }
+
+    list.appendChild(card);
+  }
+}
+
+async function updateAccountStatus(item,newStatus){
+  let reason = null;
+
+  if(newStatus === 'rejected'){
+    reason = prompt('Please enter the rejection reason:');
+    if(reason === null) return;
+    reason = reason.trim();
+
+    if(!reason){
+      alert('Please enter a rejection reason.');
+      return;
+    }
+  }
+
+  if(!confirm('Are you sure you want to ' + newStatus + ' this account?')) return;
+
+  const {error} = await supabaseClient.rpc('admin_update_account_status',{
+    p_user_id:item.user_id,
+    p_status:newStatus,
+    p_reason:reason
+  });
+
+  if(error){
+    alert('Account update failed: ' + error.message);
+    return;
+  }
+
+  alert('Account ' + newStatus + ' successfully.');
+  await loadAccountRequests();
+}
 async function getDocumentLink(path){
   if(!path) return null;
 
