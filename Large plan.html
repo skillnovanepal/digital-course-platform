@@ -172,6 +172,7 @@ h1{font-size:28px}
   
 
   
+
 /* ADVANCED PLAN HERO DESIGN */
 .hero{
 position:relative;
@@ -203,8 +204,40 @@ font-weight:800;
 margin-bottom:18px;
 }
 
-.hero h1{
-display:none;
+.mrp{
+font-size:20px;
+color:#000;
+font-weight:900;
+margin:12px 0 0;
+}
+
+.mrp span{
+text-decoration:none;
+font-weight:900;
+}
+
+.hero p{margin:0}
+
+.hero .mrp{
+color:#000;
+margin:12px 0 0;
+}
+
+.hero .promo-label{
+font-size:clamp(24px,5vw,34px);
+color:#000;
+font-weight:900;
+line-height:1.15;
+margin-top:4px;
+white-space:nowrap;
+}
+
+.hero .price{
+font-size:clamp(27px,5.5vw,37px);
+font-weight:900;
+color:#000;
+line-height:1.15;
+margin:8px 0 18px;
 }
 
 .hero .description{
@@ -213,15 +246,35 @@ color:#63718b;
 margin:0 0 8px;
 }
 
-.hero .price{
-color:#000;
-}
-
 .hero .vat{
 font-size:12px;
 color:#55516a;
 margin:8px 0 0;
 }
+
+.plan-book{
+width:300px;
+height:400px;
+max-width:100%;
+margin:18px 0 0;
+justify-self:start;
+display:flex;
+align-items:center;
+justify-content:center;
+background:transparent;
+border:none;
+padding:0;
+box-shadow:none;
+transform:none;
+}
+
+.plan-book img{
+width:100%;
+height:100%;
+object-fit:contain;
+display:block;
+}
+
 .buy-now{
  display:block;
  width:min(320px,100%);
