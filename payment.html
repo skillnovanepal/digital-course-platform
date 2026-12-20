@@ -1,1 +1,390 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b49">
+<title>QR Payment | Skill Nova Nepal</title>
+
+<style>
+*{
+ box-sizing:border-box;
+ margin:0;
+ padding:0;
+}
+
+body{
+ font-family:Arial,Helvetica,sans-serif;
+ background:#f3f6fc;
+ color:#172033;
+ line-height:1.6;
+}
+
+.header{
+ background:white;
+ padding:17px 20px;
+ box-shadow:0 3px 15px #071b4915;
+}
+
+.logo{
+ font-size:23px;
+ font-weight:900;
+ color:#071b49;
+}
+
+.logo span{
+ color:#1759e8;
+}
+
+.container{
+ width:min(650px,94%);
+ margin:30px auto;
+}
+
+.card{
+ background:white;
+ border-radius:20px;
+ padding:24px;
+ box-shadow:0 10px 35px #071b4910;
+}
+
+.heading{
+ text-align:center;
+ margin-bottom:22px;
+}
+
+.heading h1{
+ font-size:28px;
+ color:#071b49;
+}
+
+.heading p{
+ color:#63718b;
+ font-size:14px;
+}
+
+.qr-card{
+ border:1px solid #e0e7f3;
+ border-radius:16px;
+ padding:22px 15px;
+ text-align:center;
+ background:#fff;
+}
+
+.qr-placeholder{
+ width:230px;
+ height:230px;
+ max-width:100%;
+ margin:20px auto;
+ border:2px dashed #1759e8;
+ border-radius:12px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+ color:#1759e8;
+ font-weight:800;
+ background:#f4f7ff;
+}
+
+.company{
+ font-size:19px;
+ font-weight:900;
+ color:#071b49;
+}
+
+.payment-info{
+ color:#63718b;
+ font-size:14px;
+ margin-top:8px;
+}
+
+.scan-title{
+ text-align:center;
+ color:#071b49;
+ font-size:20px;
+ font-weight:800;
+ margin:25px 0 12px;
+}
+
+.whatsapp{
+ display:block;
+ background:#20c968;
+ color:white;
+ text-align:center;
+ padding:17px 12px;
+ border-radius:10px;
+ font-size:18px;
+ font-weight:800;
+ text-decoration:none;
+ margin:15px 0 22px;
+}
+
+.amount{
+ text-align:center;
+ font-size:27px;
+ font-weight:900;
+ color:#071b49;
+ margin:15px 0;
+}
+
+.warning{
+ background:#fff4f4;
+ border:1px solid #ffd4d4;
+ border-radius:12px;
+ padding:16px;
+ margin:18px 0;
+ color:#a31624;
+ font-size:15px;
+ font-weight:700;
+ text-align:center;
+}
+
+.warning-ne{
+ margin-top:12px;
+ font-size:14px;
+}
+
+.field{
+ margin-top:22px;
+}
+
+.field label{
+ display:block;
+ font-size:17px;
+ margin-bottom:9px;
+ color:#172033;
+}
+
+.field input{
+ width:100%;
+ padding:15px;
+ border:1px solid #ccd5e5;
+ border-radius:10px;
+ background:white;
+ font-size:16px;
+}
+
+.preview{
+ width:145px;
+ height:145px;
+ border:2px solid #d6deeb;
+ border-radius:50%;
+ margin:22px 0;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ overflow:hidden;
+ color:#63718b;
+ text-align:center;
+ font-size:14px;
+}
+
+.preview img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+}
+
+.send-btn{
+ display:block;
+ width:100%;
+ border:0;
+ border-radius:12px;
+ padding:16px;
+ margin-top:25px;
+ background:linear-gradient(145deg,#ff6372,#e52e43);
+ color:white;
+ font-size:19px;
+ font-weight:900;
+ box-shadow:0 5px 0 #a7192b;
+ cursor:pointer;
+}
+
+.success{
+ display:none;
+ margin-top:20px;
+ padding:17px;
+ background:#e8fff0;
+ color:#087b39;
+ border:1px solid #a6e7bd;
+ border-radius:12px;
+ text-align:center;
+ font-size:17px;
+ font-weight:800;
+}
+
+.footer{
+ text-align:center;
+ padding:25px;
+ color:#63718b;
+ font-size:13px;
+}
+
+@media(max-width:480px){
+ .container{
+  margin:20px auto;
+ }
+ .card{
+  padding:16px;
+ }
+ .heading h1{
+  font-size:24px;
+ }
+ .amount{
+  font-size:24px;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+ <div class="logo">SKILL <span>NOVA</span> NEPAL</div>
+</header>
+
+<main class="container">
+
+<div class="card">
+
+<div class="heading">
+ <h1>QR PAYMENT</h1>
+ <p>Complete your package payment</p>
+</div>
+
+<div class="qr-card">
+
+ <div class="company">SKILL NOVA NEPAL</div>
+ <div class="payment-info">Scan the QR code to make payment</div>
+
+ <div class="qr-placeholder">
+  YOUR PAYMENT QR CODE<br>
+  WILL BE ADDED HERE
+ </div>
+
+ <div class="payment-info">
+  Payment QR Details Coming Soon
+ </div>
+
+</div>
+
+<h2 class="scan-title">SCAN QR CODE</h2>
+
+<a class="whatsapp" href="#" >
+ WhatsApp: Contact Details Coming Soon
+</a>
+
+<div class="amount">
+ Please Pay NPR <span id="amount">699</span>
+</div>
+
+<div class="warning">
+
+ Please pay the exact package amount.
+ Do not pay a lower or higher amount.
+
+ <div class="warning-ne">
+ कृपया प्याकेजको सही रकम मात्र भुक्तानी गर्नुहोस्।
+ कम वा बढी रकम भुक्तानी नगर्नुहोस्।
+ </div>
+
+</div>
+
+<form id="paymentForm">
+
+<div class="field">
+ <label for="paymentScreenshot">Payment Screenshot</label>
+ <input type="file"
+        id="paymentScreenshot"
+        accept="image/*"
+        required>
+</div>
+
+<div class="preview" id="preview">
+ NO IMAGE<br>AVAILABLE
+</div>
+
+<div class="field">
+ <label for="transactionId">Transaction ID</label>
+ <input type="text"
+        id="transactionId"
+        placeholder="Enter Transaction ID"
+        required>
+</div>
+
+<button class="send-btn" type="submit">
+ SEND
+</button>
+
+<div class="success" id="success">
+ Your request has been submitted.
+</div>
+
+</form>
+
+</div>
+
+</main>
+
+<footer class="footer">
+ © 2026 Skill Nova Nepal. All Rights Reserved.
+</footer>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+
+const prices = {
+ "Mini Plan":"699",
+ "Standard Plan":"1899",
+ "Advance Plan":"2899",
+ "Master Plan":"5899"
+};
+
+const plan = params.get("plan");
+
+if(plan && prices[plan]){
+ document.getElementById("amount").textContent =
+  Number(prices[plan]).toLocaleString();
+}
+
+const screenshot =
+ document.getElementById("paymentScreenshot");
+
+const preview =
+ document.getElementById("preview");
+
+screenshot.addEventListener("change",function(){
+
+ const file = this.files[0];
+
+ if(file){
+  const reader = new FileReader();
+
+  reader.onload = function(e){
+   preview.innerHTML =
+    '<img src="'+e.target.result+'" alt="Payment Screenshot">';
+  };
+
+  reader.readAsDataURL(file);
+ }
+});
+
+document.getElementById("paymentForm")
+.addEventListener("submit",function(event){
+
+ event.preventDefault();
+
+ document.getElementById("success").style.display =
+  "block";
+
+ document.getElementById("success")
+ .scrollIntoView({behavior:"smooth"});
+
+});
+</script>
+
+</body>
+</html>
+
