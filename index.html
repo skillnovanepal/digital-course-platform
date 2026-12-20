@@ -2680,7 +2680,8 @@ function openLogin(){
  authScreen.style.display='block';
  loginPanel.hidden=false;
  registerPanel.hidden=true;
- authNote.textContent='Preview only: secure login is not connected yet. Details are not saved.';
+ authNote.textContent='';
+ history.replaceState(null,'','#login');
  window.scrollTo({top:0,behavior:'smooth'});
 }
 const planPrices = {
