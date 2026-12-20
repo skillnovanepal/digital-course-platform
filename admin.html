@@ -451,7 +451,7 @@ async function reviewKYC(item,newStatus){
 }
 
 document.getElementById('refreshBtn').addEventListener('click',loadApplications);
-
+document.getElementById('accountRefreshBtn').addEventListener('click',loadAccountRequests);
 document.getElementById('logoutBtn').addEventListener('click',async function(){
   const {error} = await supabaseClient.auth.signOut();
 
