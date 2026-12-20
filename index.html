@@ -2591,27 +2591,29 @@ const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHA
 
  const email=document.getElementById('loginEmail').value.trim();
 
- if(!email){
-  authNote.hidden=false;
-  authNote.textContent='Please enter your email address first.';
-  document.getElementById('loginEmail').focus();
-  return;
- }
+ 
+if(!email){
+ loginAuthNote.hidden=false;
+ loginAuthNote.textContent='Please enter your email address first.';
+ document.getElementById('loginEmail').focus();
+ return;
+}
 
- authNote.hidden=false;
- authNote.textContent='Sending password reset email...';
+loginAuthNote.hidden=false;
+loginAuthNote.textContent='Sending password reset email...';
 
- try{
-  const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{
-   redirectTo:'https://skillnovanepal.github.io/digital-course-platform/reset-password.html'
-  });
+try{
+ const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{
+  redirectTo:'https://skillnovanepal.github.io/digital-course-platform/reset-password.html'
+ });
 
-  if(error) throw error;
+ if(error) throw error;
 
-  authNote.textContent='Password reset email sent. Please check your inbox.';
- }catch(error){
-  authNote.textContent=error.message||'Could not send reset email. Please try again.';
- }
+ loginAuthNote.textContent='Password reset email sent. Please check your inbox.';
+}catch(error){
+ loginAuthNote.textContent=error.message||'Could not send reset email. Please try again.';
+}
+
 });
 const promoInput=document.getElementById('masterPromoCode');
 const promoStatus=document.getElementById('promoStatus');
