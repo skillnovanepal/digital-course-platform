@@ -2740,9 +2740,16 @@ document.getElementById('registerForm').addEventListener('submit',async event=>{
   promoStatus.textContent='';
 
   if(data.session){
-   authNote.textContent='Account created successfully. Please continue to your dashboard.';
-  }else{
-   authNote.textContent='Registration received. Please check your email and confirm your account.';
+ const selectedPlan =
+  new URLSearchParams(window.location.search).get('plan') || '';
+
+ window.location.href = selectedPlan
+  ? 'payment.html?plan=' + encodeURIComponent(selectedPlan)
+  : 'payment.html';
+
+ return;
+}else{
+ authNote.textContent='Account created. Please continue after account activation.';
   }
 
  }catch(error){
