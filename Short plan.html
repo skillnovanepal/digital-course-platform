@@ -61,6 +61,33 @@ border-radius:30px;
 font-size:12px;
 font-weight:900;
 }
+  .mrp{
+font-size:15px;
+color:#dce7ff;
+margin:12px 0 0;
+}
+.mrp span{
+text-decoration:line-through;
+font-weight:700;
+}
+.promo-label{
+font-size:14px;
+color:#ffc83d;
+font-weight:800;
+margin-top:12px;
+}
+.promo-price{
+font-size:clamp(32px,6vw,46px);
+font-weight:900;
+color:#fff;
+line-height:1.2;
+margin:3px 0 12px;
+}
+.description{
+font-size:15px;
+color:#e4ecff;
+margin:0 0 8px;
+}
 .hero h1{
 font-size:clamp(29px,5vw,40px);
 line-height:1.15;
@@ -286,9 +313,10 @@ font-size:13px;
 <section class="hero">
 <div class="hero-copy">
 <span class="hero-label">✦ MINI PLAN</span>
-<h1>MRP - NPR 999</h1>
-<p><strong>With Promo Code - NPR 699</strong></p>
-<p>Start your learning journey and build essential skills.</p>
+<p class="mrp">MRP — <span>NPR 999</span></p>
+<p class="promo-label">With Promo Code</p>
+<div class="promo-price">NPR 699</div>
+<p class="description">Start your learning journey and build essential skills.</p>
 <p class="vat">✓ 13% VAT included in the displayed price</p>
 </div>
 <div class="plan-book" aria-label="Mini Plan package cover">
