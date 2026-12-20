@@ -2409,7 +2409,7 @@ padding:20px 10px;
 <a href="#" id="forgotPasswordLink" class="forgot-password">
  <span class="question-icon">?</span> Forgot Password?
 </a>
-    <button class="btn btn-blue auth-submit" type="submit">Login</button>
+    <button class="btn btn-blue auth-submit" type="button" id="loginButton">Login</button>
    </form>
   </div>
   <div id="registerPanel" hidden>
@@ -2746,30 +2746,37 @@ document.querySelectorAll('.choose-plan').forEach(button=>{
 });
 document.getElementById('backHome').addEventListener('click',()=>goHome());
 document.getElementById('loginForm').addEventListener('submit',async event=>{
+
+document.getElementById('loginForm').addEventListener('submit',event=>{
  event.preventDefault();
- if(!event.submitter){
- return;
- }
-const form=event.currentTarget;
- const button=event.currentTarget.querySelector('button[type="submit"]');
+});
+
+document.getElementById('loginButton').addEventListener('click',async()=>{
+ const form=document.getElementById('loginForm');
+ const button=document.getElementById('loginButton');
  const originalText=button.textContent;
+
  button.disabled=true;
  button.textContent='Logging in...';
  authNote.textContent='Please wait...';
+
  try{
   const {data,error}=await supabaseClient.auth.signInWithPassword({
    email:document.getElementById('loginEmail').value.trim(),
    password:document.getElementById('loginPassword').value
   });
-  if(error)throw error;
-  const {data:isAdmin,error:adminError} =
-  await supabaseClient.rpc('is_admin');
 
-if(!adminError && isAdmin === true){
-  window.location.href = 'admin.html';
-}else{
-  window.location.href = 'dashboard.html';
-}
+  if(error)throw error;
+
+  const {data:isAdmin,error:adminError} =
+   await supabaseClient.rpc('is_admin');
+
+  if(!adminError && isAdmin === true){
+   window.location.href='admin.html';
+  }else{
+   window.location.href='dashboard.html';
+  }
+
   form.reset();
  }catch(error){
   authNote.textContent=error.message||'Login failed. Please check your email and password.';
@@ -2778,6 +2785,7 @@ if(!adminError && isAdmin === true){
   button.textContent=originalText;
  }
 });
+
 
 document.getElementById('registerForm').addEventListener('submit',async event=>{
  event.preventDefault();
