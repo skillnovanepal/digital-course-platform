@@ -2584,6 +2584,33 @@ padding:20px 10px;
 const SUPABASE_URL='https://gnkmzvzabgsiubgbaral.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_tOembmrxDNsr1fKbIydOaw_5_tcq1Y0';
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+ document.getElementById('forgotPasswordLink').addEventListener('click',async function(event){
+ event.preventDefault();
+
+ const email=document.getElementById('loginEmail').value.trim();
+
+ if(!email){
+  authNote.hidden=false;
+  authNote.textContent='Please enter your email address first.';
+  document.getElementById('loginEmail').focus();
+  return;
+ }
+
+ authNote.hidden=false;
+ authNote.textContent='Sending password reset email...';
+
+ try{
+  const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{
+   redirectTo:'https://skillnovanepal.github.io/digital-course-platform/reset-password.html'
+  });
+
+  if(error) throw error;
+
+  authNote.textContent='Password reset email sent. Please check your inbox.';
+ }catch(error){
+  authNote.textContent=error.message||'Could not send reset email. Please try again.';
+ }
+});
 const promoInput=document.getElementById('masterPromoCode');
 const promoStatus=document.getElementById('promoStatus');
 
@@ -2628,7 +2655,17 @@ async function validatePromoCode(){
 }
 
 promoInput.addEventListener('blur',validatePromoCode);
+function togglePassword(inputId,button){
+ const passwordInput=document.getElementById(inputId);
 
+ if(passwordInput.type==='password'){
+  passwordInput.type='text';
+  button.setAttribute('aria-label','Hide password');
+ }else{
+  passwordInput.type='password';
+  button.setAttribute('aria-label','Show password');
+ }
+}
 function selectJoiningPurpose(purpose){
  const input=document.getElementById('joiningPurpose');
  const affiliate=document.getElementById('affiliateChoice');
