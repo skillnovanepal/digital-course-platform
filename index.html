@@ -833,7 +833,19 @@ footer{background:#041334;color:white;padding:35px 0 20px}
 .auth-subtitle{text-align:center;color:var(--muted);margin-bottom:20px}
 .auth-card label{display:block;font-weight:700;font-size:14px;margin:13px 0 6px}
 .auth-card input{width:100%;padding:13px 14px;border:1px solid #dce4f2;border-radius:11px;outline-color:var(--blue)}
-.auth-submit{width:100%;margin-top:20px}
+.auth-submit{
+  width:100%;
+  margin-top:20px;
+  padding:14px 24px;
+  font-size:15px;
+  font-weight:800;
+  text-align:center;
+  line-height:1.4;
+  border-radius:12px;
+  background:linear-gradient(145deg,#8fc5ff,#3d83f5 48%,#1759e8);
+  box-shadow:0 5px 0 #103a9b,0 7px 14px #1759e840;
+  color:white;
+}
 .back-home{display:block;margin:17px auto 0;border:0;background:none;color:var(--blue);font-weight:800}
 .auth-note{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
 [hidden]{display:none!important}
@@ -2359,7 +2371,7 @@ padding:20px 10px;
     <label for="fullName">Full Name <span style="color:red">*</span></label>
     <input id="fullName" type="text" placeholder="Enter your full name" required>
 
-    <label for="billingAddress">Address <span style="color:red">*</span></label>
+    <label for="billingAddress">Billng Address <span style="color:red">*</span></label>
     <input id="billingAddress" type="text" placeholder="Enter your address" required>
 
     <label for="mobileNumber">Mobile Number <span style="color:red">*</span></label>
