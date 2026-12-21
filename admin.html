@@ -271,16 +271,13 @@ async function loadAccountRequests(){
       ` : ''}
     `;
 
+    
     const reject = card.querySelector('[data-action="reject"]');
 
     if(reject){
       reject.addEventListener('click',() => updateAccountStatus(item,'rejected'));
-        }
-        
-
-    if(reject){
-      reject.addEventListener('click',() => updateAccountStatus(item,'rejected'));
     }
+    
 
     list.appendChild(card);
   }
