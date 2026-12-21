@@ -265,19 +265,20 @@ async function loadAccountRequests(){
       </div>
 
       ${status === 'pending' ? `
+      
+      ${status === 'pending' ? `
         <div class="actions">
-          <button class="approve" data-action="approve">Approve Account</button>
           <button class="reject" data-action="reject">Reject Account</button>
         </div>
       ` : ''}
     `;
 
-    const approve = card.querySelector('[data-action="approve"]');
     const reject = card.querySelector('[data-action="reject"]');
 
-    if(approve){
-      approve.addEventListener('click',() => updateAccountStatus(item,'active'));
-    }
+    if(reject){
+      reject.addEventListener('click',() => updateAccountStatus(item,'rejected'));
+        }
+        
 
     if(reject){
       reject.addEventListener('click',() => updateAccountStatus(item,'rejected'));
