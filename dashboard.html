@@ -2447,7 +2447,7 @@ async function loadMemberData(){
 
  const {data,error}=await supabaseClient
   .from('profiles')
-  .select('full_name,member_id,selected_plan')
+  .select('full_name,member_id,selected_plan,account_status,account_rejection_reason')
   .eq('id',session.user.id)
   .single();
 
@@ -2457,7 +2457,34 @@ async function loadMemberData(){
   document.getElementById('memberId').textContent='Unable to load';
   return;
  }
+  if(data.account_status !== 'active'){
+    document.querySelector('.layout').style.display = 'none';
 
+    const approvalBox = document.createElement('div');
+    approvalBox.style.cssText =
+      'max-width:500px;margin:60px auto;padding:25px;' +
+      'background:#fff;border-radius:15px;text-align:center;' +
+      'font-family:Arial;box-shadow:0 4px 20px #0002;';
+
+    if(data.account_status === 'rejected'){
+      approvalBox.innerHTML =
+        '<h2 style="color:#dc2626">Account Rejected</h2>' +
+        '<p>Your account registration was rejected.</p>';
+
+      const reason = document.createElement('p');
+      reason.textContent = 'Reason: ' +
+        (data.account_rejection_reason || 'Please contact Admin.');
+      approvalBox.appendChild(reason);
+    }else{
+      approvalBox.innerHTML =
+        '<h2 style="color:#1759e8">Account Pending Approval</h2>' +
+        '<p>Your account is waiting for Admin approval.</p>' +
+        '<p>Please check again later.</p>';
+    }
+
+    document.body.appendChild(approvalBox);
+    return;
+  }
  document.getElementById('memberName').textContent=data.full_name || 'Member';
  document.getElementById('memberId').textContent=data.member_id || 'Not assigned';
   const referralCode = data.member_id || '';
