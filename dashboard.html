@@ -2533,18 +2533,26 @@ async function setupUserProfile(){
   document.getElementById('profileCity').value = data.city || '';
   document.getElementById('profileZip').value = data.zip_code || '';
 
-  // Sponsor information
+    // Sponsor information
   if(data.referred_by){
-    const {data:sponsor} = await supabaseClient
-      .from('profiles')
-      .select('full_name,mobile,avatar_url')
-      .eq('id',data.referred_by)
-      .single();
+    const {data:sponsorInfo,error:sponsorError} =
+      await supabaseClient.rpc('get_my_sponsor_info');
+
+    const sponsor = sponsorInfo?.[0];
+
+    if(sponsorError){
+      console.error('Sponsor loading error:',sponsorError);
+    }
 
     if(sponsor){
-      document.getElementById('sponsorName').value = sponsor.full_name || '';
-      document.getElementById('sponsorPhone').value = sponsor.mobile || '';
-      document.getElementById('sponsorEmail').value = 'Not available yet';
+      document.getElementById('sponsorName').value =
+        sponsor.full_name || 'Sponsor';
+
+      document.getElementById('sponsorPhone').value =
+        sponsor.mobile || 'Not available';
+
+      document.getElementById('sponsorEmail').value =
+        'Not available yet';
 
       if(sponsor.avatar_url){
         const {data:photo} = await supabaseClient.storage
@@ -2556,6 +2564,12 @@ async function setupUserProfile(){
             `<img src="${photo.signedUrl}" alt="Sponsor photo">`;
         }
       }
+    }else{
+      document.getElementById('sponsorName').value =
+        'Sponsor information unavailable';
+
+      document.getElementById('sponsorPhone').value = '—';
+      document.getElementById('sponsorEmail').value = '—';
     }
   }else{
     document.getElementById('sponsorName').value = 'Skill Nova Nepal';
