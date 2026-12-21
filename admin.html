@@ -132,6 +132,19 @@ main{max-width:1100px;margin:25px auto;padding:0 16px}
   <div class="card top">
     <div>
       <h2>KYC Applications</h2>
+        <div class="card top">
+    <div>
+      <h2>Payment Requests</h2>
+      <p class="notice">Review and approve member payments.</p>
+    </div>
+    <button class="refresh" id="paymentRefreshBtn">Refresh</button>
+  </div>
+
+  <div class="card">
+    <p id="paymentMessage" class="notice">Loading payment requests...</p>
+    <div id="paymentErrorBox"></div>
+    <div id="paymentRequests"></div>
+  </div>
       <p class="notice">Review member documents and approve or reject KYC.</p>
     </div>
     <button class="refresh" id="refreshBtn">Refresh</button>
