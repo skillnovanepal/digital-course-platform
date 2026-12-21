@@ -361,63 +361,188 @@ body{
  © 2026 Skill Nova Nepal. All Rights Reserved.
 </footer>
 
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
+const SUPABASE_URL = "https://gnkmzvzabgsiubgbaral.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_tOembmrxDNsr1fKbIydOaw_5_tcq1Y0";
+
+const supabase = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
 const params = new URLSearchParams(window.location.search);
 
 const prices = {
- "Mini Plan":"699",
- "Standard Plan":"1899",
- "Advance Plan":"2899",
- "Master Plan":"5899"
+  "Mini Plan": 699,
+  "Standard Plan": 1899,
+  "Advance Plan": 2899,
+  "Master Plan": 5899
 };
 
 const plan = params.get("plan");
 
-if(plan && prices[plan]){
- document.getElementById("amount").textContent =
-  Number(prices[plan]).toLocaleString();
+if (plan && prices[plan]) {
+  document.getElementById("amount").textContent =
+    prices[plan].toLocaleString();
 }
 
-const screenshot =
- document.getElementById("paymentScreenshot");
+const screenshot = document.getElementById("paymentScreenshot");
+const preview = document.getElementById("preview");
 
-const preview =
- document.getElementById("preview");
+screenshot.addEventListener("change", function () {
+  const file = this.files[0];
 
-screenshot.addEventListener("change",function(){
+  if (!file) return;
 
- const file = this.files[0];
+  if (!file.type.startsWith("image/")) {
+    alert("Please select an image file.");
+    this.value = "";
+    return;
+  }
 
- if(file){
+  if (file.size > 5 * 1024 * 1024) {
+    alert("Image size must be less than 5 MB.");
+    this.value = "";
+    return;
+  }
+
   const reader = new FileReader();
 
-  reader.onload = function(e){
-   preview.innerHTML =
-    '<img src="'+e.target.result+'" alt="Payment Screenshot">';
+  reader.onload = function (e) {
+    preview.innerHTML =
+      '<img src="' + e.target.result +
+      '" alt="Payment Screenshot">';
   };
 
   reader.readAsDataURL(file);
- }
 });
 
 document.getElementById("paymentForm")
-.addEventListener("submit",function(event){
+.addEventListener("submit", async function (event) {
 
- event.preventDefault();
+  event.preventDefault();
 
- document.getElementById("success").style.display =
-  "block";
+  const submitButton = this.querySelector(".send-btn");
+  const success = document.getElementById("success");
+  const file = screenshot.files[0];
+  const transactionId =
+    document.getElementById("transactionId").value.trim();
 
- document.getElementById("success")
- .scrollIntoView({behavior:"smooth"});
+  if (!plan || !prices[plan]) {
+    alert("Invalid plan. Please select your plan again.");
+    return;
+  }
 
+  if (!file || !transactionId) {
+    alert("Please upload payment screenshot and enter Transaction ID.");
+    return;
+  }
+
+  submitButton.disabled = true;
+  submitButton.textContent = "Submitting...";
+
+  try {
+    const { data: authData, error: authError } =
+      await supabase.auth.getUser();
+
+    if (authError || !authData.user) {
+      throw new Error("Please login first to submit payment proof.");
+    }
+
+    const user = authData.user;
+
+    const { data: profile, error: profileError } =
+      await supabase
+        .from("profiles")
+        .select("full_name,mobile,address")
+        .eq("id", user.id)
+        .single();
+
+    if (profileError) {
+      throw new Error("Could not load your profile details.");
+    }
+
+    const extension =
+      file.name.split(".").pop().toLowerCase();
+
+    const filePath =
+      user.id + "/" + Date.now() + "." + extension;
+
+    const { error: uploadError } =
+      await supabase.storage
+        .from("payment-proofs")
+        .upload(filePath, file, {
+          cacheControl: "3600",
+          upsert: false
+        });
+
+    if (uploadError) {
+      throw uploadError;
+    }
+
+    const { error: insertError } =
+      await supabase
+        .from("payment_requests")
+        .insert({
+          user_id: user.id,
+          full_name:
+            profile.full_name ||
+            user.user_metadata.full_name ||
+            "Member",
+          email: user.email,
+          mobile:
+            profile.mobile ||
+            user.user_metadata.mobile ||
+            "Not provided",
+          billing_address:
+            profile.address ||
+            user.user_metadata.address ||
+            "Not provided",
+          plan_name: plan,
+          amount: prices[plan],
+          transaction_id: transactionId,
+          screenshot_path: filePath,
+          payment_status: "pending"
+        });
+
+    if (insertError) {
+      throw insertError;
+    }
+
+    success.textContent =
+      "Payment proof submitted successfully. Awaiting Admin review.";
+
+    success.style.display = "block";
+
+    success.scrollIntoView({
+      behavior: "smooth"
+    });
+
+    this.reset();
+
+    preview.innerHTML = "NO IMAGE<br>AVAILABLE";
+
+  } catch (error) {
+    alert(error.message || "Payment submission failed.");
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = "Submit";
+  }
 });
- function toggleQRPayment(){
- const section=document.getElementById("qrPaymentDetails");
 
- section.style.display =
-  section.style.display==="block" ? "none" : "block";
- }
+function toggleQRPayment() {
+  const section =
+    document.getElementById("qrPaymentDetails");
+
+  section.style.display =
+    section.style.display === "block"
+      ? "none"
+      : "block";
+}
 </script>
 
 </body>
