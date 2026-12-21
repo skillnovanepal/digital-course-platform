@@ -2552,7 +2552,7 @@ async function setupUserProfile(){
         sponsor.mobile || 'Not available';
 
       document.getElementById('sponsorEmail').value =
-        'Not available yet';
+    sponsor.email || 'Not available';
 
       if(sponsor.avatar_url){
         const {data:photo} = await supabaseClient.storage
