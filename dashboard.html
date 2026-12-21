@@ -2536,7 +2536,7 @@ async function setupUserProfile(){
     // Sponsor information
   if(data.referred_by){
     const {data:sponsorInfo,error:sponsorError} =
-      await supabaseClient.rpc('get_my_sponsor_info');
+      await supabaseClient.rpc('get_my_sponsor_info_with_email');
 
     const sponsor = sponsorInfo?.[0];
 
