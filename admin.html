@@ -313,6 +313,124 @@ async function updateAccountStatus(item,newStatus){
   alert('Account ' + newStatus + ' successfully.');
   await loadAccountRequests();
 }
+  
+async function loadPaymentRequests(){
+  const msg = document.getElementById('paymentMessage');
+  const list = document.getElementById('paymentRequests');
+  const errBox = document.getElementById('paymentErrorBox');
+
+  msg.textContent = 'Loading payment requests...';
+  list.innerHTML = '';
+  errBox.textContent = '';
+
+  const {data,error} = await supabaseClient
+    .from('payment_requests')
+    .select('*')
+    .order('created_at',{ascending:false});
+
+  if(error){
+    msg.textContent = 'Could not load payment requests.';
+    errBox.textContent = error.message;
+    return;
+  }
+
+  msg.textContent = 'Total payment requests: ' + data.length;
+
+  if(!data.length){
+    list.innerHTML = '<div class="empty">No payment requests found.</div>';
+    return;
+  }
+
+  for(const item of data){
+    const status = (item.payment_status || 'pending').toLowerCase();
+
+    const {data:fileData,error:fileError} = await supabaseClient.storage
+      .from('payment-proofs')
+      .createSignedUrl(item.screenshot_path,300);
+
+    const screenshot = !fileError && fileData?.signedUrl
+      ? `<a href="${fileData.signedUrl}" target="_blank" rel="noopener">View Payment Screenshot</a>`
+      : '<span>Screenshot unavailable</span>';
+
+    const card = document.createElement('div');
+    card.className = 'application';
+
+    card.innerHTML = `
+      <h3>${escapeHTML(item.full_name || 'Member')}</h3>
+      <span class="status">${escapeHTML(status.toUpperCase())}</span>
+
+      <div class="details">
+        <div>
+          <p><b>Email:</b> ${escapeHTML(item.email)}</p>
+          <p><b>Mobile:</b> ${escapeHTML(item.mobile)}</p>
+          <p><b>Plan:</b> ${escapeHTML(item.plan_name)}</p>
+          <p><b>Amount:</b> NPR ${escapeHTML(item.amount)}</p>
+        </div>
+        <div>
+          <p><b>Transaction ID:</b> ${escapeHTML(item.transaction_id)}</p>
+          <p><b>Billing Address:</b> ${escapeHTML(item.billing_address)}</p>
+          <p><b>Submitted:</b> ${escapeHTML(item.created_at)}</p>
+          ${item.admin_note ? `<p><b>Admin Note:</b> ${escapeHTML(item.admin_note)}</p>` : ''}
+        </div>
+      </div>
+
+      <div class="documents">${screenshot}</div>
+
+      ${status === 'pending' ? `
+        <div class="actions">
+          <button class="approve" data-action="approve">Approve Payment</button>
+          <button class="reject" data-action="reject">Reject Payment</button>
+        </div>
+      ` : ''}
+    `;
+
+    const approve = card.querySelector('[data-action="approve"]');
+    const reject = card.querySelector('[data-action="reject"]');
+
+    if(approve){
+      approve.addEventListener('click',() => reviewPayment(item,'approved'));
+    }
+
+    if(reject){
+      reject.addEventListener('click',() => reviewPayment(item,'rejected'));
+    }
+
+    list.appendChild(card);
+  }
+}
+
+async function reviewPayment(item,newStatus){
+  let note = null;
+
+  if(newStatus === 'rejected'){
+    note = prompt('Please enter the rejection reason:');
+    if(note === null) return;
+    note = note.trim();
+
+    if(!note){
+      alert('Please enter a rejection reason.');
+      return;
+    }
+  }
+
+  if(!confirm('Are you sure you want to ' + newStatus + ' this payment?')) return;
+
+  const {data,error} = await supabaseClient.rpc('admin_review_payment',{
+    p_payment_id:item.id,
+    p_status:newStatus,
+    p_admin_note:note
+  });
+
+  if(error){
+    alert('Payment review failed: ' + error.message);
+    return;
+  }
+
+  alert(data || 'Payment ' + newStatus + ' successfully.');
+  await loadPaymentRequests();
+  await loadAccountRequests();
+}
+
 async function getDocumentLink(path){
   if(!path) return null;
 
