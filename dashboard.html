@@ -2891,15 +2891,33 @@ const savedPage=sessionStorage.getItem('dashboardPage');
 if(savedPage && document.getElementById(savedPage)?.classList.contains('page')){
  showPage(savedPage,null);
 }
-function copyMemberId(){
- const id=document.getElementById('memberId').textContent;
- if(id && id!=='Loading...'){
-  navigator.clipboard.writeText(id);
-  alert('Member ID copied');
+  
+async function copyMemberId(){
+ const id = document.getElementById('memberId').textContent;
+
+ if(id && id !== 'Loading...'){
+  try{
+   await navigator.clipboard.writeText(id);
+
+   const toast = document.createElement('div');
+   toast.textContent = 'Copied';
+   toast.style.cssText =
+    'position:fixed;top:20px;left:50%;transform:translateX(-50%);' +
+    'background:#1759e8;color:#fff;padding:8px 18px;' +
+    'border-radius:30px;font-size:14px;font-weight:600;' +
+    'z-index:99999;box-shadow:0 4px 12px #0002;';
+
+   document.body.appendChild(toast);
+   setTimeout(()=>toast.remove(),1500);
+
+  }catch(error){
+   console.error('Copy failed:',error);
+  }
  }else{
-  alert('Member ID is not loaded yet.');
+  alert('Member ID is not loaded yet.');
  }
 }
+
  
 function toggleProfileMenu(){
  document.getElementById('profileDropdown').classList.toggle('show');
