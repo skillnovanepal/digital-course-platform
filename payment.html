@@ -381,6 +381,16 @@ const prices = {
 };
 
 const plan = params.get("plan");
+ function openQRPayment() {
+  location.hash = "qr";
+  document.getElementById("payWithQrButton").style.display = "none";
+  document.getElementById("qrPaymentDetails").style.display = "block";
+}
+
+if (location.hash === "#qr") {
+  document.getElementById("payWithQrButton").style.display = "none";
+  document.getElementById("qrPaymentDetails").style.display = "block";
+}
 
 if (plan && prices[plan]) {
   document.getElementById("amount").textContent =
