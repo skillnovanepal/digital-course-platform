@@ -731,7 +731,7 @@ if (sessionStorage.getItem("paymentSubmitted") === "true") {
 
   try {
     const { data: authData, error: authError } =
-      await supabase.auth.getUser();
+      await supabaseClient.auth.getUser();
 
     if (authError || !authData.user) {
       throw new Error("Please login first to submit payment proof.");
@@ -740,7 +740,7 @@ if (sessionStorage.getItem("paymentSubmitted") === "true") {
     const user = authData.user;
 
     const { data: profile, error: profileError } =
-      await supabase
+      await supabaseClient
         .from("profiles")
         .select("full_name,mobile,address")
         .eq("id", user.id)
@@ -757,7 +757,7 @@ if (sessionStorage.getItem("paymentSubmitted") === "true") {
       user.id + "/" + Date.now() + "." + extension;
 
     const { error: uploadError } =
-      await supabase.storage
+      await supabaseClient.storage
         .from("payment-proofs")
         .upload(filePath, file, {
           cacheControl: "3600",
@@ -769,7 +769,7 @@ if (sessionStorage.getItem("paymentSubmitted") === "true") {
     }
 
     const { error: insertError } =
-      await supabase
+      await supabaseClient
         .from("payment_requests")
         .insert({
           user_id: user.id,
