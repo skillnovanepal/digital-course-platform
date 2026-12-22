@@ -497,10 +497,11 @@ if (submitButton && sessionStorage.getItem("paymentSubmitted") === "true") {
 }
 
 function openQRPayment() {
-  if (location.hash !== "#qr") {
-    location.hash = "qr";
-  }
-  syncPaymentStep();
+  const qrSection = document.getElementById("qrPaymentDetails");
+  const qrButton = document.getElementById("payWithQrButton");
+
+  qrSection.style.display = "block";
+  qrButton.style.display = "none";
 }
 
 window.addEventListener("hashchange", syncPaymentStep);
