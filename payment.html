@@ -461,7 +461,7 @@ body{
 
 
 <button type="button" id="payWithQrButton" class="payment-option"
-  onclick="openQRPayment(); location.hash='qr';">
+  onclick="openQRPayment()"
  Pay with QR
 </button>
 
@@ -603,10 +603,15 @@ if (submitButton && sessionStorage.getItem("paymentSubmitted") === "true") {
 
 function openQRPayment() {
   const qrSection = document.getElementById("qrPaymentDetails");
-  const qrButton = document.getElementById("payWithQrButton");
+  if (!qrSection) return;
 
-  qrSection.style.display = "block";
-  qrButton.style.display = "none";
+  if (window.location.hash !== "#qr") {
+    window.location.hash = "qr";
+  }
+
+  syncPaymentStep();
+  qrSection.scrollTop = 0;
+  window.scrollTo(0, 0);
 }
 
 window.addEventListener("hashchange", syncPaymentStep);
