@@ -2779,16 +2779,32 @@ document.getElementById('loginButton').addEventListener('click',async()=>{
    password:document.getElementById('loginPassword').value
   });
 
-  if(error)throw error;
+ if(error)throw error;
 
-  const {data:isAdmin,error:adminError} =
+const {data:isAdmin,error:adminError} =
    await supabaseClient.rpc('is_admin');
 
-  if(!adminError && isAdmin === true){
+if(!adminError && isAdmin === true){
    window.location.href='admin.html';
-  }else{
-   window.location.href='dashboard.html';
-  }
+   return;
+}
+
+const {data:profile,error:profileError} =
+   await supabaseClient
+      .from('profiles')
+      .select('account_status')
+      .eq('id',data.user.id)
+      .maybeSingle();
+
+if(profileError)throw profileError;
+
+if(!profile || profile.account_status !== 'active'){
+   await supabaseClient.auth.signOut();
+   authNote.textContent='Your account is not approved yet. Please wait for Admin approval.';
+   return;
+}
+
+window.location.href='dashboard.html'; 
 
   form.reset();
  }catch(error){
