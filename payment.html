@@ -276,8 +276,8 @@ body{
  <p>Select your preferred payment method</p>
 </div>
 
-<button type="button" class="payment-option"
- onclick="this.style.display='none'; document.getElementById('qrPaymentDetails').style.display='block'">
+<button type="button" id="payWithQrButton" class="payment-option"
+ onclick="openQRPayment()">
  Pay with QR
 </button>
 
