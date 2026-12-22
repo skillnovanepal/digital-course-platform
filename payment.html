@@ -629,10 +629,7 @@ const plan = params.get("plan");
   const showQR = location.hash === "#qr";
   const submitButton = document.querySelector("#paymentForm .send-btn");
 
-if (submitButton && sessionStorage.getItem("paymentSubmitted") === "true") {
-  submitButton.disabled = true;
-  submitButton.textContent = "Submitted";
-}
+
   const showSuccess =
     location.hash === "#success" &&
     sessionStorage.getItem("paymentSubmitted") === "true";
@@ -707,10 +704,7 @@ document.getElementById("paymentForm")
 .addEventListener("submit", async function (event) {
 
   event.preventDefault();
-if (sessionStorage.getItem("paymentSubmitted") === "true") {
-  alert("Your payment request has already been submitted. Please wait for confirmation.");
-  return;
-}
+
   const submitButton = this.querySelector(".send-btn");
   const file = screenshot.files[0];
   const transactionId =
@@ -815,13 +809,8 @@ setTimeout(() => {
   } catch (error) {
     alert(error.message || "Payment submission failed.");
   } finally {
-   if (sessionStorage.getItem("paymentSubmitted") === "true") {
-  submitButton.disabled = true;
-  submitButton.textContent = "Submitted";
-} else {
-  submitButton.disabled = false;
-  submitButton.textContent = "Submit";
-   }
+   submitButton.disabled = false;
+submitButton.textContent = "Submit";
   }
 });
 
