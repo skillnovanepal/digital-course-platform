@@ -108,6 +108,40 @@ body{
  color:#1759e8;
  text-decoration:none;
 }
+ .page-banner{
+ background:#071b49;
+ color:white;
+ width:100%;
+ padding:38px 24px 42px;
+}
+
+.page-banner-inner{
+ width:min(1160px,92%);
+ margin:auto;
+}
+
+.page-banner h1{
+ color:white;
+ font-size:clamp(25px,5vw,40px);
+ font-weight:800;
+ text-decoration:underline;
+ margin-bottom:22px;
+}
+
+.page-banner .breadcrumb{
+ color:white;
+ font-size:clamp(16px,3vw,25px);
+}
+
+.page-banner .breadcrumb a{
+ color:white;
+ text-decoration:none;
+}
+
+.page-banner .breadcrumb span{
+ color:#ffc83d;
+ margin:0 16px;
+}
 .qr-card{
  border:1px solid #e0e7f3;
  border-radius:16px;
@@ -406,7 +440,16 @@ body{
  <img src="logo.png" alt="Skill Nova Nepal" class="brand-logo">
 </header>
 
-<h1 class="header-title">Log in to Skill Nova Nepal</h1>
+<section class="page-banner">
+ <div class="page-banner-inner">
+  <h1>LOGIN TO SKILL NOVA NEPAL</h1>
+  <div class="breadcrumb">
+   <a href="index.html">Home</a>
+   <span>/</span>
+   Login to Skill Nova Nepal
+  </div>
+ </div>
+</section>
 <main class="container">
 
 <div class="card">
