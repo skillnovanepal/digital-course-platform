@@ -471,16 +471,26 @@ const prices = {
 };
 
 const plan = params.get("plan");
- function openQRPayment() {
-  location.hash = "qr";
-  document.getElementById("payWithQrButton").style.display = "none";
-  document.getElementById("qrPaymentDetails").style.display = "block";
+ function syncPaymentStep() {
+  const showQR = location.hash === "#qr";
+
+  document.getElementById("payWithQrButton").style.display =
+    showQR ? "none" : "block";
+
+  document.getElementById("qrPaymentDetails").style.display =
+    showQR ? "block" : "none";
 }
 
-if (location.hash === "#qr") {
-  document.getElementById("payWithQrButton").style.display = "none";
-  document.getElementById("qrPaymentDetails").style.display = "block";
+function openQRPayment() {
+  if (location.hash !== "#qr") {
+    location.hash = "qr";
+  }
+  syncPaymentStep();
 }
+
+window.addEventListener("hashchange", syncPaymentStep);
+
+syncPaymentStep();
 
 if (plan && prices[plan]) {
   document.getElementById("amount").textContent =
