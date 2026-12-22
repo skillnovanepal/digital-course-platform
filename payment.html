@@ -13,7 +13,13 @@
  margin:0;
  padding:0;
 }
-
+.brand-logo{
+ display:block;
+ width:200px;
+ max-height:58px;
+ height:auto;
+ object-fit:contain;
+}
 body{
  font-family:Arial,Helvetica,sans-serif;
  background:#f3f6fc;
@@ -63,7 +69,25 @@ body{
  color:#63718b;
  font-size:14px;
 }
+.page-title{
+ margin:25px 0;
+}
 
+.page-title h1{
+ font-size:26px;
+ color:#071b49;
+ margin-bottom:12px;
+}
+
+.breadcrumb{
+ font-size:14px;
+ color:#63718b;
+}
+
+.breadcrumb a{
+ color:#1759e8;
+ text-decoration:none;
+}
 .qr-card{
  border:1px solid #e0e7f3;
  border-radius:16px;
@@ -342,16 +366,19 @@ body{
 <body>
 
 <header class="header">
- <div class="logo">SKILL <span>NOVA</span> NEPAL</div>
+ <img src="logo.png" alt="Skill Nova Nepal" class="brand-logo">
 </header>
 
 <main class="container">
 
 <div class="card">
 
-<div class="heading">
- <h1>Payment Method</h1>
- <p>Select your preferred payment method</p>
+<div class="page-title">
+ <h1>Login to the Skill Nova Nepal</h1>
+ <div class="breadcrumb">
+  <a href="index.html">Home</a> /
+  <span>Login to the Skill Nova Nepal</span>
+ </div>
 </div>
 
 <button type="button" id="payWithQrButton" class="payment-option"
@@ -363,7 +390,6 @@ body{
 
 <div class="qr-card">
 
- <div class="company">SKILL NOVA NEPAL</div>
  <div class="payment-info">Scan the QR code to make payment</div>
 
  <img
