@@ -361,7 +361,6 @@ async function reviewPayment(item,newStatus){
   }
 
   alert(data || 'Payment ' + newStatus + ' successfully.');
-  await loadPaymentRequests();
   await loadAccountRequests();
 }
 
