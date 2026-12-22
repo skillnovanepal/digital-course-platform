@@ -700,17 +700,29 @@ screenshot.addEventListener("change", function () {
   reader.readAsDataURL(file);
 });
 
+
 document.getElementById("paymentForm")
 .addEventListener("submit", async function (event) {
 
   event.preventDefault();
 
   const submitButton = this.querySelector(".send-btn");
-  const file = screenshot.files[0];
+  const file = document.getElementById("screenshot").files[0];
   const transactionId =
     document.getElementById("transactionId").value.trim();
 
-  if (!plan || !prices[plan]) {
+  const registrationData = JSON.parse(
+    sessionStorage.getItem("sn_registration_data") || "null"
+  );
+
+  if (!registrationData) {
+    alert("Registration details not found. Please register again.");
+    return;
+  }
+
+  const selectedPlan = registrationData.selected_plan || plan;
+
+  if (!selectedPlan || !prices[selectedPlan]) {
     alert("Invalid plan. Please select your plan again.");
     return;
   }
@@ -724,25 +736,34 @@ document.getElementById("paymentForm")
   submitButton.textContent = "Submitting...";
 
   try {
-    const { data: authData, error: authError } =
-      await supabaseClient.auth.getUser();
 
-    if (authError || !authData.user) {
-      throw new Error("Please login first to submit payment proof.");
+    const { data: authData, error: authError } =
+      await supabaseClient.auth.signUp({
+        email: registrationData.email,
+        password: registrationData.password,
+        options: {
+          data: {
+            full_name: registrationData.full_name,
+            mobile: registrationData.mobile,
+            address: registrationData.address,
+            promo_code: registrationData.promo_code,
+            selected_plan: selectedPlan,
+            joining_purpose: registrationData.joining_purpose
+          }
+        }
+      });
+
+    if (authError) {
+      throw authError;
+    }
+
+    if (!authData.user || !authData.session) {
+      throw new Error(
+        "Account created but login session is unavailable. Please contact Admin."
+      );
     }
 
     const user = authData.user;
-
-    const { data: profile, error: profileError } =
-      await supabaseClient
-        .from("profiles")
-        .select("full_name,mobile,address")
-        .eq("id", user.id)
-        .single();
-
-    if (profileError) {
-      throw new Error("Could not load your profile details.");
-    }
 
     const extension =
       file.name.split(".").pop().toLowerCase();
@@ -767,21 +788,12 @@ document.getElementById("paymentForm")
         .from("payment_requests")
         .insert({
           user_id: user.id,
-          full_name:
-            profile.full_name ||
-            user.user_metadata.full_name ||
-            "Member",
-          email: user.email,
-          mobile:
-            profile.mobile ||
-            user.user_metadata.mobile ||
-            "Not provided",
-          billing_address:
-            profile.address ||
-            user.user_metadata.address ||
-            "Not provided",
-          plan_name: plan,
-          amount: prices[plan],
+          full_name: registrationData.full_name,
+          email: registrationData.email,
+          mobile: registrationData.mobile,
+          billing_address: registrationData.address,
+          plan_name: selectedPlan,
+          amount: prices[selectedPlan],
           transaction_id: transactionId,
           screenshot_path: filePath,
           payment_status: "pending"
@@ -790,29 +802,33 @@ document.getElementById("paymentForm")
     if (insertError) {
       throw insertError;
     }
-sessionStorage.setItem("paymentSubmitted", "true");
-location.hash = "success";
+
+    sessionStorage.removeItem("sn_registration_data");
+    sessionStorage.setItem("paymentSubmitted", "true");
+
+    location.hash = "success";
+
     const successToast = document.getElementById("successToast");
-const successOverlay = document.getElementById("successOverlay");
+    const successOverlay = document.getElementById("successOverlay");
 
-successToast.style.display = "block";
-successOverlay.style.display = "flex";
+    successToast.style.display = "block";
+    successOverlay.style.display = "flex";
 
-setTimeout(() => {
-  successToast.style.display = "none";
-}, 4000);
+    setTimeout(() => {
+      successToast.style.display = "none";
+    }, 4000);
 
     this.reset();
-
     preview.innerHTML = "NO IMAGE<br>AVAILABLE";
 
   } catch (error) {
     alert(error.message || "Payment submission failed.");
   } finally {
-   submitButton.disabled = false;
-submitButton.textContent = "Submit";
+    submitButton.disabled = false;
+    submitButton.textContent = "Submit";
   }
 });
+
 
 function toggleQRPayment() {
   const section =
