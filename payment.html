@@ -277,14 +277,8 @@ body{
 </div>
 
 <button type="button" class="payment-option"
- onclick="document.getElementById('qrPaymentDetails').style.display='none'; document.getElementById('placeOrderButton').style.display='block'">
+ onclick="this.style.display='none'; document.getElementById('qrPaymentDetails').style.display='block'">
  Pay with QR
-</button>
-
-<button type="button" id="placeOrderButton"
- style="display:none;width:100%;margin-top:14px;padding:14px;border:0;border-radius:12px;background:#ffc83d;color:#071b49;font-size:17px;font-weight:800;cursor:pointer;"
- onclick="document.getElementById('qrPaymentDetails').style.display='block';this.style.display='none'">
- Place Order
 </button>
 
 <div id="qrPaymentDetails">
