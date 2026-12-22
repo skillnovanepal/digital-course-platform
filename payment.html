@@ -473,12 +473,21 @@ const prices = {
 const plan = params.get("plan");
  function syncPaymentStep() {
   const showQR = location.hash === "#qr";
+  const showSuccess =
+    location.hash === "#success" &&
+    sessionStorage.getItem("paymentSubmitted") === "true";
 
   document.getElementById("payWithQrButton").style.display =
-    showQR ? "none" : "block";
+    showQR || showSuccess ? "none" : "block";
 
   document.getElementById("qrPaymentDetails").style.display =
-    showQR ? "block" : "none";
+    showQR || showSuccess ? "block" : "none";
+
+  document.getElementById("successOverlay").style.display =
+    showSuccess ? "flex" : "none";
+
+  document.getElementById("successToast").style.display =
+    showSuccess ? "block" : "none";
 }
 
 function openQRPayment() {
@@ -618,7 +627,8 @@ document.getElementById("paymentForm")
     if (insertError) {
       throw insertError;
     }
-
+sessionStorage.setItem("paymentSubmitted", "true");
+location.hash = "success";
     const successToast = document.getElementById("successToast");
 const successOverlay = document.getElementById("successOverlay");
 
