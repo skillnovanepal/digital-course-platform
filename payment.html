@@ -202,17 +202,95 @@ body{
  cursor:pointer;
 }
 
-.success{
- display:none;
- margin-top:20px;
- padding:17px;
- background:#e8fff0;
- color:#087b39;
- border:1px solid #a6e7bd;
- border-radius:12px;
- text-align:center;
- font-size:17px;
- font-weight:800;
+ .success-toast{
+  display:none;
+  position:fixed;
+  top:18px;
+  right:16px;
+  z-index:10001;
+  background:#071b49;
+  color:#fff;
+  border:1px solid #ffc83d;
+  border-radius:30px;
+  padding:11px 17px;
+  font-size:13px;
+  font-weight:700;
+  box-shadow:0 5px 20px rgba(7,27,73,.25);
+}
+
+.success-overlay{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:10000;
+  background:rgba(7,27,73,.65);
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.success-modal{
+  width:100%;
+  max-width:340px;
+  background:#fff;
+  border-radius:20px;
+  padding:30px 22px;
+  text-align:center;
+  box-shadow:0 15px 45px rgba(0,0,0,.2);
+  animation:successPop .35s ease;
+}
+
+.success-check{
+  width:92px;
+  height:92px;
+  margin:0 auto 20px;
+}
+
+.success-check svg{
+  width:100%;
+  height:100%;
+  overflow:visible;
+}
+
+.success-check circle{
+  fill:none;
+  stroke:#1759e8;
+  stroke-width:5;
+  stroke-dasharray:283;
+  stroke-dashoffset:283;
+  animation:circleDraw .8s ease forwards;
+}
+
+.success-check path{
+  fill:none;
+  stroke:#ffc83d;
+  stroke-width:7;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-dasharray:70;
+  stroke-dashoffset:70;
+  animation:tickDraw .45s .65s ease forwards;
+}
+
+.success-modal p{
+  color:#071b49;
+  font-size:15px;
+  line-height:1.6;
+  font-weight:600;
+  margin:0;
+}
+
+@keyframes circleDraw{
+  to{stroke-dashoffset:0}
+}
+
+@keyframes tickDraw{
+  to{stroke-dashoffset:0}
+}
+
+@keyframes successPop{
+  from{opacity:0;transform:scale(.85)}
+  to{opacity:1;transform:scale(1)}
 }
 
 .footer{
@@ -344,8 +422,20 @@ body{
  Submit
 </button>
 
-<div class="success" id="success">
- Your request has been submitted.
+<div class="success-toast" id="successToast">
+  Request Submitted Successfully
+</div>
+
+<div class="success-overlay" id="successOverlay">
+  <div class="success-modal">
+    <div class="success-check">
+      <svg viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="45"></circle>
+        <path d="M28 51 L43 66 L73 35"></path>
+      </svg>
+    </div>
+    <p>Your request has been submitted successfully. Please wait for the confirmation.</p>
+  </div>
 </div>
 
 </form>
@@ -520,14 +610,15 @@ document.getElementById("paymentForm")
       throw insertError;
     }
 
-    success.textContent =
-      "Payment proof submitted successfully. Awaiting Admin review.";
+    const successToast = document.getElementById("successToast");
+const successOverlay = document.getElementById("successOverlay");
 
-    success.style.display = "block";
+successToast.style.display = "block";
+successOverlay.style.display = "flex";
 
-    success.scrollIntoView({
-      behavior: "smooth"
-    });
+setTimeout(() => {
+  successToast.style.display = "none";
+}, 4000);
 
     this.reset();
 
