@@ -129,19 +129,7 @@ main{max-width:1100px;margin:25px auto;padding:0 16px}
     <div id="accountRequests"></div>
   </div>
   
-  <div class="card top">
-    <div>
-      <h2>Payment Requests</h2>
-      <p class="notice">Review and approve member payments.</p>
-    </div>
-    <button class="refresh" id="paymentRefreshBtn">Refresh</button>
-  </div>
-
-  <div class="card">
-    <p id="paymentMessage" class="notice">Loading payment requests...</p>
-    <div id="paymentErrorBox"></div>
-    <div id="paymentRequests"></div>
-  </div>
+  
 
   <div class="card top">
     <div>
@@ -214,7 +202,6 @@ async function checkAdmin(){
 
   await loadApplications();
   await loadAccountRequests();
-  await loadPaymentRequests();
 }
 async function loadAccountRequests(){
 
@@ -345,90 +332,6 @@ async function updateAccountStatus(item,newStatus){
   await loadAccountRequests();
 }
   
-async function loadPaymentRequests(){
-  const msg = document.getElementById('paymentMessage');
-  const list = document.getElementById('paymentRequests');
-  const errBox = document.getElementById('paymentErrorBox');
-
-  msg.textContent = 'Loading payment requests...';
-  list.innerHTML = '';
-  errBox.textContent = '';
-
-  const {data,error} = await supabaseClient
-    .from('payment_requests')
-    .select('*')
-    .order('created_at',{ascending:false});
-
-  if(error){
-    msg.textContent = 'Could not load payment requests.';
-    errBox.textContent = error.message;
-    return;
-  }
-
-  msg.textContent = 'Total payment requests: ' + data.length;
-
-  if(!data.length){
-    list.innerHTML = '<div class="empty">No payment requests found.</div>';
-    return;
-  }
-
-  for(const item of data){
-    const status = (item.payment_status || 'pending').toLowerCase();
-
-    const {data:fileData,error:fileError} = await supabaseClient.storage
-      .from('payment-proofs')
-      .createSignedUrl(item.screenshot_path,300);
-
-    const screenshot = !fileError && fileData?.signedUrl
-      ? `<a href="${fileData.signedUrl}" target="_blank" rel="noopener">View Payment Screenshot</a>`
-      : '<span>Screenshot unavailable</span>';
-
-    const card = document.createElement('div');
-    card.className = 'application';
-
-    card.innerHTML = `
-      <h3>${escapeHTML(item.full_name || 'Member')}</h3>
-      <span class="status">${escapeHTML(status.toUpperCase())}</span>
-
-      <div class="details">
-        <div>
-          <p><b>Email:</b> ${escapeHTML(item.email)}</p>
-          <p><b>Mobile:</b> ${escapeHTML(item.mobile)}</p>
-          <p><b>Plan:</b> ${escapeHTML(item.plan_name)}</p>
-          <p><b>Amount:</b> NPR ${escapeHTML(item.amount)}</p>
-        </div>
-        <div>
-          <p><b>Transaction ID:</b> ${escapeHTML(item.transaction_id)}</p>
-          <p><b>Billing Address:</b> ${escapeHTML(item.billing_address)}</p>
-          <p><b>Submitted:</b> ${escapeHTML(item.created_at)}</p>
-          ${item.admin_note ? `<p><b>Admin Note:</b> ${escapeHTML(item.admin_note)}</p>` : ''}
-        </div>
-      </div>
-
-      <div class="documents">${screenshot}</div>
-
-      ${status === 'pending' ? `
-        <div class="actions">
-          <button class="approve" data-action="approve">Approve Payment</button>
-          <button class="reject" data-action="reject">Reject Payment</button>
-        </div>
-      ` : ''}
-    `;
-
-    const approve = card.querySelector('[data-action="approve"]');
-    const reject = card.querySelector('[data-action="reject"]');
-
-    if(approve){
-      approve.addEventListener('click',() => reviewPayment(item,'approved'));
-    }
-
-    if(reject){
-      reject.addEventListener('click',() => reviewPayment(item,'rejected'));
-    }
-
-    list.appendChild(card);
-  }
-}
 
 async function reviewPayment(item,newStatus){
   let note = null;
@@ -611,7 +514,6 @@ async function reviewKYC(item,newStatus){
 }
 
 document.getElementById('refreshBtn').addEventListener('click',loadApplications);
-document.getElementById('paymentRefreshBtn').addEventListener('click',loadPaymentRequests);
 document.getElementById('accountRefreshBtn').addEventListener('click',loadAccountRequests);
 document.getElementById('logoutBtn').addEventListener('click',async function(){
   const {error} = await supabaseClient.auth.signOut();
