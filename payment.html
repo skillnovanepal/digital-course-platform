@@ -355,7 +355,7 @@ body{
 </div>
 
 <button type="button" id="payWithQrButton" class="payment-option"
- onclick="openQRPayment()">
+ onclick="document.getElementById('qrPaymentDetails').style.display='block'; this.style.display='none';"
  Pay with QR
 </button>
 
