@@ -2816,63 +2816,57 @@ window.location.href='dashboard.html';
 });
 
 
-document.getElementById('registerForm').addEventListener('submit',async event=>{
- event.preventDefault();
 
- const form=event.currentTarget;
- const button=form.querySelector('button[type="submit"]');
- const originalText=button.textContent;
+document.getElementById('registerForm').addEventListener('submit', async event => {
+  event.preventDefault();
 
- button.disabled=true;
- button.textContent='Creating account...';
- authNote.textContent='Please wait...';
+  const button = event.currentTarget.querySelector('button[type="submit"]');
+  const originalText = button.textContent;
 
- try{
-  const isPromoValid=await validatePromoCode();
+  button.disabled = true;
+  button.textContent = 'Saving details...';
+  authNote.textContent = 'Please wait...';
 
-  if(!isPromoValid){
-   authNote.textContent='Please enter a valid promo code.';
-   return;
+  try {
+    const isPromoValid = await validatePromoCode();
+
+    if (!isPromoValid) {
+      authNote.textContent = 'Please enter a valid promo code.';
+      return;
+    }
+
+    const selectedPlan =
+      new URLSearchParams(window.location.search).get('plan') || '';
+
+    const registrationData = {
+      email: document.getElementById('registerEmail').value.trim(),
+      password: document.getElementById('registerPassword').value,
+      full_name: document.getElementById('fullName').value.trim(),
+      address: document.getElementById('billingAddress').value.trim(),
+      mobile: document.getElementById('mobileNumber').value.trim(),
+      promo_code: promoInput.value.trim().toUpperCase(),
+      selected_plan: selectedPlan,
+      joining_purpose: document.getElementById('joiningPurpose').value
+    };
+
+    sessionStorage.setItem(
+      'sn_registration_data',
+      JSON.stringify(registrationData)
+    );
+
+    window.location.href = selectedPlan
+      ? 'payment.html?plan=' + encodeURIComponent(selectedPlan)
+      : 'payment.html';
+
+  } catch (error) {
+    authNote.textContent =
+      error.message || 'Registration failed. Please try again.';
+  } finally {
+    button.disabled = false;
+    button.textContent = originalText;
   }
-
-  const {data,error}=await supabaseClient.auth.signUp({
-   email:document.getElementById('registerEmail').value.trim(),
-   password:document.getElementById('registerPassword').value,
-   options:{data:{
-    full_name:document.getElementById('fullName').value.trim(),
-    address:document.getElementById('billingAddress').value.trim(),
-    mobile:document.getElementById('mobileNumber').value.trim(),
-    promo_code:promoInput.value.trim().toUpperCase(),
-    selected_plan:new URLSearchParams(window.location.search).get('plan') || '',
-    joining_purpose:document.getElementById('joiningPurpose').value
-   }}
-  });
-
-  if(error)throw error;
-
-  form.reset();
-  promoStatus.textContent='';
-
-  if(data.session){
- const selectedPlan =
-  new URLSearchParams(window.location.search).get('plan') || '';
-
- window.location.href = selectedPlan
-  ? 'payment.html?plan=' + encodeURIComponent(selectedPlan)
-  : 'payment.html';
-
- return;
-}else{
- authNote.textContent='Account created. Please continue after account activation.';
-  }
-
- }catch(error){
-  authNote.textContent=error.message||'Registration failed. Please try again.';
- }finally{
-  button.disabled=false;
-  button.textContent=originalText;
- }
 });
+
  const requestedPlan = new URLSearchParams(window.location.search).get('plan');
 
 if(requestedPlan && Object.prototype.hasOwnProperty.call(planPrices, requestedPlan)){
