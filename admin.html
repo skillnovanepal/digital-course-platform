@@ -604,6 +604,40 @@ async function updateAccountStatus(item,newStatus){
 }
   
 
+function showConfirmModal(title,message,buttonText){
+  return new Promise(resolve => {
+    const modal = document.getElementById('confirmModal');
+    const titleBox = document.getElementById('confirmTitle');
+    const messageBox = document.getElementById('confirmMessage');
+    const cancelBtn = document.getElementById('confirmCancel');
+    const acceptBtn = document.getElementById('confirmAccept');
+
+    titleBox.textContent = title;
+    messageBox.textContent = message;
+    acceptBtn.textContent = buttonText;
+
+    modal.style.display = 'flex';
+
+    function closeModal(result){
+      modal.style.display = 'none';
+      cancelBtn.removeEventListener('click',cancel);
+      acceptBtn.removeEventListener('click',accept);
+      resolve(result);
+    }
+
+    function cancel(){
+      closeModal(false);
+    }
+
+    function accept(){
+      closeModal(true);
+    }
+
+    cancelBtn.addEventListener('click',cancel);
+    acceptBtn.addEventListener('click',accept);
+  });
+}
+
 async function reviewPayment(item,newStatus){
   let note = null;
 
