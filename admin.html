@@ -197,6 +197,7 @@ function escapeHTML(value){
   });
 }
 
+
 async function checkAdmin(){
   message.textContent = 'Checking login...';
 
@@ -223,8 +224,12 @@ async function checkAdmin(){
     return;
   }
 
+  setupAccountFilters();
   await loadApplications();
-  function setupAccountFilters(){
+  await loadAccountRequests();
+}
+
+function setupAccountFilters(){
   const tabs = document.querySelectorAll('#accountFilterTabs .filter-tab');
   const list = document.getElementById('accountRequests');
 
@@ -246,18 +251,25 @@ async function checkAdmin(){
 }
 
 function updateAccountFilterCounts(){
+  const tabs = document.querySelectorAll('#accountFilterTabs .filter-tab');
   const cards = document.querySelectorAll('#accountRequests .application');
+
   const pending = [...cards].filter(c => c.dataset.status === 'pending').length;
   const approved = [...cards].filter(c => c.dataset.status === 'approved').length;
 
-  document.querySelector('[data-filter="all"]').textContent = `ALL (${cards.length})`;
-  document.querySelector('[data-filter="pending"]').textContent = `PENDING (${pending})`;
-  document.querySelector('[data-filter="approved"]').textContent = `APPROVED (${approved})`;
+  tabs.forEach(tab => {
+    const filter = tab.dataset.filter;
+
+    if(filter === 'all'){
+      tab.textContent = `ALL (${cards.length})`;
+    } else if(filter === 'pending'){
+      tab.textContent = `PENDING (${pending})`;
+    } else if(filter === 'approved'){
+      tab.textContent = `APPROVED (${approved})`;
+    }
+  });
 }
 
-setupAccountFilters();
-  await loadAccountRequests();
-}
 
 async function loadAccountRequests(){
   const msg = document.getElementById('accountMessage');
