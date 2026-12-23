@@ -50,6 +50,22 @@ main{max-width:1100px;margin:25px auto;padding:0 16px}
 .top h2{margin:0;font-size:21px}
 .refresh{background:#2457d6;color:#fff}
 .notice{color:#667085;font-size:14px}
+  .filter-tabs{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin:12px 0 18px;
+}
+.filter-tab{
+  background:#eaf0ff;
+  color:#2457d6;
+  font-weight:700;
+  border-radius:8px;
+}
+.filter-tab.active{
+  background:#2457d6;
+  color:#fff;
+}
 .application{
   border:1px solid #e5e7eb;
   border-radius:10px;
@@ -125,8 +141,15 @@ main{max-width:1100px;margin:25px auto;padding:0 16px}
 
   <div class="card">
     <p id="accountMessage" class="notice">Loading account requests...</p>
-    <div id="accountErrorBox"></div>
-    <div id="accountRequests"></div>
+<div id="accountErrorBox"></div>
+
+<div class="filter-tabs" id="accountFilterTabs">
+  <button class="filter-tab active" data-filter="all">ALL (0)</button>
+  <button class="filter-tab" data-filter="pending">PENDING (0)</button>
+  <button class="filter-tab" data-filter="approved">APPROVED (0)</button>
+</div>
+
+<div id="accountRequests"></div>
   </div>
   
   
@@ -201,6 +224,38 @@ async function checkAdmin(){
   }
 
   await loadApplications();
+  function setupAccountFilters(){
+  const tabs = document.querySelectorAll('#accountFilterTabs .filter-tab');
+  const list = document.getElementById('accountRequests');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click',function(){
+      tabs.forEach(t => t.classList.remove('active'));
+      this.classList.add('active');
+
+      const filter = this.dataset.filter;
+
+      list.querySelectorAll('.application').forEach(card => {
+        card.style.display =
+          filter === 'all' || card.dataset.status === filter
+          ? ''
+          : 'none';
+      });
+    });
+  });
+}
+
+function updateAccountFilterCounts(){
+  const cards = document.querySelectorAll('#accountRequests .application');
+  const pending = [...cards].filter(c => c.dataset.status === 'pending').length;
+  const approved = [...cards].filter(c => c.dataset.status === 'approved').length;
+
+  document.querySelector('[data-filter="all"]').textContent = `ALL (${cards.length})`;
+  document.querySelector('[data-filter="pending"]').textContent = `PENDING (${pending})`;
+  document.querySelector('[data-filter="approved"]').textContent = `APPROVED (${approved})`;
+}
+
+setupAccountFilters();
   await loadAccountRequests();
 }
 
@@ -242,7 +297,7 @@ async function loadAccountRequests(){
 
     const card = document.createElement('div');
     card.className = 'application';
-
+card.dataset.status = status;
     card.innerHTML = `
       <h3>${escapeHTML(item.full_name || 'Member')}</h3>
       <span class="status">Payment: ${escapeHTML(status.toUpperCase())}</span>
