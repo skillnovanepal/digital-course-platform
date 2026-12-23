@@ -2997,7 +2997,7 @@ function openChangePassword(){
               style="border:0;background:#fff;padding:0 13px;cursor:pointer;">👁</button>
           </div>
           <p style="font-size:12px;color:#667085;margin:7px 0 0;">
-            Password must contain at least 6 characters.
+            Password must contain at least 8 characters.
           </p>
         </div>
 
@@ -3067,8 +3067,8 @@ async function saveNewPassword(){
     return;
   }
 
-  if(newPassword.length < 6){
-    message.textContent = 'New password must be at least 6 characters.';
+  if(newPassword.length < 8){
+    message.textContent = 'New password must be at least 8 characters.';
     return;
   }
 
