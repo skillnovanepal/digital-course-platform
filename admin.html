@@ -285,6 +285,7 @@ async function checkAdmin(){
   }
 
   setupAccountFilters();
+  setupKYCFilters();
   await loadApplications();
   await loadAccountRequests();
 }
@@ -315,6 +316,51 @@ function setupAccountFilters(){
   });
 }
   
+let selectedKYCFilter = null;
+
+function setupKYCFilters(){
+  const tabs = document.querySelectorAll('#kycFilterTabs .filter-tab');
+
+  tabs.forEach(tab => {
+    tab.classList.remove('active');
+
+    tab.addEventListener('click',function(){
+      tabs.forEach(t => t.classList.remove('active'));
+      this.classList.add('active');
+
+      selectedKYCFilter = this.dataset.filter;
+
+      applications.querySelectorAll('.application').forEach(card => {
+        card.style.display =
+          selectedKYCFilter === 'all' ||
+          card.dataset.status === selectedKYCFilter
+          ? ''
+          : 'none';
+      });
+    });
+  });
+}
+
+function updateKYCFilterCounts(){
+  const tabs = document.querySelectorAll('#kycFilterTabs .filter-tab');
+  const cards = applications.querySelectorAll('.application');
+
+  const pending = [...cards].filter(c => c.dataset.status === 'pending').length;
+  const approved = [...cards].filter(c => c.dataset.status === 'approved').length;
+
+  tabs.forEach(tab => {
+    const filter = tab.dataset.filter;
+
+    if(filter === 'all'){
+      tab.textContent = `ALL (${cards.length})`;
+    } else if(filter === 'pending'){
+      tab.textContent = `PENDING (${pending})`;
+    } else if(filter === 'approved'){
+      tab.textContent = `APPROVED (${approved})`;
+    }
+  });
+}
+
 function updateAccountFilterCounts(){
   const tabs = document.querySelectorAll('#accountFilterTabs .filter-tab');
   const cards = document.querySelectorAll('#accountRequests .application');
@@ -626,6 +672,7 @@ async function loadApplications(){
   ? ''
   : 'none';
   }
+    updateKYCFilterCounts();
 }
 
 async function reviewKYC(item,newStatus){
