@@ -609,6 +609,7 @@ async function loadApplications(){
 
     const card = document.createElement('div');
     card.className = 'application';
+    card.dataset.status = status;
 
     card.innerHTML = `
       <h3>${escapeHTML(item.full_name || 'Member')}</h3>
