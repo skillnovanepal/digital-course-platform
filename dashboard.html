@@ -2924,12 +2924,73 @@ function toggleProfileMenu(){
 }
 
 async function changePassword(){
- const newPassword=prompt('Enter your new password (at least 6 characters):');
 
- if(!newPassword) return;
+ document.getElementById('profileDropdown').classList.remove('show');
+
+ const oldModal = document.getElementById('changePasswordModal');
+ if(oldModal) oldModal.remove();
+
+ const modal = document.createElement('div');
+ modal.id = 'changePasswordModal';
+
+ modal.innerHTML = `
+ <div style="background:white;width:90%;max-width:400px;padding:25px;border-radius:15px;box-shadow:0 10px 30px #0003;">
+
+ <h2 style="color:#071b49;margin:0 0 25px;">Change Password</h2>
+
+ <label>New Password</label>
+ <div style="display:flex;margin:10px 0 20px;">
+ <input id="newPassword" type="password" placeholder="Enter your password"
+ style="flex:1;min-width:0;padding:13px;border:1px solid #ddd;border-radius:8px 0 0 8px;">
+ <button type="button" onclick="togglePassword('newPassword')"
+ style="padding:0 15px;border:1px solid #ddd;background:#f5f5f5;">👁</button>
+ </div>
+
+ <label>Confirm Password</label>
+ <div style="display:flex;margin:10px 0 25px;">
+ <input id="confirmPassword" type="password" placeholder="Enter your password"
+ style="flex:1;min-width:0;padding:13px;border:1px solid #ddd;border-radius:8px 0 0 8px;">
+ <button type="button" onclick="togglePassword('confirmPassword')"
+ style="padding:0 15px;border:1px solid #ddd;background:#f5f5f5;">👁</button>
+ </div>
+
+ <button onclick="saveNewPassword()"
+ style="width:100%;padding:14px;background:#1759e8;color:white;border:none;border-radius:8px;font-size:16px;font-weight:bold;">
+ Change Password →
+ </button>
+
+ <button onclick="document.getElementById('changePasswordModal').remove()"
+ style="width:100%;margin-top:15px;padding:10px;background:white;border:1px solid #ddd;border-radius:8px;">
+ Cancel
+ </button>
+
+ </div>`;
+
+ modal.style.cssText = `
+ position:fixed;inset:0;background:#0008;
+ display:flex;align-items:center;justify-content:center;
+ z-index:99999;padding:15px;`;
+
+ document.body.appendChild(modal);
+}
+
+function togglePassword(id){
+ const input=document.getElementById(id);
+ input.type=input.type==='password'?'text':'password';
+}
+
+async function saveNewPassword(){
+
+ const newPassword=document.getElementById('newPassword').value;
+ const confirmPassword=document.getElementById('confirmPassword').value;
 
  if(newPassword.length<6){
   alert('Password must be at least 6 characters.');
+  return;
+ }
+
+ if(newPassword!==confirmPassword){
+  alert('Passwords do not match.');
   return;
  }
 
@@ -2943,7 +3004,8 @@ async function changePassword(){
  }
 
  alert('Password changed successfully.');
- document.getElementById('profileDropdown').classList.remove('show');
+
+ document.getElementById('changePasswordModal').remove();
 }
  
 async function logout(){
