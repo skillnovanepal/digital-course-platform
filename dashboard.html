@@ -2923,63 +2923,7 @@ function toggleProfileMenu(){
  document.getElementById('profileDropdown').classList.toggle('show');
 }
 
-async function changePassword(){
 
- 
- 
- <button onclick="saveNewPassword()"
- style="width:100%;padding:14px;background:#1759e8;color:white;border:none;border-radius:8px;font-size:16px;font-weight:bold;">
- Change Password →
- </button>
-
- <button onclick="document.getElementById('changePasswordModal').remove()"
- style="width:100%;margin-top:15px;padding:10px;background:white;border:1px solid #ddd;border-radius:8px;">
- Cancel
- </button>
-
- </div>`;
-
- modal.style.cssText = `
- position:fixed;inset:0;background:#0008;
- display:flex;align-items:center;justify-content:center;
- z-index:99999;padding:15px;`;
-
- document.body.appendChild(modal);
-}
-
-function togglePassword(id){
- const input=document.getElementById(id);
- input.type=input.type==='password'?'text':'password';
-}
-
-async function saveNewPassword(){
-
- const newPassword=document.getElementById('newPassword').value;
- const confirmPassword=document.getElementById('confirmPassword').value;
-
- if(newPassword.length<6){
-  alert('Password must be at least 6 characters.');
-  return;
- }
-
- if(newPassword!==confirmPassword){
-  alert('Passwords do not match.');
-  return;
- }
-
- const {error}=await supabaseClient.auth.updateUser({
-  password:newPassword
- });
-
- if(error){
-  alert('Password change failed: '+error.message);
-  return;
- }
-
- alert('Password changed successfully.');
-
- document.getElementById('changePasswordModal').remove();
-}
  
 async function logout(){
  const {error}=await supabaseClient.auth.signOut();
