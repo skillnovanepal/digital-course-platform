@@ -198,7 +198,7 @@ main{max-width:1100px;margin:25px auto;padding:0 16px}
 <div id="accountErrorBox"></div>
 
 <div class="filter-tabs" id="accountFilterTabs">
-  <button class="filter-tab active" data-filter="all">ALL (0)</button>
+  <button class="filter-tab" data-filter="all">ALL (0)</button>
   <button class="filter-tab" data-filter="pending">PENDING (0)</button>
   <button class="filter-tab" data-filter="approved">APPROVED (0)</button>
 </div>
@@ -283,7 +283,31 @@ async function checkAdmin(){
   await loadAccountRequests();
 }
 
+let selectedAccountFilter = null;
+
 function setupAccountFilters(){
+  const tabs = document.querySelectorAll('#accountFilterTabs .filter-tab');
+  const list = document.getElementById('accountRequests');
+
+  tabs.forEach(tab => {
+    tab.classList.remove('active');
+
+    tab.addEventListener('click',function(){
+      tabs.forEach(t => t.classList.remove('active'));
+      this.classList.add('active');
+
+      selectedAccountFilter = this.dataset.filter;
+
+      list.querySelectorAll('.application').forEach(card => {
+        card.style.display =
+          selectedAccountFilter === 'all' ||
+          card.dataset.status === selectedAccountFilter
+          ? ''
+          : 'none';
+      });
+    });
+  });
+}
   const tabs = document.querySelectorAll('#accountFilterTabs .filter-tab');
   const list = document.getElementById('accountRequests');
 
@@ -427,6 +451,14 @@ card.dataset.status = status;
     }
 
     list.appendChild(card);
+
+card.style.display =
+  selectedAccountFilter === null
+  ? 'none'
+  : selectedAccountFilter === 'all' ||
+    card.dataset.status === selectedAccountFilter
+  ? ''
+  : 'none';
   }
   updateAccountFilterCounts();
 }
