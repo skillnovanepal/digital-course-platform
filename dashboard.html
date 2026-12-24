@@ -2436,7 +2436,70 @@ async function loadKYCStatus() {
 }
 
 loadKYCStatus();
-                    
+ async function loadAffiliateEarnings(userId){
+  const statusEl = document.getElementById('affiliateActivityStatus');
+  const listEl = document.getElementById('affiliateCommissionList');
+
+  try{
+    const {data:commissions,error} = await supabaseClient
+      .from('commissions')
+      .select('amount,status,created_at')
+      .eq('referrer_id',userId)
+      .in('status',['approved','paid'])
+      .order('created_at',{ascending:false});
+
+    if(error) throw error;
+
+    const rows = commissions || [];
+    const now = new Date();
+    const todayStart = new Date(now.getFullYear(),now.getMonth(),now.getDate());
+    const weekStart = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+    const monthStart = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
+
+    const totals = rows.reduce((result,row)=>{
+      const amount = Number(row.amount) || 0;
+      const created = new Date(row.created_at);
+
+      result.all += amount;
+      if(created >= todayStart) result.today += amount;
+      if(created >= weekStart) result.week += amount;
+      if(created >= monthStart) result.month += amount;
+
+      return result;
+    },{today:0,week:0,month:0,all:0});
+
+    const formatAmount = value => Math.round(value).toLocaleString('en-IN');
+
+    document.getElementById('todayAffiliateEarning').textContent = formatAmount(totals.today);
+    document.getElementById('weekAffiliateEarning').textContent = formatAmount(totals.week);
+    document.getElementById('monthAffiliateEarning').textContent = formatAmount(totals.month);
+    document.getElementById('allAffiliateEarning').textContent = formatAmount(totals.all);
+
+    statusEl.textContent = rows.length + ' Commission' + (rows.length === 1 ? '' : 's');
+
+    if(!rows.length){
+      listEl.innerHTML = '<div class="chart-icon">📊</div><strong>No approved commissions yet</strong><p>Your direct referral commissions will appear here after payment approval.</p>';
+      return;
+    }
+
+    listEl.className = '';
+    listEl.style.cssText = 'display:flex;flex-direction:column;gap:10px;margin-top:14px;';
+
+    listEl.innerHTML = rows.slice(0,5).map(row=>{
+      const date = new Date(row.created_at).toLocaleDateString();
+      const amount = formatAmount(Number(row.amount) || 0);
+
+      return '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;border:1px solid #e5e7eb;border-radius:9px;background:#fff;">' +
+        '<div><strong style="display:block;color:#172033;">Direct Referral Commission</strong><small style="color:#667085;">' + date + ' · ' + row.status + '</small></div>' +
+        '<strong style="color:#1759e8;white-space:nowrap;">NPR ' + amount + '</strong></div>';
+    }).join('');
+
+  }catch(error){
+    console.error('Affiliate commission loading error:',error);
+    statusEl.textContent = 'Unable to load';
+    listEl.innerHTML = '<div class="chart-icon">⚠️</div><strong>Could not load commission data</strong><p>Please refresh the dashboard. If this continues, check the commissions table SELECT policy.</p>';
+  }
+ }                   
 async function loadMemberData(){
  const {data:{session},error:sessionError}=await supabaseClient.auth.getSession();
 
