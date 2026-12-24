@@ -2562,6 +2562,7 @@ if (referralCode) {
   document.getElementById('myReferralLink').value = referralUrl.href;
 }
  document.getElementById('memberPlan').textContent = data.selected_plan || 'Not assigned';
+  await loadAffiliateEarnings(session.user.id);
 }
  
 
