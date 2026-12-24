@@ -535,7 +535,120 @@ function updateAccountFilterCounts(){
     }
   });
 }
+let selectedWithdrawalFilter = null;
 
+function setupWithdrawalFilters(){
+  const tabs = document.querySelectorAll('#withdrawalFilterTabs .filter-tab');
+
+  tabs.forEach(tab => {
+    tab.classList.remove('active');
+
+    tab.addEventListener('click',function(){
+      tabs.forEach(t => t.classList.remove('active'));
+      this.classList.add('active');
+
+      selectedWithdrawalFilter = this.dataset.filter;
+
+      document.querySelectorAll('#withdrawalRequests .application').forEach(card => {
+        card.style.display =
+          selectedWithdrawalFilter === 'all' ||
+          card.dataset.status === selectedWithdrawalFilter
+          ? ''
+          : 'none';
+      });
+    });
+  });
+}
+
+async function loadWithdrawalRequests(){
+  const msg = document.getElementById('withdrawalMessage');
+  const list = document.getElementById('withdrawalRequests');
+  const errBox = document.getElementById('withdrawalErrorBox');
+
+  msg.textContent = 'Loading withdrawal requests...';
+  list.innerHTML = '';
+  errBox.textContent = '';
+
+  const {data,error} = await supabaseClient
+    .from('withdrawals')
+    .select('id,user_id,amount,payout,status,created_at')
+    .order('created_at',{ascending:false});
+
+  if(error){
+    msg.textContent = 'Could not load withdrawal requests.';
+    errBox.textContent = error.message;
+    return;
+  }
+
+  msg.textContent = 'Total withdrawal requests: ' + data.length;
+
+  if(!data.length){
+    list.innerHTML = '<div class="empty">No withdrawal requests found.</div>';
+    updateWithdrawalFilterCounts();
+    return;
+  }
+
+  data.forEach(item => {
+    const status = (item.status || 'pending').toLowerCase();
+    const filterStatus =
+      status === 'success' ? 'approved' :
+      status === 'cancelled' ? 'rejected' : status;
+
+    const card = document.createElement('div');
+    card.className = 'application';
+    card.dataset.status = filterStatus;
+
+    card.innerHTML = `
+      <details class="member-dropdown">
+        <summary>
+          <h3>Withdrawal Request</h3>
+          <span class="status">${escapeHTML(status.toUpperCase())}</span>
+          <span aria-hidden="true">⌄</span>
+        </summary>
+
+        <div class="member-details">
+          <p><b>Member ID:</b> ${escapeHTML(item.user_id)}</p>
+          <p><b>Amount:</b> NPR ${escapeHTML(item.amount)}</p>
+          <p><b>Payout Details:</b> ${escapeHTML(
+            typeof item.payout === 'object'
+              ? JSON.stringify(item.payout)
+              : item.payout
+          )}</p>
+          <p><b>Status:</b> ${escapeHTML(status.toUpperCase())}</p>
+          <p><b>Requested:</b> ${escapeHTML(item.created_at)}</p>
+        </div>
+      </details>
+    `;
+
+    list.appendChild(card);
+
+    card.style.display =
+      selectedWithdrawalFilter === null
+      ? 'none'
+      : selectedWithdrawalFilter === 'all' ||
+        card.dataset.status === selectedWithdrawalFilter
+      ? ''
+      : 'none';
+  });
+
+  updateWithdrawalFilterCounts();
+}
+
+function updateWithdrawalFilterCounts(){
+  const tabs = document.querySelectorAll('#withdrawalFilterTabs .filter-tab');
+  const cards = document.querySelectorAll('#withdrawalRequests .application');
+
+  const pending = [...cards].filter(c => c.dataset.status === 'pending').length;
+  const approved = [...cards].filter(c => c.dataset.status === 'approved').length;
+
+  tabs.forEach(tab => {
+    const filter = tab.dataset.filter;
+
+    if(filter === 'all') tab.textContent = `ALL (${cards.length})`;
+    if(filter === 'pending') tab.textContent = `PENDING (${pending})`;
+    if(filter === 'approved') tab.textContent = `APPROVED (${approved})`;
+  });
+}
 
 async function loadAccountRequests(){
   const msg = document.getElementById('accountMessage');
