@@ -360,6 +360,27 @@ header h2{color:#1759e8}
     <div id="applications"></div>
   </div>
 
+  <div class="card">
+    <div class="top">
+      <div>
+        <h2>Withdrawal Requests</h2>
+        <p class="notice">Review member withdrawal requests and payment details.</p>
+      </div>
+      <button class="refresh" id="withdrawalRefreshBtn">Refresh</button>
+    </div>
+
+    <p id="withdrawalMessage" class="notice">Loading withdrawal requests...</p>
+    <div id="withdrawalErrorBox"></div>
+
+    <div class="filter-tabs" id="withdrawalFilterTabs">
+      <button class="filter-tab" data-filter="all">ALL (0)</button>
+      <button class="filter-tab" data-filter="pending">PENDING (0)</button>
+      <button class="filter-tab" data-filter="approved">APPROVED (0)</button>
+    </div>
+
+    <div id="withdrawalRequests"></div>
+  </div>
+
 </main>
 
 <script>
