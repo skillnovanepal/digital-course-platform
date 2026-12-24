@@ -1030,6 +1030,7 @@ if(!confirmAction) return;
 
 document.getElementById('refreshBtn').addEventListener('click',loadApplications);
 document.getElementById('accountRefreshBtn').addEventListener('click',loadAccountRequests);
+  document.getElementById('withdrawalRefreshBtn').addEventListener('click',loadWithdrawalRequests);
 document.getElementById('logoutBtn').addEventListener('click',async function(){
   const {error} = await supabaseClient.auth.signOut();
 
