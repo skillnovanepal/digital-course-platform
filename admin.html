@@ -437,10 +437,12 @@ async function checkAdmin(){
     return;
   }
 
-  setupAccountFilters();
+    setupAccountFilters();
   setupKYCFilters();
+  setupWithdrawalFilters();
   await loadApplications();
   await loadAccountRequests();
+  await loadWithdrawalRequests();
 }
 
 let selectedAccountFilter = null;
