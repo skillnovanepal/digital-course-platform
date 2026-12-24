@@ -807,12 +807,13 @@ async function reviewKYC(item,newStatus){
     }
   }
 
-  const confirmAction = confirm(
-    'Are you sure you want to ' + newStatus + ' this KYC?'
-  );
+  const confirmAction = await showConfirmModal(
+  'Confirm KYC ' + newStatus.toUpperCase(),
+  'Are you sure you want to ' + newStatus + ' this KYC?',
+  'Yes, ' + newStatus.toUpperCase()
+);
 
-  if(!confirmAction) return;
-
+if(!confirmAction) return;
   const {error} = await supabaseClient
     .from('kyc_submissions')
     .update({
