@@ -729,8 +729,9 @@ async function loadApplications(){
     card.dataset.status = status;
 
     card.innerHTML = `
-      <h3>${escapeHTML(item.full_name || 'Member')}</h3>
-      <span class="status">${escapeHTML(status.toUpperCase())}</span>
+      <details class="member-dropdown">
+<summary><h3>${escapeHTML(item.full_name || 'Member')}</h3><span class="status">${escapeHTML(status.toUpperCase())}</span></summary>
+<div class="member-details">
 
       <div class="details">
         <div>
@@ -768,6 +769,7 @@ async function loadApplications(){
           <button class="reject" data-action="reject">Reject KYC</button>
         </div>
       ` : ''}
+      </div></details>
     `;
 
     const approveButton = card.querySelector('[data-action="approve"]');
