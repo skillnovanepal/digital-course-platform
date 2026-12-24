@@ -313,26 +313,28 @@ header h2{color:#1759e8}
   
 <main>
   
-  <div class="card top">
-    <div>
-      <h2>Account Requests</h2>
-      <p class="notice">Review new member registrations and approve or reject accounts.</p>
-    </div>
-    <button class="refresh" id="accountRefreshBtn">Refresh</button>
-  </div>
-
+  
   <div class="card">
+    <div class="top">
+      <div>
+        <h2>Account Requests</h2>
+        <p class="notice">Review new member registrations and approve or reject accounts.</p>
+      </div>
+      <button class="refresh" id="accountRefreshBtn">Refresh</button>
+    </div>
+
     <p id="accountMessage" class="notice">Loading account requests...</p>
-<div id="accountErrorBox"></div>
+    <div id="accountErrorBox"></div>
 
-<div class="filter-tabs" id="accountFilterTabs">
-  <button class="filter-tab" data-filter="all">ALL (0)</button>
-  <button class="filter-tab" data-filter="pending">PENDING (0)</button>
-  <button class="filter-tab" data-filter="approved">APPROVED (0)</button>
-</div>
+    <div class="filter-tabs" id="accountFilterTabs">
+      <button class="filter-tab" data-filter="all">ALL (0)</button>
+      <button class="filter-tab" data-filter="pending">PENDING (0)</button>
+      <button class="filter-tab" data-filter="approved">APPROVED (0)</button>
+    </div>
 
-<div id="accountRequests"></div>
+    <div id="accountRequests"></div>
   </div>
+
   
   
 
