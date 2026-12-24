@@ -2497,7 +2497,7 @@ loadKYCStatus();
   }catch(error){
     console.error('Affiliate commission loading error:',error);
     statusEl.textContent = 'Unable to load';
-    listEl.innerHTML = '<div class="chart-icon">⚠️</div><strong>Could not load commission data</strong><p>Please refresh the dashboard. If this continues, check the commissions table SELECT policy.</p>';
+    listEl.textContent = 'Error: ' + (error.message || String(error));
   }
  }                   
 async function loadMemberData(){
