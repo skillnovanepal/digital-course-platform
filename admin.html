@@ -340,24 +340,28 @@ header h2{color:#1759e8}
 
   <div class="card top">
     <div>
-      <h2>KYC Applications</h2>
-      <p class="notice">Review member documents and approve or reject KYC.</p>
-    </div>
-    <button class="refresh" id="refreshBtn">Refresh</button>
-  </div>
-
-
+  
   <div class="card">
+    <div class="top">
+      <div>
+        <h2>KYC Applications</h2>
+        <p class="notice">Review member documents and approve or reject KYC.</p>
+      </div>
+      <button class="refresh" id="refreshBtn">Refresh</button>
+    </div>
+
     <p id="message" class="notice">Checking admin access...</p>
     <div id="errorBox"></div>
-    <div class="filter-tabs" id="kycFilterTabs">
-  <button class="filter-tab" data-filter="all">ALL (0)</button>
-  <button class="filter-tab" data-filter="pending">PENDING (0)</button>
-  <button class="filter-tab" data-filter="approved">APPROVED (0)</button>
-</div>
 
-<div id="applications"></div>
+    <div class="filter-tabs" id="kycFilterTabs">
+      <button class="filter-tab" data-filter="all">ALL (0)</button>
+      <button class="filter-tab" data-filter="pending">PENDING (0)</button>
+      <button class="filter-tab" data-filter="approved">APPROVED (0)</button>
+    </div>
+
+    <div id="applications"></div>
   </div>
+
 </main>
 
 <script>
