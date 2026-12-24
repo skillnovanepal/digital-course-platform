@@ -652,7 +652,13 @@ async function reviewPayment(item,newStatus){
     }
   }
 
-  if(!confirm('Are you sure you want to ' + newStatus + ' this payment?')) return;
+  const confirmAction = await showConfirmModal(
+  'Confirm Payment ' + newStatus.toUpperCase(),
+  'Are you sure you want to ' + newStatus + ' this payment?',
+  'Yes, ' + newStatus.toUpperCase()
+);
+
+if(!confirmAction) return;
 
   const {data,error} = await supabaseClient.rpc('admin_review_payment',{
     p_payment_id:item.id,
