@@ -579,7 +579,25 @@ async function loadWithdrawalRequests(){
     errBox.textContent = error.message;
     return;
   }
+  const userIds = [...new Set((data || []).map(item => item.user_id).filter(Boolean))];
+  let profilesById = {};
 
+  if(userIds.length){
+    const {data:profiles,error:profilesError} = await supabaseClient
+      .from('profiles')
+      .select('id,full_name,member_id')
+      .in('id',userIds);
+
+    if(profilesError){
+      msg.textContent = 'Could not load member details.';
+      errBox.textContent = profilesError.message;
+      return;
+    }
+
+    profilesById = Object.fromEntries(
+      (profiles || []).map(profile => [profile.id,profile])
+    );
+  }
   msg.textContent = 'Total withdrawal requests: ' + data.length;
 
   if(!data.length){
@@ -607,7 +625,8 @@ async function loadWithdrawalRequests(){
         </summary>
 
         <div class="member-details">
-          <p><b>Member ID:</b> ${escapeHTML(item.user_id)}</p>
+          <p><b>Member Name:</b> ${escapeHTML(profilesById[item.user_id]?.full_name || 'Not available')}</p>
+<p><b>Member ID:</b> ${escapeHTML(profilesById[item.user_id]?.member_id || 'Not available')}</p>
           <p><b>Amount:</b> NPR ${escapeHTML(item.amount)}</p>
           <p><b>Payout Method:</b> ${escapeHTML(item.payout_method)}</p>
           <p><b>Status:</b> ${escapeHTML(status.toUpperCase())}</p>
