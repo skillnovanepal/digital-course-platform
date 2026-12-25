@@ -571,7 +571,7 @@ async function loadWithdrawalRequests(){
 
   const {data,error} = await supabaseClient
     .from('withdrawals')
-    .select('id,user_id,amount,payout,status,created_at')
+    .select('id,user_id,amount,payout_method,status,created_at')
     .order('created_at',{ascending:false});
 
   if(error){
@@ -609,18 +609,57 @@ async function loadWithdrawalRequests(){
         <div class="member-details">
           <p><b>Member ID:</b> ${escapeHTML(item.user_id)}</p>
           <p><b>Amount:</b> NPR ${escapeHTML(item.amount)}</p>
-          <p><b>Payout Details:</b> ${escapeHTML(
-            typeof item.payout === 'object'
-              ? JSON.stringify(item.payout)
-              : item.payout
-          )}</p>
+          <p><b>Payout Method:</b> ${escapeHTML(item.payout_method)}</p>
           <p><b>Status:</b> ${escapeHTML(status.toUpperCase())}</p>
           <p><b>Requested:</b> ${escapeHTML(item.created_at)}</p>
+          ${
+  status === 'pending'
+  ? `
+    <button class="approve" data-action="approve">Approve Withdrawal</button>
+    <button class="reject" data-action="reject">Reject Withdrawal</button>
+  `
+  : ''
+          }
         </div>
       </details>
     `;
 
     list.appendChild(card);
+    if(status === 'pending'){
+  card.querySelector('[data-action="approve"]').addEventListener('click', async function(){
+    if(!confirm('Approve this withdrawal?')) return;
+
+    const {error} = await supabaseClient.rpc('admin_review_withdrawal',{
+      p_withdrawal_id: item.id,
+      p_decision: 'approved'
+    });
+
+    if(error){
+      alert('Approval failed: ' + error.message);
+      return;
+    }
+
+    alert('Withdrawal approved successfully.');
+    await loadWithdrawalRequests();
+  });
+
+  card.querySelector('[data-action="reject"]').addEventListener('click', async function(){
+    if(!confirm('Reject this withdrawal?')) return;
+
+    const {error} = await supabaseClient.rpc('admin_review_withdrawal',{
+      p_withdrawal_id: item.id,
+      p_decision: 'rejected'
+    });
+
+    if(error){
+      alert('Rejection failed: ' + error.message);
+      return;
+    }
+
+    alert('Withdrawal rejected successfully.');
+    await loadWithdrawalRequests();
+  });
+    }
 
     card.style.display =
       selectedWithdrawalFilter === null
