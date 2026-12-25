@@ -3675,7 +3675,7 @@ document.getElementById('submitWithdrawalRequest')
   .addEventListener('click', submitWithdrawal);
 
 loadWithdrawalHistory();
-
+loadPayoutHistory();
 // ===== END WITHDRAWAL SYSTEM ===== 
 async function logout(){
  const {error}=await supabaseClient.auth.signOut();
