@@ -1413,6 +1413,29 @@ margin-right:auto;
 #withdrawal table td{
   padding:10px 2px !important;
 }
+  #withdrawal .withdrawal-status{
+  display:inline-block;
+  padding:4px 7px;
+  border-radius:6px;
+  font-size:12px;
+  font-weight:600;
+  white-space:nowrap;
+}
+
+#withdrawal .withdrawal-status.pending{
+  background:#fff0d9;
+  color:#c77716;
+}
+
+#withdrawal .withdrawal-status.success{
+  background:#dcfce7;
+  color:#15803d;
+}
+
+#withdrawal .withdrawal-status.cancel{
+  background:#fee2e2;
+  color:#dc2626;
+}
 </style>
 </head>
 <body>
@@ -3528,7 +3551,29 @@ async function loadWithdrawalHistory(){
         <tr>
           <td style="padding:12px;">${index + 1}</td>
           <td style="padding:12px;">NPR ${Math.round(Number(row.amount)).toLocaleString()}</td>
-          <td style="padding:12px;">${status}</td>
+          #withdrawal .withdrawal-status{
+  display:inline-block;
+  padding:4px 7px;
+  border-radius:6px;
+  font-size:12px;
+  font-weight:600;
+  white-space:nowrap;
+}
+
+#withdrawal .withdrawal-status.pending{
+  background:#fff0d9;
+  color:#c77716;
+}
+
+#withdrawal .withdrawal-status.success{
+  background:#dcfce7;
+  color:#15803d;
+}
+
+#withdrawal .withdrawal-status.cancel{
+  background:#fee2e2;
+  color:#dc2626;
+}
           <td style="padding:12px;">${date}</td>
         </tr>
       `;
