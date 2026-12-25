@@ -3593,7 +3593,7 @@ const time = `${String(createdAt.getHours()).padStart(2,'0')}:${String(createdAt
             return `
         <tr>
 <td style="padding:12px 3px;width:13%;font-size:16px;">${index + 1}</td>
-<td style="padding:12px 5px 12px 3px;white-space:nowrap;">Rs. ${Math.round(Number(row.amount)).toLocaleString()}</td>
+<td style="padding:12px 5px 12px 3px;white-space:nowrap;font-size:16px;">Rs. ${Math.round(Number(row.amount)).toLocaleString()}</td>
   <td style="padding:12px 3px;">
     <span class="withdrawal-status ${row.status === 'approved' ? 'success' : row.status === 'rejected' ? 'cancel' : 'pending'}">${status}</span>
   </td>
