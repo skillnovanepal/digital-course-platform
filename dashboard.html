@@ -3592,7 +3592,7 @@ const date = `${createdAt.getFullYear()}-${String(createdAt.getMonth()+1).padSta
 const time = `${String(createdAt.getHours()).padStart(2,'0')}:${String(createdAt.getMinutes()).padStart(2,'0')}:${String(createdAt.getSeconds()).padStart(2,'0')}`;
             return `
         <tr>
-  <td style="padding:12px 3px;width:13%;">${index + 1}</td>
+<td style="padding:12px 3px;width:13%;font-size:16px;">${index + 1}</td>
 <td style="padding:12px 5px 12px 3px;white-space:nowrap;">Rs. ${Math.round(Number(row.amount)).toLocaleString()}</td>
   <td style="padding:12px 3px;">
     <span class="withdrawal-status ${row.status === 'approved' ? 'success' : row.status === 'rejected' ? 'cancel' : 'pending'}">${status}</span>
