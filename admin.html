@@ -565,9 +565,12 @@ function setupAccountFilters(){
     tab.classList.remove('active');
 
     tab.addEventListener('click',function(){
-      tabs.forEach(t => t.classList.remove('active'));
-      this.classList.add('active');
-
+      if(selectedAccountFilter === this.dataset.filter){
+  selectedAccountFilter = null;
+  this.classList.remove('active');
+  list.querySelectorAll('.application').forEach(card => card.style.display='none');
+  return;
+      }
       selectedAccountFilter = this.dataset.filter;
 
       list.querySelectorAll('.application').forEach(card => {
