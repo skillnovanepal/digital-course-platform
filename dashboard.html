@@ -2154,9 +2154,7 @@ function generateAffiliateLink(){
     <h3>Withdrawal Request</h3>
 
     <div class="withdrawal-modal-content">
-      <label>Available Balance</label>
-      <p id="withdrawalAvailableBalance">Rs. 0</p>
-
+      
       <label for="withdrawalRequestAmount">Amount</label>
       <input type="number" id="withdrawalRequestAmount"
         min="1" step="1" value="0">
@@ -3473,8 +3471,8 @@ async function loadWithdrawalBalance(){
 
   const available = Math.max(0, totalCommission - reservedAmount);
 
-  document.getElementById('withdrawalAvailableBalance').textContent =
-    'Rs. ' + Math.round(available).toLocaleString();
+document.getElementById('withdrawalRequestAmount').value =
+  Math.round(available);
 
   return available;
 }
@@ -3528,7 +3526,6 @@ async function submitWithdrawal(){
     await loadWithdrawalBalance();
     await loadWithdrawalHistory();
 
-    document.getElementById('withdrawalRequestAmount').value = 0;
 
   }catch(error){
     message.textContent = error.message || 'Request failed.';
