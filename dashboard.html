@@ -2203,10 +2203,10 @@ function generateAffiliateLink(){
   <table style="width:100%;min-width:520px;table-layout:auto;border-collapse:collapse;text-align:left;font-size:14px;">
         <thead>
           <tr style="background:#e2e8f0;">
-        <th style="padding:13px 8px;width:13%;">S.N.</th>
-<th style="padding:13px 8px;">Amount</th>
-<th style="padding:13px 8px;">Status</th>
-<th style="padding:13px 8px;">Date</th>
+        <th style="padding:13px 3px;width:13%;">S.N.</th>
+<th style="padding:13px 3px;">Amount</th>
+<th style="padding:13px 3px;">Status</th>
+<th style="padding:13px 3px;">Date</th>
           </tr>
         </thead>
 
@@ -3592,9 +3592,9 @@ const date = `${createdAt.getFullYear()}-${String(createdAt.getMonth()+1).padSta
 const time = `${String(createdAt.getHours()).padStart(2,'0')}:${String(createdAt.getMinutes()).padStart(2,'0')}:${String(createdAt.getSeconds()).padStart(2,'0')}`;
             return `
         <tr>
-  <td style="padding:12px 8px;width:13%;">${index + 1}</td>
-  <td style="padding:12px 8px;white-space:nowrap;">Rs. ${Math.round(Number(row.amount)).toLocaleString()}</td>
-  <td style="padding:12px 8px;">
+  <td style="padding:12px 3px;width:13%;">${index + 1}</td>
+  <td style="padding:12px 3px;white-space:nowrap;">Rs. ${Math.round(Number(row.amount)).toLocaleString()}</td>
+  <td style="padding:12px 3px;">
     <span class="withdrawal-status ${row.status === 'approved' ? 'success' : row.status === 'rejected' ? 'cancel' : 'pending'}">${status}</span>
   </td>
   <td style="padding:12px 8px;white-space:nowrap;">${date}<br>${time}</td>
