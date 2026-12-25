@@ -301,9 +301,14 @@ header h2{color:#1759e8}
 
 <header>
   <h2>Skill Nova Nepal | Admin</h2>
+  <button class="admin-menu-btn" id="adminMenuBtn">☰</button>
   <button class="logout" id="logoutBtn">Logout</button>
 </header>
-
+<nav class="admin-menu" id="adminMenu">
+  <a href="#account-section">Account Request</a>
+  <a href="#kyc-section">KYC Application</a>
+  <a href="#withdrawal-section">Withdrawal Request</a>
+</nav>
 <div id="confirmModal" class="confirm-overlay" style="display:none;">
   <div class="confirm-box">
     <h3 id="confirmTitle">Confirm Action</h3>
@@ -1006,7 +1011,18 @@ async function loadApplications(){
       <details class="member-dropdown">
 <summary><h3>${escapeHTML(item.full_name || 'Member')}</h3><span class="status">${escapeHTML(status.toUpperCase())}</span></summary>
 <div class="member-details">
+const adminMenuBtn = document.getElementById('adminMenuBtn');
+const adminMenu = document.getElementById('adminMenu');
 
+adminMenuBtn.addEventListener('click',function(){
+  adminMenu.classList.toggle('show');
+});
+
+adminMenu.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click',function(){
+    adminMenu.classList.remove('show');
+  });
+});
       <div class="details">
         <div>
           <p><b>Member ID:</b> ${escapeHTML(profilesById[item.user_id]?.member_id || 'Not available')}</p>
