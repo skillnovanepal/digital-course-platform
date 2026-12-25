@@ -2203,10 +2203,10 @@ function generateAffiliateLink(){
   <table style="width:100%;min-width:520px;table-layout:auto;border-collapse:collapse;text-align:left;font-size:14px;">
         <thead>
           <tr style="background:#e2e8f0;">
-            <th style="padding:8px 2px;width:10%;">S.N.</th>
-<th style="padding:8px 2px;width:22%;">Amount</th>
-<th style="padding:8px 2px;width:20%;">Status</th>
-<th style="padding:8px 2px;width:48%;">Date</th>
+        <th style="padding:13px 8px;width:13%;">S.N.</th>
+<th style="padding:13px 8px;">Amount</th>
+<th style="padding:13px 8px;">Status</th>
+<th style="padding:13px 8px;">Date</th>
           </tr>
         </thead>
 
@@ -3587,9 +3587,9 @@ async function loadWithdrawalHistory(){
       if(row.status === 'approved') status = 'Success';
       if(row.status === 'rejected') status = 'Cancel';
 
-      const createdAt = new Date(row.created_at);
-const date = `${createdAt.getFullYear()}-${String(createdAt.getMonth()+1).padStart(2,'0')}-${String(createdAt.getDate()).padStart(2,'0')} ${String(createdAt.getHours()).padStart(2,'0')}:${String(createdAt.getMinutes()).padStart(2,'0')}`;
-
+const createdAt = new Date(row.created_at);
+const date = `${createdAt.getFullYear()}-${String(createdAt.getMonth()+1).padStart(2,'0')}-${String(createdAt.getDate()).padStart(2,'0')}`;
+const time = `${String(createdAt.getHours()).padStart(2,'0')}:${String(createdAt.getMinutes()).padStart(2,'0')}:${String(createdAt.getSeconds()).padStart(2,'0')}`;
             return `
         <tr>
   <td style="padding:8px 2px;width:10%;">${index + 1}</td>
