@@ -3588,7 +3588,7 @@ async function loadWithdrawalHistory(){
       if(row.status === 'approved') status = 'Success';
       if(row.status === 'rejected') status = 'Cancel';
 
-      const date = new Date(row.created_at).toLocaleDateString();
+      const date = new Date(row.created_at).toLocaleString();
 
             return `
         <tr>
