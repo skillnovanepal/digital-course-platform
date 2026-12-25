@@ -2102,7 +2102,7 @@ function generateAffiliateLink(){
 
     <div class="withdrawal-modal-content">
       <label>Available Balance</label>
-      <p id="withdrawalAvailableBalance">NPR 0</p>
+      <p id="withdrawalAvailableBalance">Rs. 0</p>
 
       <label for="withdrawalRequestAmount">Amount</label>
       <input type="number" id="withdrawalRequestAmount"
@@ -3425,7 +3425,7 @@ async function loadWithdrawalBalance(){
   const available = Math.max(0, totalCommission - reservedAmount);
 
   document.getElementById('withdrawalAvailableBalance').textContent =
-    'NPR ' + Math.round(available).toLocaleString();
+    'Rs. ' + Math.round(available).toLocaleString();
 
   return available;
 }
@@ -3547,7 +3547,7 @@ async function loadWithdrawalHistory(){
             return `
         <tr>
           <td style="padding:12px 3px;width:13%;">${index + 1}</td>
-          <td style="padding:12px;">NPR ${Math.round(Number(row.amount)).toLocaleString()}</td>
+          <td style="padding:12px;">Rs ${Math.round(Number(row.amount)).toLocaleString()}</td>
           <td style="padding:12px;">
             <span class="withdrawal-status ${row.status === 'approved' ? 'success' : row.status === 'rejected' ? 'cancel' : 'pending'}">${status}</span>
           </td>
