@@ -3549,7 +3549,7 @@ async function loadWithdrawalHistory(){
 
             return `
         <tr>
-          <td style="padding:12px;">${index + 1}</td>
+          <td style="padding:12px 3px;width:10%;">${index + 1}</td>
           <td style="padding:12px;">NPR ${Math.round(Number(row.amount)).toLocaleString()}</td>
           <td style="padding:12px;">
             <span class="withdrawal-status ${row.status === 'approved' ? 'success' : row.status === 'rejected' ? 'cancel' : 'pending'}">${status}</span>
