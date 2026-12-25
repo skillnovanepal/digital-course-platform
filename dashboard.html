@@ -1935,11 +1935,35 @@ function generateAffiliateLink(){
   <hr class="kyc-divider">
 
   <div class="kyc-card">
-    <button type="button" class="kyc-submit-btn"
-      onclick="alert('Withdrawal request form will be connected in the next step.')">
-      Make Request ↓
-    </button>
+  <button type="button" id="openWithdrawalModal"
+    class="kyc-submit-btn withdrawal-open-btn">
+    Make Request →
+  </button>
+</div>
+
+<div id="withdrawalModal" class="withdrawal-modal-overlay" style="display:none;">
+  <div class="withdrawal-modal-box">
+    <button type="button" id="withdrawalModalX" class="withdrawal-modal-x">×</button>
+
+    <h3>Withdrawal Request</h3>
+
+    <div class="withdrawal-modal-content">
+      <label>Available Balance</label>
+      <p id="withdrawalAvailableBalance">NPR 0</p>
+
+      <label for="withdrawalRequestAmount">Amount</label>
+      <input type="number" id="withdrawalRequestAmount"
+        min="1" step="1" value="0">
+
+      <p id="withdrawalModalMessage"></p>
+    </div>
+
+    <div class="withdrawal-modal-actions">
+      <button type="button" id="closeWithdrawalModal">Close</button>
+      <button type="button" id="submitWithdrawalRequest">Request</button>
+    </div>
   </div>
+</div>
 
   <div class="kyc-card">
     <h3 class="kyc-subheading">Withdrawal History</h3>
