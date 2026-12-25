@@ -294,6 +294,53 @@ header h2{color:#1759e8}
   background:#fff0bd;
   color:#071b49;
 }
+  .admin-menu-btn{
+  background:#071b49;
+  color:#ffc83d;
+  font-size:24px;
+  padding:5px 12px;
+  border:1px solid #ffc83d;
+  border-radius:7px;
+  cursor:pointer;
+}
+
+.admin-menu{
+  display:none;
+  position:absolute;
+  right:15px;
+  top:65px;
+  z-index:999;
+  min-width:210px;
+  background:#071b49;
+  border:1px solid #ffc83d;
+  border-radius:10px;
+  padding:8px;
+  box-shadow:0 5px 15px #0003;
+}
+
+.admin-menu.show{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+
+.admin-menu a{
+  color:#fff;
+  text-decoration:none;
+  padding:12px;
+  border-radius:6px;
+  font-size:14px;
+  font-weight:700;
+}
+
+.admin-menu a:hover{
+  background:#1759e8;
+  color:#ffc83d;
+}
+
+html{
+  scroll-behavior:smooth;
+}
 </style>
 </head>
 
