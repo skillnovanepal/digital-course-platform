@@ -3597,7 +3597,7 @@ const time = `${String(createdAt.getHours()).padStart(2,'0')}:${String(createdAt
   <td style="padding:12px 3px;">
     <span class="withdrawal-status ${row.status === 'approved' ? 'success' : row.status === 'rejected' ? 'cancel' : 'pending'}">${status}</span>
   </td>
-  <td style="padding:12px 3px;white-space:nowrap;">${date}<br>${time}</td>
+  <td style="padding:12px 3px;white-space:nowrap;font-size:16px;">${date}<br>${time}</td>
 </tr>
       `;
     }).join('');
