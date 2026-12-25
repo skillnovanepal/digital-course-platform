@@ -3537,7 +3537,54 @@ async function submitWithdrawal(){
     button.disabled = false;
   }
 }
+async function loadPayoutHistory(){
+  const body = document.getElementById('payoutHistoryBody');
+  body.innerHTML = '';
 
+  try{
+    const user = await getWithdrawalUser();
+
+    const { data, error } = await supabaseClient
+      .from('withdrawals')
+      .select('amount,payment_method,paid_at')
+      .eq('user_id', user.id)
+      .eq('status', 'approved')
+      .not('paid_at', 'is', null)
+      .order('paid_at', { ascending:false });
+
+    if(error) throw error;
+
+    if(!data || !data.length){
+      body.innerHTML = '<tr><td colspan="6" style="padding:20px;text-align:center;color:#667085;">No payout records available.</td></tr>';
+      return;
+    }
+
+    data.forEach((row,index) => {
+      const tr = document.createElement('tr');
+      const paidDate = new Date(row.paid_at).toLocaleString();
+
+      [
+        index + 1,
+        paidDate,
+        'Rs. ' + Number(row.amount).toLocaleString(),
+        row.payment_method || '-',
+        '-',
+        '-'
+      ].forEach(value => {
+        const td = document.createElement('td');
+        td.style.padding = '12px';
+        td.textContent = value;
+        tr.appendChild(td);
+      });
+
+      body.appendChild(tr);
+    });
+
+  }catch(error){
+    body.innerHTML = '<tr><td colspan="6" style="padding:20px;text-align:center;">Unable to load payout history.</td></tr>';
+    console.error('Payout history error:', error);
+  }
+}
 async function loadWithdrawalHistory(){
   const body = document.getElementById('withdrawalHistoryBody');
 
