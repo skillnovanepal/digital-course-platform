@@ -593,6 +593,12 @@ function setupKYCFilters(){
     tab.classList.remove('active');
 
     tab.addEventListener('click',function(){
+            if(selectedKYCFilter === this.dataset.filter){
+        selectedKYCFilter = null;
+        tabs.forEach(t => t.classList.remove('active'));
+        applications.querySelectorAll('.application').forEach(card => card.style.display='none');
+        return;
+            }
       tabs.forEach(t => t.classList.remove('active'));
       this.classList.add('active');
 
@@ -657,6 +663,12 @@ function setupWithdrawalFilters(){
     tab.classList.remove('active');
 
     tab.addEventListener('click',function(){
+            if(selectedWithdrawalFilter === this.dataset.filter){
+        selectedWithdrawalFilter = null;
+        tabs.forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('#withdrawalRequests .application').forEach(card => card.style.display='none');
+        return;
+            }
       tabs.forEach(t => t.classList.remove('active'));
       this.classList.add('active');
 
