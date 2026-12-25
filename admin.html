@@ -322,6 +322,11 @@ header h2{
   border:1px solid #e0e7f3;
   border-radius:12px;
   cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0;
+  line-height:1;
 }
 
 .admin-menu{
@@ -333,7 +338,7 @@ header h2{
   z-index:999;
   width:210px;
   background:#071b49;
-  border:1px solid #ffc83d;
+  border:0;
   border-radius:10px;
   padding:8px;
   box-shadow:0 5px 15px #0003;
@@ -342,7 +347,7 @@ header h2{
 .admin-menu.show{
   display:flex;
   flex-direction:column;
-  gap:5px;
+  gap:0;
 }
 
 .admin-menu a{
@@ -350,15 +355,20 @@ header h2{
   width:100%;
   color:#fff;
   text-decoration:none;
-  padding:12px;
-  border-radius:6px;
+  padding:13px 12px;
+  border-radius:0;
   font-size:14px;
   font-weight:700;
+  border-bottom:1px solid #ffffff40;
+}
+
+.admin-menu a:last-child{
+  border-bottom:0;
 }
 
 .admin-menu a:hover{
   background:#1759e8;
-  color:#ffc83d;
+  color:#fff;
 }
 
 #adminWelcome{
