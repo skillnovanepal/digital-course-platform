@@ -348,14 +348,18 @@ html{
 
 <header>
   <h2>Skill Nova Nepal | Admin</h2>
-  <button class="admin-menu-btn" id="adminMenuBtn">☰</button>
-  <button class="logout" id="logoutBtn">Logout</button>
+
+  <div class="admin-header-actions">
+    <button class="logout" id="logoutBtn">Logout</button>
+    <button class="admin-menu-btn" id="adminMenuBtn">☰</button>
+
+    <nav class="admin-menu" id="adminMenu">
+      <a href="#" data-section="account-section">Account Request</a>
+      <a href="#" data-section="kyc-section">KYC Application</a>
+      <a href="#" data-section="withdrawal-section">Withdrawal Request</a>
+    </nav>
+  </div>
 </header>
-<nav class="admin-menu" id="adminMenu">
-  <a href="#account-section">Account Request</a>
-  <a href="#kyc-section">KYC Application</a>
-  <a href="#withdrawal-section">Withdrawal Request</a>
-</nav>
 <div id="confirmModal" class="confirm-overlay" style="display:none;">
   <div class="confirm-box">
     <h3 id="confirmTitle">Confirm Action</h3>
