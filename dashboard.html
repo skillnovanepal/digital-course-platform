@@ -2095,7 +2095,7 @@ function generateAffiliateLink(){
     </div>
 
     <button type="button" class="kyc-submit-btn"
-      onclick="loadWithdrawalHistory(true)"
+      onclick="loadWithdrawalHistory(true)">
       Filter ↓
     </button>
   </div>
@@ -3331,7 +3331,200 @@ async function saveNewPassword(){
   }
 }
 
- 
+// ===== WITHDRAWAL SYSTEM =====
+
+async function getWithdrawalUser(){
+  const { data: { session }, error } =
+    await supabaseClient.auth.getSession();
+
+  if(error) throw error;
+  if(!session) throw new Error('Please login first.');
+
+  return session.user;
+}
+
+async function loadWithdrawalBalance(){
+  const user = await getWithdrawalUser();
+
+  const { data: commissions, error: commissionError } =
+    await supabaseClient
+      .from('commissions')
+      .select('amount,status')
+      .eq('referrer_id', user.id)
+      .in('status', ['approved','paid']);
+
+  if(commissionError) throw commissionError;
+
+  const { data: withdrawals, error: withdrawalError } =
+    await supabaseClient
+      .from('withdrawals')
+      .select('amount,status')
+      .eq('user_id', user.id)
+      .in('status', ['pending','approved']);
+
+  if(withdrawalError) throw withdrawalError;
+
+  const totalCommission = (commissions || [])
+    .reduce((sum,row) => sum + Number(row.amount || 0), 0);
+
+  const reservedAmount = (withdrawals || [])
+    .reduce((sum,row) => sum + Number(row.amount || 0), 0);
+
+  const available = Math.max(0, totalCommission - reservedAmount);
+
+  document.getElementById('withdrawalAvailableBalance').textContent =
+    'NPR ' + Math.round(available).toLocaleString();
+
+  return available;
+}
+
+async function openWithdrawal(){
+  document.getElementById('withdrawalModal').style.display = 'flex';
+  document.getElementById('withdrawalModalMessage').textContent = '';
+
+  try{
+    await loadWithdrawalBalance();
+  }catch(error){
+    document.getElementById('withdrawalModalMessage').textContent =
+      error.message || 'Unable to load balance.';
+  }
+}
+
+function closeWithdrawal(){
+  document.getElementById('withdrawalModal').style.display = 'none';
+}
+
+async function submitWithdrawal(){
+  const amount = Number(
+    document.getElementById('withdrawalRequestAmount').value
+  );
+
+  const message = document.getElementById('withdrawalModalMessage');
+  const button = document.getElementById('submitWithdrawalRequest');
+
+  if(!amount || amount <= 0 || !Number.isInteger(amount)){
+    message.textContent = 'Enter a valid whole-number amount.';
+    return;
+  }
+
+  button.disabled = true;
+  message.textContent = 'Submitting request...';
+
+  try{
+    await getWithdrawalUser();
+
+    const { error } = await supabaseClient.rpc(
+      'request_withdrawal',
+      {
+        p_amount: amount,
+        p_payout_method: 'KYC payout details'
+      }
+    );
+
+    if(error) throw error;
+
+    message.textContent = 'Withdrawal request submitted successfully.';
+    await loadWithdrawalBalance();
+    await loadWithdrawalHistory();
+
+    document.getElementById('withdrawalRequestAmount').value = 0;
+
+  }catch(error){
+    message.textContent = error.message || 'Request failed.';
+  }finally{
+    button.disabled = false;
+  }
+}
+
+async function loadWithdrawalHistory(){
+  const body = document.getElementById('withdrawalHistoryBody');
+
+  body.innerHTML =
+    '<tr><td colspan="4" style="padding:20px;text-align:center;">Loading...</td></tr>';
+
+  try{
+    const user = await getWithdrawalUser();
+
+    const { data, error } = await supabaseClient
+      .from('withdrawals')
+      .select('amount,status,created_at')
+      .eq('user_id', user.id)
+      .order('created_at', { ascending:false });
+
+    if(error) throw error;
+
+    const statusFilter =
+      document.getElementById('withdrawalStatusFilter').value;
+
+    const days =
+      Number(document.getElementById('withdrawalDateRange').value);
+
+    let rows = data || [];
+
+    if(statusFilter !== 'all'){
+      rows = rows.filter(row => {
+        if(statusFilter === 'pending') return row.status === 'pending';
+        if(statusFilter === 'success') return row.status === 'approved';
+        if(statusFilter === 'cancelled') return row.status === 'rejected';
+        return true;
+      });
+    }
+
+    if(days){
+      const cutoff = Date.now() - days * 24 * 60 * 60 * 1000;
+
+      rows = rows.filter(row =>
+        new Date(row.created_at).getTime() >= cutoff
+      );
+    }
+
+    if(!rows.length){
+      body.innerHTML =
+        '<tr><td colspan="4" style="padding:20px;text-align:center;">No withdrawal requests available.</td></tr>';
+      return;
+    }
+
+    body.innerHTML = rows.map((row,index) => {
+      let status = 'Pending';
+
+      if(row.status === 'approved') status = 'Success';
+      if(row.status === 'rejected') status = 'Cancel';
+
+      const date = new Date(row.created_at).toLocaleDateString();
+
+      return `
+        <tr>
+          <td style="padding:12px;">${index + 1}</td>
+          <td style="padding:12px;">NPR ${Math.round(Number(row.amount)).toLocaleString()}</td>
+          <td style="padding:12px;">${status}</td>
+          <td style="padding:12px;">${date}</td>
+        </tr>
+      `;
+    }).join('');
+
+  }catch(error){
+    body.innerHTML =
+      '<tr><td colspan="4" style="padding:20px;text-align:center;">Unable to load withdrawal history.</td></tr>';
+
+    console.error('Withdrawal history error:', error);
+  }
+}
+
+document.getElementById('openWithdrawalModal')
+  .addEventListener('click', openWithdrawal);
+
+document.getElementById('closeWithdrawalModal')
+  .addEventListener('click', closeWithdrawal);
+
+document.getElementById('withdrawalModalX')
+  .addEventListener('click', closeWithdrawal);
+
+document.getElementById('submitWithdrawalRequest')
+  .addEventListener('click', submitWithdrawal);
+
+loadWithdrawalHistory();
+
+// ===== END WITHDRAWAL SYSTEM ===== 
 async function logout(){
  const {error}=await supabaseClient.auth.signOut();
 
