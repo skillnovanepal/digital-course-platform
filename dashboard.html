@@ -1367,12 +1367,19 @@ margin-right:auto;
 }
 
 #withdrawal #submitWithdrawalRequest,
-#withdrawal .withdrawal-open-btn{
-  background:linear-gradient(135deg,#60a5fa,#2563eb);
+#withdrawal .withdrawal-open-btn,
+#withdrawal .withdrawal-filter-btn{
+  background:linear-gradient(145deg,#8fc5ff,#3d83f5 48%,#1759e8);
   color:#fff;
-  box-shadow:0 5px 12px rgba(37,99,235,.28);
-  border-radius:10px;
-  font-weight:700;
+  box-shadow:0 5px 0 #103a9b, 0 7px 14px #1759e840;
+  border-radius:12px;
+  font-weight:800;
+  transition:.2s;
+}
+
+#withdrawal .withdrawal-open-btn:hover,
+#withdrawal .withdrawal-filter-btn:hover{
+  transform:translateY(-2px);
 }
 
 @media(max-width:600px){
@@ -2144,7 +2151,7 @@ function generateAffiliateLink(){
 
     </div>
 
-    <button type="button" class="kyc-submit-btn"
+    <button type="button" class="kyc-submit-btn withdrawal-filter-btn"
       onclick="loadWithdrawalHistory(true)">
       Filter ↓
     </button>
