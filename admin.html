@@ -619,8 +619,8 @@ async function loadWithdrawalRequests(){
     card.innerHTML = `
       <details class="member-dropdown">
         <summary>
-          <h3>Withdrawal Request</h3>
-          <span class="status">${escapeHTML(status.toUpperCase())}</span>
+          <h3>${escapeHTML(profilesById[item.user_id]?.full_name || 'Member')}</h3>
+          <span class="status">Withdrawal: ${escapeHTML(filterStatus.toUpperCase())}</span>
           <span aria-hidden="true">⌄</span>
         </summary>
 
@@ -958,7 +958,25 @@ async function loadApplications(){
   }
 
   message.textContent = 'Total applications: ' + data.length;
+  const userIds = [...new Set((data || []).map(item => item.user_id).filter(Boolean))];
+  let profilesById = {};
 
+  if(userIds.length){
+    const {data:profiles,error:profilesError} = await supabaseClient
+      .from('profiles')
+      .select('id,member_id')
+      .in('id',userIds);
+
+    if(profilesError){
+      message.textContent = 'Could not load member IDs.';
+      errorBox.textContent = profilesError.message;
+      return;
+    }
+
+    profilesById = Object.fromEntries(
+      (profiles || []).map(profile => [profile.id,profile])
+    );
+  }
   if(!data.length){
     applications.innerHTML =
       '<div class="empty">No KYC applications found.</div>';
@@ -984,7 +1002,7 @@ async function loadApplications(){
 
       <div class="details">
         <div>
-          <p><b>User ID:</b> ${escapeHTML(item.user_id)}</p>
+          <p><b>Member ID:</b> ${escapeHTML(profilesById[item.user_id]?.member_id || 'Not available')}</p>
           <p><b>Father's Name:</b> ${escapeHTML(item.father_name)}</p>
           <p><b>Grandfather's Name:</b> ${escapeHTML(item.grandfather_name)}</p>
           <p><b>PAN Number:</b> ${escapeHTML(item.pan_number || 'Not provided')}</p>
