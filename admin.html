@@ -243,7 +243,7 @@ main{max-width:1100px;margin:25px auto;padding:0 16px}
   }
 }
 body{
-  background:linear-gradient(145deg,#071b49,#1759e8);
+  background:#1759e8;
   color:#fff;
 }
 header{
@@ -299,11 +299,11 @@ header h2{color:#1759e8}
 .admin-header-actions{
   position:relative;
   display:flex;
-  flex-direction:column;
-  align-items:flex-end;
-  gap:8px;
+  justify-content:flex-end;
+  align-items:center;
+  padding:10px 22px;
+  background:transparent;
 }
-
 .admin-menu-btn{
   background:#071b49;
   color:#ffc83d;
@@ -375,18 +375,18 @@ html{
 
 <header>
   <h2>Skill Nova Nepal | Admin</h2>
-
-  <div class="admin-header-actions">
-    <button class="logout" id="logoutBtn">Logout</button>
-    <button class="admin-menu-btn" id="adminMenuBtn">☰</button>
-
-    <nav class="admin-menu" id="adminMenu">
-      <a href="#" data-section="account-section">Account Request</a>
-      <a href="#" data-section="kyc-section">KYC Application</a>
-      <a href="#" data-section="withdrawal-section">Withdrawal Request</a>
-    </nav>
-  </div>
+  <button class="logout" id="logoutBtn">Logout</button>
 </header>
+
+<div class="admin-header-actions">
+  <button class="admin-menu-btn" id="adminMenuBtn">☰</button>
+
+  <nav class="admin-menu" id="adminMenu">
+    <a href="#" data-section="account-section">Account Request</a>
+    <a href="#" data-section="kyc-section">KYC Application</a>
+    <a href="#" data-section="withdrawal-section">Withdrawal Request</a>
+  </nav>
+</div>
 <div id="confirmModal" class="confirm-overlay" style="display:none;">
   <div class="confirm-box">
     <h3 id="confirmTitle">Confirm Action</h3>
