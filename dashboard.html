@@ -3593,13 +3593,14 @@ const date = `${createdAt.getFullYear()}-${String(createdAt.getMonth()+1).padSta
 
             return `
         <tr>
-          <td style="padding:12px 3px;width:13%;">${index + 1}</td>
-          <td style="padding:12px;">Rs. ${Math.round(Number(row.amount)).toLocaleString()}</td>
-          <td style="padding:12px;">
-            <span class="withdrawal-status ${row.status === 'approved' ? 'success' : row.status === 'rejected' ? 'cancel' : 'pending'}">${status}</span>
-          </td>
-          <td style="padding:12px;">${date}</td>
-        </tr>
+          <tr>
+  <td style="padding:8px 2px;width:10%;">${index + 1}</td>
+  <td style="padding:8px 2px;width:22%;white-space:nowrap;">Rs. ${Math.round(Number(row.amount)).toLocaleString()}</td>
+  <td style="padding:8px 2px;width:20%;"> 
+    <span class="withdrawal-status ${row.status === 'approved' ? 'success' : row.status === 'rejected' ? 'cancel' : 'pending'}">${status}</span>
+  </td>
+  <td style="padding:8px 2px;width:48%;white-space:nowrap;">${date}</td>
+</tr>
       `;
     }).join('');
 
