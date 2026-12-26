@@ -2238,13 +2238,13 @@ function generateAffiliateLink(){
       <table style="width:100%;min-width:1050px;border-collapse:collapse;text-align:left;">
         <thead>
           <tr style="background:#e2e8f0;">
-            <th style="padding:13px;">S.N.</th>
-            <th style="padding:13px;">Name</th>
-            <th style="padding:13px;">Email</th>
-            <th style="padding:13px;">Enrollment Date &amp; Time</th>
-            <th style="padding:13px;">Contact Number</th>
-            <th style="padding:13px;">Package Name</th>
-            <th style="padding:13px;">Amount</th>
+            <th style="padding:13px 8px;">S.N.</th>
+            <th style="padding:13px 8px;">Name</th>
+            <th style="padding:13px 8px;">Email</th>
+            <th style="padding:13px 8px;">Enrollment Date &amp; Time</th>
+            <th style="padding:13px 8px;">Contact Number</th>
+            <th style="padding:13px 8px;">Package Name</th>
+            <th style="padding:13px 8px;">Amount</th>
           </tr>
         </thead>
 
@@ -3602,7 +3602,7 @@ async function submitWithdrawal(){
 
       values.forEach(value => {
         const td = document.createElement('td');
-        td.style.padding = '12px';
+        td.style.padding = '12px 8px';
         td.textContent = value;
         tr.appendChild(td);
       });
