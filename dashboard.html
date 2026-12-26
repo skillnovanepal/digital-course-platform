@@ -2697,7 +2697,7 @@ loadKYCStatus();
 
     function animateEarningCounter(elementId, target){
       const element = document.getElementById(elementId);
-      const duration = 1200;
+      const duration = 1500;
       const startTime = performance.now();
 
       function updateCounter(currentTime){
@@ -3160,6 +3160,11 @@ function showPage(page,button){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
  target.classList.add('active');
   if(page === 'affiliates') loadAffiliates();
+  if(page === 'affiliate'){
+  supabaseClient.auth.getSession().then(({data:{session}})=>{
+    if(session) loadAffiliateEarnings(session.user.id);
+  });
+  }
   if(page === 'traffic') loadTraffic();
 document.querySelectorAll('.sidebar button').forEach(b=>b.classList.remove('active'));
 
