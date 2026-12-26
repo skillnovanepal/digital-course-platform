@@ -117,10 +117,49 @@ h2{margin-top:0}
  margin-top:18px;
 }
 
-.income-chart-card h3{
- margin:0 0 8px;
- font-size:3px;
+
+.income-chart-card .performance-heading-row {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ flex-wrap: wrap;
+ gap: 8px;
+ width: 100%;
 }
+
+.income-chart-card .performance-heading-row h3 {
+ font-size: 24px !important;
+ line-height: 1.2;
+ margin: 0;
+ white-space: normal;
+ min-width: 0;
+}
+
+.income-chart-card .performance-period {
+ font-size: 12px;
+ background: #eaf0ff;
+ color: #2457d6;
+ padding: 6px 11px;
+ border-radius: 20px;
+ white-space: nowrap;
+ flex-shrink: 0;
+ margin-left: auto;
+}
+
+@media (max-width: 500px) {
+ .income-chart-card {
+  padding: 12px;
+ }
+
+ .income-chart-card .performance-heading-row h3 {
+  font-size: 20px !important;
+ }
+
+ .income-chart-card .performance-period {
+  font-size: 12px;
+ }
+}
+
 
 .chart-empty{
  min-height:180px;
@@ -1640,13 +1679,13 @@ font-weight:700;
  </div>
 
   
-  <div class="income-chart-card">
-   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
-    <h3 style="-webkit-text-size-adjust:none;white-space:nowrap;margin:-3px 0 0;">Performance Overview</h3>
-    <span style="font-size:3px;background:#eaf0ff;color:#2457d6;padding:6px 11px;border-radius:20px;white-space:nowrap;flex-shrink:0;">
-     Last 7 Days
-    </span>
-   </div>
+  
+<div class="income-chart-card">
+ <div class="performance-heading-row">
+  <h3>Performance Overview</h3>
+  <span class="performance-period">Last 7 Days</span>
+ </div>
+  
 
    <p style="color:#667085;font-size:13px;margin:5px 0 14px;">
     Your daily earning performance.
