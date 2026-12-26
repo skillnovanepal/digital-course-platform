@@ -3161,7 +3161,7 @@ function showPage(page,button){
 
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
  target.classList.add('active');
-  
+  if(page === 'affiliates') loadAffiliates();
 document.querySelectorAll('.sidebar button').forEach(b=>b.classList.remove('active'));
 
 if(button){
@@ -3564,6 +3564,59 @@ async function submitWithdrawal(){
     button.disabled = false;
   }
 }
+  async function loadAffiliates(){
+  const body = document.getElementById('affiliatesTableBody');
+
+  body.innerHTML =
+    '<tr><td colspan="7" style="padding:20px;text-align:center;">Loading associates...</td></tr>';
+
+  try{
+    const { data, error } = await supabaseClient.rpc(
+      'get_my_affiliates_with_email'
+    );
+
+    if(error) throw error;
+
+    if(!data || !data.length){
+      body.innerHTML =
+        '<tr><td colspan="7" style="padding:20px;text-align:center;color:#667085;">No associates available.</td></tr>';
+      return;
+    }
+
+    body.innerHTML = '';
+
+    data.forEach((row,index) => {
+      const tr = document.createElement('tr');
+
+      const values = [
+        index + 1,
+        row.full_name || '—',
+        row.email || '—',
+        row.enrollment_date
+          ? new Date(row.enrollment_date).toLocaleString()
+          : '—',
+        row.mobile || '—',
+        row.package_name || '—',
+        'Rs. ' + Number(row.amount || 0).toLocaleString()
+      ];
+
+      values.forEach(value => {
+        const td = document.createElement('td');
+        td.style.padding = '12px';
+        td.textContent = value;
+        tr.appendChild(td);
+      });
+
+      body.appendChild(tr);
+    });
+
+  }catch(error){
+    console.error('My Affiliates loading error:',error);
+
+    body.innerHTML =
+      '<tr><td colspan="7" style="padding:20px;text-align:center;">Unable to load associates.</td></tr>';
+  }
+  }
 async function loadPayoutHistory(){
   const body = document.getElementById('payoutHistoryBody');
   body.innerHTML = '';
