@@ -3573,7 +3573,7 @@ async function loadPayoutHistory(){
 
         const { data, error } = await supabaseClient
       .from('withdrawals')
-      .select('amount,payment_method,created_at')
+      .select('amount,payout_method,created_at')
       .eq('user_id', user.id)
       .eq('status', 'approved')
       .order('created_at', { ascending:false });
@@ -3593,7 +3593,7 @@ async function loadPayoutHistory(){
         index + 1,
         paidDate,
         'Rs. ' + Number(row.amount).toLocaleString(),
-        row.payment_method || '-',
+        row.payout_method || '-',
         '-',
         '-'
       ].forEach(value => {
