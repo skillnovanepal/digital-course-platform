@@ -788,7 +788,6 @@ async function loadWithdrawalRequests(){
         </summary>
 
         <div class="member-details">
-          <p><b>Member Name:</b> ${escapeHTML(profilesById[item.user_id]?.full_name || 'Not available')}</p>
 <p><b>Member ID:</b> ${escapeHTML(profilesById[item.user_id]?.member_id || 'Not available')}</p>
           <p><b>Amount:</b> NPR ${escapeHTML(item.amount)}</p>
           <p><b>Payout Method:</b> ${escapeHTML(item.payout_method)}</p>
@@ -820,7 +819,6 @@ async function loadWithdrawalRequests(){
               </a>
             </div>
           ` : ''}
-          <p><b>Status:</b> ${escapeHTML(status.toUpperCase())}</p>
           <p><b>Requested:</b> ${escapeHTML(item.created_at)}</p>
           ${
   status === 'pending'
