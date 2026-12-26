@@ -2304,7 +2304,7 @@ function generateAffiliateLink(){
 
 
     <button type="button" class="kyc-submit-btn"
-      onclick="alert('Traffic filters will be connected with affiliate records in the next step.')">
+      onclick="applyTrafficFilters()"
       Filter ↓
     </button>
 
@@ -3160,6 +3160,7 @@ function showPage(page,button){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
  target.classList.add('active');
   if(page === 'affiliates') loadAffiliates();
+  if(page === 'traffic') loadTraffic();
 document.querySelectorAll('.sidebar button').forEach(b=>b.classList.remove('active'));
 
 if(button){
@@ -3613,6 +3614,61 @@ async function submitWithdrawal(){
 
     body.innerHTML =
       '<tr><td colspan="7" style="padding:20px;text-align:center;">Unable to load associates.</td></tr>';
+  }
+  }
+  async function loadTraffic(){
+  const body = document.getElementById('trafficTableBody');
+
+  body.innerHTML =
+    '<tr><td colspan="9" style="padding:20px;text-align:center;">Loading traffic records...</td></tr>';
+
+  try{
+    const { data, error } = await supabaseClient.rpc(
+      'get_my_traffic_records'
+    );
+
+    if(error) throw error;
+
+    if(!data || !data.length){
+      body.innerHTML =
+        '<tr><td colspan="9" style="padding:20px;text-align:center;color:#667085;">No traffic records available.</td></tr>';
+      return;
+    }
+
+    body.innerHTML = '';
+
+    data.forEach((row,index) => {
+      const tr = document.createElement('tr');
+
+      const values = [
+        index + 1,
+        row.full_name || '—',
+        row.email || '—',
+        row.enrollment_date
+          ? new Date(row.enrollment_date).toLocaleString()
+          : '—',
+        row.mobile || '—',
+        row.package_name || '—',
+        row.sponsor_name || '—',
+        row.member_status || 'Active',
+        'Rs. ' + Number(row.amount || 0).toLocaleString()
+      ];
+
+      values.forEach(value => {
+        const td = document.createElement('td');
+        td.style.padding = '12px 8px';
+        td.textContent = value;
+        tr.appendChild(td);
+      });
+
+      body.appendChild(tr);
+    });
+
+  }catch(error){
+    console.error('Traffic loading error:',error);
+
+    body.innerHTML =
+      '<tr><td colspan="9" style="padding:20px;text-align:center;">Unable to load traffic records.</td></tr>';
   }
   }
 async function loadPayoutHistory(){
