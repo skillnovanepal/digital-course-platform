@@ -806,11 +806,12 @@ async function loadWithdrawalRequests(){
             `
             : ''
           }
-                    ${qrLinksByUserId[item.user_id] ? `
-            <p><b>KYC QR Code:</b></p>
-            <a href="${qrLinksByUserId[item.user_id]}" target="_blank" rel="noopener">
-              <img src="${qrLinksByUserId[item.user_id]}" alt="Member KYC QR Code" style="max-width:180px;">
-            </a>
+                              ${qrLinksByUserId[item.user_id] ? `
+            <div class="documents">
+              <a href="${qrLinksByUserId[item.user_id]}" target="_blank" rel="noopener">
+                KYC QR Code
+              </a>
+            </div>
           ` : ''}
           <p><b>Status:</b> ${escapeHTML(status.toUpperCase())}</p>
           <p><b>Requested:</b> ${escapeHTML(item.created_at)}</p>
@@ -1195,13 +1196,27 @@ async function loadApplications(){
           <p><b>Submitted:</b> ${escapeHTML(item.submitted_at)}</p>
         </div>
         <div>
-          <p><b>Payment Type:</b> ${escapeHTML(item.payment_type)}</p>
-          <p><b>Account Name:</b> ${escapeHTML(item.account_name)}</p>
-          <p><b>Account Number:</b> ${escapeHTML(item.account_number)}</p>
-          <p><b>Bank:</b> ${escapeHTML(item.bank_name)}</p>
-          <p><b>Bank Holder:</b> ${escapeHTML(item.bank_holder_name)}</p>
-          <p><b>Bank Account:</b> ${escapeHTML(item.bank_account_number)}</p>
-          <p><b>Branch:</b> ${escapeHTML(item.bank_branch)}</p>
+                    <p><b>Payment Type:</b> ${escapeHTML(item.payment_type)}</p>
+
+          ${
+            ['esewa','khalti'].includes((item.payment_type || '').toLowerCase())
+            ? `
+              <p><b>Account Name:</b> ${escapeHTML(item.account_name || '')}</p>
+              <p><b>Account Number:</b> ${escapeHTML(item.account_number || '')}</p>
+            `
+            : ''
+          }
+
+          ${
+            (item.payment_type || '').toLowerCase() === 'bank'
+            ? `
+              <p><b>Bank:</b> ${escapeHTML(item.bank_name || '')}</p>
+              <p><b>Bank Holder:</b> ${escapeHTML(item.bank_holder_name || '')}</p>
+              <p><b>Bank Account:</b> ${escapeHTML(item.bank_account_number || '')}</p>
+              <p><b>Branch:</b> ${escapeHTML(item.bank_branch || '')}</p>
+            `
+            : ''
+          }
         </div>
       </div>
 
