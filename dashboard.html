@@ -1640,17 +1640,22 @@ font-weight:700;
  </div>
 
   <div class="income-chart-card">
+  <div class="income-chart-card">
    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
-    <h3>Commission Activity</h3>
-    <span id="affiliateActivityStatus" style="font-size:11px;background:#eaf0ff;color:#2457d6;padding:5px 10px;border-radius:6px;">Loading...</span>
+    <h3>Performance Overview</h3>
+    <span style="font-size:11px;background:#eaf0ff;color:#2457d6;padding:6px 11px;border-radius:20px;">
+     Last 7 Days
+    </span>
    </div>
 
-   <p>Your approved direct-referral commissions.</p>
+   <p style="color:#667085;font-size:13px;margin:5px 0 14px;">
+    Your daily earning performance.
+   </p>
 
-   <div id="affiliateCommissionList" class="chart-empty">
-    <div class="chart-icon">📊</div>
-    <strong>Loading commission activity...</strong>
-    <p>Your commission records will appear here.</p>
+   <div id="affiliatePerformanceChart" style="width:100%;min-height:210px;">
+    <div class="chart-empty">
+     <strong>Loading performance...</strong>
+    </div>
    </div>
   </div>
 
