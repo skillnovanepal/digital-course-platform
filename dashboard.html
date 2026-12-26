@@ -3480,16 +3480,43 @@ document.getElementById('withdrawalRequestAmount').value =
 
   return available;
 }
+async function checkApprovedWithdrawalKYC(){
+  const user = await getWithdrawalUser();
 
+  const { data, error } = await supabaseClient
+    .from('kyc_submissions')
+    .select('id,status,submitted_at')
+    .eq('user_id', user.id)
+    .order('submitted_at', { ascending: false })
+    .limit(1)
+    .maybeSingle();
+
+  if(error) throw error;
+
+  if(!data || (data.status || '').toLowerCase() !== 'approved'){
+    throw new Error(
+      'Withdrawal Request करने से पहले आपका KYC Admin द्वारा Approved होना जरूरी है।'
+    );
+  }
+
+  return true;
+}
 async function openWithdrawal(){
-  document.getElementById('withdrawalModal').style.display = 'flex';
-  document.getElementById('withdrawalModalMessage').textContent = '';
+  const message = document.getElementById('withdrawalModalMessage');
 
   try{
+    await checkApprovedWithdrawalKYC();
+
+    document.getElementById('withdrawalModal').style.display = 'flex';
+    message.textContent = '';
+
     await loadWithdrawalBalance();
   }catch(error){
-    document.getElementById('withdrawalModalMessage').textContent =
-      error.message || 'Unable to load balance.';
+    document.getElementById('withdrawalModal').style.display = 'none';
+
+    alert(
+      error.message || 'Unable to open withdrawal request.'
+    );
   }
 }
 
@@ -3514,7 +3541,7 @@ async function submitWithdrawal(){
   message.textContent = 'Submitting request...';
 
   try{
-    await getWithdrawalUser();
+    await checkApprovedWithdrawalKYC();
 
     const { error } = await supabaseClient.rpc(
       'request_withdrawal',
