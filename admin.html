@@ -723,15 +723,7 @@ async function loadWithdrawalRequests(){
       (profiles || []).map(profile => [profile.id,profile])
     );
   }
-    let qrLinksByUserId = {};
-
-  await Promise.all(
-    Object.entries(kycByUserId).map(async ([userId, kyc]) => {
-      if(kyc.qr_code_path){
-        qrLinksByUserId[userId] = await getDocumentLink(kyc.qr_code_path);
-      }
-    })
-  );
+    
     let kycByUserId = {};
 
   if(userIds.length){
@@ -753,6 +745,15 @@ async function loadWithdrawalRequests(){
       }
     });
   }
+  let qrLinksByUserId = {};
+
+  await Promise.all(
+    Object.entries(kycByUserId).map(async ([userId, kyc]) => {
+      if(kyc.qr_code_path){
+        qrLinksByUserId[userId] = await getDocumentLink(kyc.qr_code_path);
+      }
+    })
+  );
   msg.textContent = 'Total withdrawal requests: ' + data.length;
 
   if(!data.length){
