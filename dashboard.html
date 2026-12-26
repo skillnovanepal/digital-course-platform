@@ -3571,13 +3571,12 @@ async function loadPayoutHistory(){
   try{
     const user = await getWithdrawalUser();
 
-    const { data, error } = await supabaseClient
+        const { data, error } = await supabaseClient
       .from('withdrawals')
-      .select('amount,payment_method,paid_at')
+      .select('amount,payment_method,created_at')
       .eq('user_id', user.id)
       .eq('status', 'approved')
-      .not('paid_at', 'is', null)
-      .order('paid_at', { ascending:false });
+      .order('created_at', { ascending:false });
 
     if(error) throw error;
 
@@ -3588,7 +3587,7 @@ async function loadPayoutHistory(){
 
     data.forEach((row,index) => {
       const tr = document.createElement('tr');
-      const paidDate = new Date(row.paid_at).toLocaleString();
+      const paidDate = new Date(row.created_at).toLocaleString();
 
       [
         index + 1,
