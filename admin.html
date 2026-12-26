@@ -109,9 +109,15 @@ main{max-width:1100px;margin:25px auto;padding:0 16px}
 }
 .withdrawal-actions{
   display:flex;
-  flex-wrap:wrap;
-  gap:12px;
+  flex-wrap:nowrap;
+  justify-content:space-between;
+  gap:10px;
   margin-top:15px;
+}
+
+.withdrawal-actions button{
+  flex:1;
+  min-width:0;
 }
 .member-dropdown .details{
   display:grid;
@@ -819,8 +825,8 @@ async function loadWithdrawalRequests(){
   status === 'pending'
   ? `
     <div class="withdrawal-actions">
-  <button class="approve" data-action="approve">Approve Withdrawal</button>
   <button class="reject" data-action="reject">Reject Withdrawal</button>
+<button class="approve" data-action="approve">Approve Withdrawal</button>
 </div>
   `
   : ''
