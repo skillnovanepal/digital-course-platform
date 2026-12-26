@@ -723,6 +723,36 @@ async function loadWithdrawalRequests(){
       (profiles || []).map(profile => [profile.id,profile])
     );
   }
+    let qrLinksByUserId = {};
+
+  await Promise.all(
+    Object.entries(kycByUserId).map(async ([userId, kyc]) => {
+      if(kyc.qr_code_path){
+        qrLinksByUserId[userId] = await getDocumentLink(kyc.qr_code_path);
+      }
+    })
+  );
+    let kycByUserId = {};
+
+  if(userIds.length){
+    const {data:kycData,error:kycError} = await supabaseClient
+      .from('kyc_submissions')
+      .select('*')
+      .in('user_id',userIds)
+      .order('submitted_at',{ascending:false});
+
+    if(kycError){
+      msg.textContent = 'Could not load KYC payout details.';
+      errBox.textContent = kycError.message;
+      return;
+    }
+
+    (kycData || []).forEach(kyc => {
+      if(!kycByUserId[kyc.user_id]){
+        kycByUserId[kyc.user_id] = kyc;
+      }
+    });
+  }
   msg.textContent = 'Total withdrawal requests: ' + data.length;
 
   if(!data.length){
@@ -754,6 +784,19 @@ async function loadWithdrawalRequests(){
 <p><b>Member ID:</b> ${escapeHTML(profilesById[item.user_id]?.member_id || 'Not available')}</p>
           <p><b>Amount:</b> NPR ${escapeHTML(item.amount)}</p>
           <p><b>Payout Method:</b> ${escapeHTML(item.payout_method)}</p>
+                    <p><b>KYC Payment Type:</b> ${escapeHTML(kycByUserId[item.user_id]?.payment_type || '')}</p>
+          <p><b>Account Name:</b> ${escapeHTML(kycByUserId[item.user_id]?.account_name || '')}</p>
+          <p><b>Account Number:</b> ${escapeHTML(kycByUserId[item.user_id]?.account_number || '')}</p>
+          <p><b>Bank Name:</b> ${escapeHTML(kycByUserId[item.user_id]?.bank_name || '')}</p>
+          <p><b>Bank Holder:</b> ${escapeHTML(kycByUserId[item.user_id]?.bank_holder_name || '')}</p>
+          <p><b>Bank Account:</b> ${escapeHTML(kycByUserId[item.user_id]?.bank_account_number || '')}</p>
+          <p><b>Bank Branch:</b> ${escapeHTML(kycByUserId[item.user_id]?.bank_branch || '')}</p>
+                    ${qrLinksByUserId[item.user_id] ? `
+            <p><b>KYC QR Code:</b></p>
+            <a href="${qrLinksByUserId[item.user_id]}" target="_blank" rel="noopener">
+              <img src="${qrLinksByUserId[item.user_id]}" alt="Member KYC QR Code" style="max-width:180px;">
+            </a>
+          ` : ''}
           <p><b>Status:</b> ${escapeHTML(status.toUpperCase())}</p>
           <p><b>Requested:</b> ${escapeHTML(item.created_at)}</p>
           ${
