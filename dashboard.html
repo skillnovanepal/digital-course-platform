@@ -3616,7 +3616,9 @@ async function submitWithdrawal(){
       '<tr><td colspan="7" style="padding:20px;text-align:center;">Unable to load associates.</td></tr>';
   }
   }
-  async function loadTraffic(){
+let trafficRecords = [];
+
+async function loadTraffic(){
   const body = document.getElementById('trafficTableBody');
 
   body.innerHTML =
@@ -3629,40 +3631,8 @@ async function submitWithdrawal(){
 
     if(error) throw error;
 
-    if(!data || !data.length){
-      body.innerHTML =
-        '<tr><td colspan="9" style="padding:20px;text-align:center;color:#667085;">No traffic records available.</td></tr>';
-      return;
-    }
-
-    body.innerHTML = '';
-
-    data.forEach((row,index) => {
-      const tr = document.createElement('tr');
-
-      const values = [
-        index + 1,
-        row.full_name || '—',
-        row.email || '—',
-        row.enrollment_date
-          ? new Date(row.enrollment_date).toLocaleString()
-          : '—',
-        row.mobile || '—',
-        row.package_name || '—',
-        row.sponsor_name || '—',
-        row.member_status || 'Active',
-        'Rs. ' + Number(row.amount || 0).toLocaleString()
-      ];
-
-      values.forEach(value => {
-        const td = document.createElement('td');
-        td.style.padding = '12px 8px';
-        td.textContent = value;
-        tr.appendChild(td);
-      });
-
-      body.appendChild(tr);
-    });
+    trafficRecords = data || [];
+    applyTrafficFilters();
 
   }catch(error){
     console.error('Traffic loading error:',error);
@@ -3670,7 +3640,90 @@ async function submitWithdrawal(){
     body.innerHTML =
       '<tr><td colspan="9" style="padding:20px;text-align:center;">Unable to load traffic records.</td></tr>';
   }
+}
+
+function applyTrafficFilters(){
+
+  const body = document.getElementById('trafficTableBody');
+
+  const dateRange =
+    document.getElementById('trafficDateRange').value;
+
+  const packageType =
+    document.getElementById('trafficPackageType').value;
+
+  const search =
+    document.getElementById('trafficSearch').value.toLowerCase().trim();
+
+  const now = new Date();
+
+  const filtered = trafficRecords.filter(row => {
+
+    const joinedDate = row.enrollment_date
+      ? new Date(row.enrollment_date)
+      : null;
+
+    const matchesDate =
+      !dateRange ||
+      dateRange === 'all' ||
+      (joinedDate &&
+       (now - joinedDate) <= Number(dateRange) * 86400000 &&
+       joinedDate <= now);
+
+    const rowPackage = (row.package_name || '')
+      .toLowerCase().replace(' plan','').trim();
+
+    const selectedPackage = packageType
+      .toLowerCase().replace(' plan','').trim();
+
+    const matchesPackage =
+      !packageType || rowPackage === selectedPackage;
+
+    const matchesSearch =
+      !search ||
+      (row.full_name || '').toLowerCase().includes(search) ||
+      (row.email || '').toLowerCase().includes(search) ||
+      (row.mobile || '').toLowerCase().includes(search);
+
+    return matchesDate && matchesPackage && matchesSearch;
+  });
+
+  if(!filtered.length){
+    body.innerHTML =
+      '<tr><td colspan="9" style="padding:20px;text-align:center;color:#667085;">No matching traffic records found.</td></tr>';
+    return;
   }
+
+  body.innerHTML = '';
+
+  filtered.forEach((row,index) => {
+
+    const tr = document.createElement('tr');
+
+    const values = [
+      index + 1,
+      row.full_name || '—',
+      row.email || '—',
+      row.enrollment_date
+        ? new Date(row.enrollment_date).toLocaleString()
+        : '—',
+      row.mobile || '—',
+      row.package_name || '—',
+      row.sponsor_name || '—',
+      row.member_status || 'Active',
+      'Rs. ' + Number(row.amount || 0).toLocaleString()
+    ];
+
+    values.forEach(value => {
+      const td = document.createElement('td');
+      td.style.padding = '12px 8px';
+      td.textContent = value;
+      tr.appendChild(td);
+    });
+
+    body.appendChild(tr);
+  });
+}
 async function loadPayoutHistory(){
   const body = document.getElementById('payoutHistoryBody');
   body.innerHTML = '';
