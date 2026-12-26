@@ -2667,8 +2667,7 @@ async function loadKYCStatus() {
 
 loadKYCStatus();
  async function loadAffiliateEarnings(userId){
-  const statusEl = document.getElementById('affiliateActivityStatus');
-  const listEl = document.getElementById('affiliateCommissionList');
+  const chartEl = document.getElementById('affiliatePerformanceChart');
 
   try{
     const {data:commissions,error} = await supabaseClient
@@ -2682,15 +2681,25 @@ loadKYCStatus();
 
     const rows = commissions || [];
     const now = new Date();
-    const todayStart = new Date(now.getFullYear(),now.getMonth(),now.getDate());
-    const weekStart = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
-    const monthStart = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
+
+    const todayStart = new Date(
+      now.getFullYear(),now.getMonth(),now.getDate()
+    );
+
+    const weekStart = new Date(
+      todayStart.getTime() - 6 * 24 * 60 * 60 * 1000
+    );
+
+    const monthStart = new Date(
+      now.getTime() - 30 * 24 * 60 * 60 * 1000
+    );
 
     const totals = rows.reduce((result,row)=>{
       const amount = Number(row.amount) || 0;
       const created = new Date(row.created_at);
 
       result.all += amount;
+
       if(created >= todayStart) result.today += amount;
       if(created >= weekStart) result.week += amount;
       if(created >= monthStart) result.month += amount;
@@ -2698,18 +2707,17 @@ loadKYCStatus();
       return result;
     },{today:0,week:0,month:0,all:0});
 
-        const formatAmount = value => Math.round(value).toString();
-
-    function animateEarningCounter(elementId, target){
+    function animateEarningCounter(elementId,target){
       const element = document.getElementById(elementId);
       const duration = 1500;
       const startTime = performance.now();
 
       function updateCounter(currentTime){
-        const progress = Math.min((currentTime - startTime) / duration, 1);
-        const currentValue = Math.round(target * progress);
+        const progress = Math.min(
+          (currentTime - startTime) / duration,1
+        );
 
-        element.textContent = currentValue.toString();
+        element.textContent = Math.round(target * progress).toString();
 
         if(progress < 1){
           requestAnimationFrame(updateCounter);
@@ -2719,35 +2727,106 @@ loadKYCStatus();
       requestAnimationFrame(updateCounter);
     }
 
-    animateEarningCounter('todayAffiliateEarning', totals.today);
-    animateEarningCounter('weekAffiliateEarning', totals.week);
-    animateEarningCounter('monthAffiliateEarning', totals.month);
-    animateEarningCounter('allAffiliateEarning', totals.all);
-    statusEl.textContent = rows.length + ' Commission' + (rows.length === 1 ? '' : 's');
+    animateEarningCounter('todayAffiliateEarning',totals.today);
+    animateEarningCounter('weekAffiliateEarning',totals.week);
+    animateEarningCounter('monthAffiliateEarning',totals.month);
+    animateEarningCounter('allAffiliateEarning',totals.all);
 
-    if(!rows.length){
-      listEl.innerHTML = '<div class="chart-icon">📊</div><strong>No approved commissions yet</strong><p>Your direct referral commissions will appear here after payment approval.</p>';
-      return;
+    const dailyTotals = [];
+
+    for(let i=0;i<7;i++){
+      const date = new Date(
+        weekStart.getTime() + i * 24 * 60 * 60 * 1000
+      );
+
+      const dayTotal = rows.reduce((sum,row)=>{
+        const created = new Date(row.created_at);
+
+        if(
+          created.getFullYear() === date.getFullYear() &&
+          created.getMonth() === date.getMonth() &&
+          created.getDate() === date.getDate()
+        ){
+          return sum + (Number(row.amount) || 0);
+        }
+
+        return sum;
+      },0);
+
+      dailyTotals.push({
+        day:date.toLocaleDateString('en-US',{weekday:'short'}),
+        amount:dayTotal
+      });
     }
 
-    listEl.className = '';
-    listEl.style.cssText = 'display:flex;flex-direction:column;gap:10px;margin-top:14px;';
+    const maxValue = Math.max(
+      ...dailyTotals.map(item=>item.amount),100
+    );
 
-    listEl.innerHTML = rows.slice(0,5).map(row=>{
-      const date = new Date(row.created_at).toLocaleDateString();
-      const amount = formatAmount(Number(row.amount) || 0);
+    const points = dailyTotals.map((item,index)=>{
+      const x = 50 + index * 100;
+      const y = 155 - (item.amount / maxValue) * 125;
 
-      return '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;border:1px solid #e5e7eb;border-radius:9px;background:#fff;">' +
-        '<div><strong style="display:block;color:#172033;">Direct Referral Commission</strong><small style="color:#667085;">' + date + ' · ' + row.status + '</small></div>' +
-        '<strong style="color:#1759e8;white-space:nowrap;">NPR ' + amount + '</strong></div>';
-    }).join('');
+      return {x,y,amount:item.amount,day:item.day};
+    });
+
+    const linePath = points.map((point,index)=>
+      (index === 0 ? 'M' : 'L') +
+      point.x + ' ' + point.y
+    ).join(' ');
+
+    const circles = points.map(point=>
+      '<circle cx="' + point.x +
+      '" cy="' + point.y +
+      '" r="5" fill="#ffc83d" stroke="#ffffff" stroke-width="2">' +
+      '<title>' + point.day + ': NPR ' +
+      Math.round(point.amount) + '</title></circle>'
+    ).join('');
+
+    const labels = points.map(point=>
+      '<text x="' + point.x +
+      '" y="195" text-anchor="middle" font-size="12" fill="#667085">' +
+      point.day + '</text>'
+    ).join('');
+
+    const values = points.map(point=>
+      '<text x="' + point.x +
+      '" y="' + Math.max(point.y - 12,15) +
+      '" text-anchor="middle" font-size="10" fill="#667085">' +
+      Math.round(point.amount) + '</text>'
+    ).join('');
+
+    chartEl.innerHTML =
+      '<svg viewBox="0 0 700 215" width="100%" ' +
+      'style="display:block;overflow:visible;" ' +
+      'preserveAspectRatio="xMidYMid meet">' +
+
+      '<line x1="40" y1="155" x2="660" y2="155" ' +
+      'stroke="#e5eaf2" stroke-width="1"/>' +
+
+      '<line x1="40" y1="90" x2="660" y2="90" ' +
+      'stroke="#e5eaf2" stroke-width="1" stroke-dasharray="4 5"/>' +
+
+      '<line x1="40" y1="30" x2="660" y2="30" ' +
+      'stroke="#e5eaf2" stroke-width="1" stroke-dasharray="4 5"/>' +
+
+      '<path d="' + linePath + '" fill="none" ' +
+      'stroke="#ffc83d" stroke-width="4" ' +
+      'stroke-linecap="round" stroke-linejoin="round"/>' +
+
+      circles + values + labels +
+
+      '</svg>';
 
   }catch(error){
-    console.error('Affiliate commission loading error:',error);
-    statusEl.textContent = 'Unable to load';
-    listEl.textContent = 'Error: ' + (error.message || String(error));
+    console.error('Affiliate earnings loading error:',error);
+
+    chartEl.innerHTML =
+      '<div class="chart-empty">' +
+      '<strong>Unable to load performance data</strong>' +
+      '<p>Please refresh and try again.</p></div>';
   }
- }                   
+ }
 async function loadMemberData(){
  const {data:{session},error:sessionError}=await supabaseClient.auth.getSession();
 
