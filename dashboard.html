@@ -2764,35 +2764,6 @@ loadKYCStatus();
     );
 
     const points = dailyTotals.map((item,index)=>{
-      const x = 50 + index * 100;
-      const y = 155 - (item.amount / maxValue) * 125;
-
-      return {x,y,amount:item.amount,day:item.day};
-    });
-
-    const linePath = points.map((point,index)=>
-      (index === 0 ? 'M' : 'L') +
-      point.x + ' ' + point.y
-    ).join(' ');
-
-    const circles = points.map(point=>
-      '<circle cx="' + point.x +
-      '" cy="' + point.y +
-      '" r="5" fill="#ffc83d" stroke="#ffffff" stroke-width="2">' +
-      '<title>' + point.day + ': NPR ' +
-      Math.round(point.amount) + '</title></circle>'
-    ).join('');
-
-    const labels = points.map(point=>
-      '<text x="' + point.x +
-      '" y="195" text-anchor="middle" font-size="12" fill="#667085">' +
-      point.day + '</text>'
-    ).join('');
-
-    const values = points.map(point=>
-      '<text x="' + point.x +
-      '" y="' + Math.max(point.y - 12,15) +
-      '" text-anchor="middle" font-size="10" fill="#667085">' +
 
 async function loadAffiliateEarnings(userId){
   const chartEl = document.getElementById('affiliatePerformanceChart');
