@@ -3724,6 +3724,9 @@ function applyTrafficFilters(){
     body.appendChild(tr);
   });
 }
+
+let payoutRecords = [];
+
 async function loadPayoutHistory(){
   const body = document.getElementById('payoutHistoryBody');
   body.innerHTML = '';
@@ -3731,7 +3734,7 @@ async function loadPayoutHistory(){
   try{
     const user = await getWithdrawalUser();
 
-        const { data, error } = await supabaseClient
+    const { data, error } = await supabaseClient
       .from('withdrawals')
       .select('amount,payout_method,created_at')
       .eq('user_id', user.id)
@@ -3740,37 +3743,90 @@ async function loadPayoutHistory(){
 
     if(error) throw error;
 
-    if(!data || !data.length){
-      body.innerHTML = '<tr><td colspan="6" style="padding:20px;text-align:center;color:#667085;">No payout records available.</td></tr>';
-      return;
-    }
-
-    data.forEach((row,index) => {
-      const tr = document.createElement('tr');
-      const paidDate = new Date(row.created_at).toLocaleString();
-
-      [
-        index + 1,
-        paidDate,
-        'Rs. ' + Number(row.amount).toLocaleString(),
-        row.payout_method || '-',
-        '-',
-        '-'
-      ].forEach(value => {
-        const td = document.createElement('td');
-        td.style.padding = '12px';
-        td.textContent = value;
-        tr.appendChild(td);
-      });
-
-      body.appendChild(tr);
-    });
+    payoutRecords = data || [];
+    applyPayoutFilters();
 
   }catch(error){
-    body.innerHTML = '<tr><td colspan="6" style="padding:20px;text-align:center;">Unable to load payout history.</td></tr>';
+    body.innerHTML =
+      '<tr><td colspan="6" style="padding:20px;text-align:center;">Unable to load payout history.</td></tr>';
     console.error('Payout history error:', error);
   }
 }
+
+function applyPayoutFilters(){
+
+  const body = document.getElementById('payoutHistoryBody');
+
+  const fromDate =
+    document.getElementById('payoutFromDate').value;
+
+  const toDate =
+    document.getElementById('payoutToDate').value;
+
+  const dateRange =
+    document.getElementById('payoutDateRange').value;
+
+  const now = new Date();
+
+  const filtered = payoutRecords.filter(row => {
+
+    const paidDate = new Date(row.created_at);
+
+    if(isNaN(paidDate.getTime())) return false;
+
+    if(fromDate){
+      const start = new Date(fromDate + 'T00:00:00');
+      if(paidDate < start) return false;
+    }
+
+    if(toDate){
+      const end = new Date(toDate + 'T23:59:59.999');
+      if(paidDate > end) return false;
+    }
+
+    if(dateRange && dateRange !== 'all'){
+      const days = Number(dateRange);
+      const start = new Date(now);
+      start.setDate(start.getDate() - days);
+
+      if(paidDate < start || paidDate > now) return false;
+    }
+
+    return true;
+  });
+
+  if(!filtered.length){
+    body.innerHTML =
+      '<tr><td colspan="6" style="padding:20px;text-align:center;color:#667085;">No matching payout records found.</td></tr>';
+    return;
+  }
+
+  body.innerHTML = '';
+
+  filtered.forEach((row,index) => {
+
+    const tr = document.createElement('tr');
+
+    const values = [
+      index + 1,
+      new Date(row.created_at).toLocaleString(),
+      'Rs. ' + Number(row.amount || 0).toLocaleString(),
+      row.payout_method || '-',
+      '-',
+      '-'
+    ];
+
+    values.forEach(value => {
+      const td = document.createElement('td');
+      td.style.padding = '12px';
+      td.textContent = value;
+      tr.appendChild(td);
+    });
+
+    body.appendChild(tr);
+  });
+}
+
 async function loadWithdrawalHistory(){
   const body = document.getElementById('withdrawalHistoryBody');
 
