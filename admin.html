@@ -790,6 +790,7 @@ async function loadWithdrawalRequests(){
         </summary>
 
         <div class="member-details">
+        <div class="withdrawal-info">
 <p><b>Member ID:</b> ${escapeHTML(profilesById[item.user_id]?.member_id || 'Not available')}</p>
           <p><b>Amount:</b> NPR ${escapeHTML(item.amount)}</p>
           <p><b>Payout Method:</b> ${escapeHTML(item.payout_method)}</p>
@@ -822,6 +823,7 @@ async function loadWithdrawalRequests(){
             </div>
           ` : ''}
           <p><b>Requested:</b> ${escapeHTML(item.created_at)}</p>
+          </div>
           ${
   status === 'pending'
   ? `
