@@ -2906,6 +2906,23 @@ const spotlightDots = document.getElementById('spotlight-dots');
 function showSpotlight(index){
  spotlightIndex = index;
  spotlightTitle.textContent = spotlightCourses[index][0];
+ spotlightImage.src = [
+ 'daraz-affiliate.webp',
+ 'meroshare.jpg',
+ 'youtube.jpg',
+ 'ai-tools.webp',
+ 'videoediting.jpg',
+ 'capcut.jpg',
+ 'canva.jpg',
+ 'affiliate-marketing.webp',
+ 'excell.jpg',
+ 'communication-skills.jpg',
+ 'live.class.jpg',
+ 'live.class.jpg',
+ 'personality-development.webp'
+][index];
+
+spotlightImage.alt = spotlightCourses[index][0];
  spotlightDesc.textContent = spotlightCourses[index][1];
  spotlightNumber.textContent =
   String(index + 1).padStart(2,'0') + ' / ' +
