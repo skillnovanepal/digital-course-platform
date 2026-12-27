@@ -2957,8 +2957,7 @@ async function loadAffiliateEarnings(userId){
       hoverText.setAttribute('x',boxX+12);
       hoverText.setAttribute('y',boxY+30);
       hoverText.textContent =
-        nearest.day+': Rs.
-        '+Math.round(nearest.amount);
+        nearest.day+': Rs. '+Math.round(nearest.amount);
 
       hoverText.setAttribute('visibility','visible');
     }
