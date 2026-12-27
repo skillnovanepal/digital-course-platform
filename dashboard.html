@@ -2860,14 +2860,14 @@ async function loadAffiliateEarnings(userId){
     const labels = points.map(point=>
       '<text x="'+point.x+
       '" y="265" text-anchor="middle" '+
-      'font-size="21" font-weight="600" fill="#344054">'+
+      'font-size="25" font-weight="600" fill="#344054">'+
       point.day.substring(0,3)+'</text>'
     ).join('');
 
     const values = points.map(point=>
       '<text x="'+point.x+
       '" y="'+Math.max(point.y-18,22)+
-      '" text-anchor="middle" font-size="21" font-weight="700" fill="#172033">'+
+      '" text-anchor="middle" font-size="25" font-weight="700" fill="#172033">'+
       Math.round(point.amount)+'</text>'
     ).join('');
 
