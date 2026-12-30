@@ -518,7 +518,7 @@ box-shadow:0 5px 0 #103a9b, 0 7px 14px #1759e840;
 .spotlight-shell{width:92%;max-width:900px;margin:0 auto}
 .spotlight-stage{
  position:relative;
- padding:20px 0;
+ padding:20px 0 0;
  background:transparent;
  color:#222;
  display:flex;
@@ -2140,8 +2140,6 @@ box-shadow:none;
      <div class="spotlight-number" id="spotlight-number">01 / 13</div>
      <img id="spotlight-image" src="daraz-affiliate.webp" alt="Daraz Affiliate" style="width:100%;max-width:420px;height:200px;object-fit:cover;border-radius:14px;margin:0 auto 16px;">
         <div class="spotlight-dots" id="spotlight-dots"></div>
-     <h3 class="spotlight-title" id="spotlight-title">Daraz Affiliate</h3>
-     <p class="spotlight-desc" id="spotlight-desc">Learn digital skills and discover new opportunities.</p>
     </div>
     <div class="spotlight-arrows">
  <button type="button" id="spotlight-prev" aria-label="Previous course">❮</button>
@@ -2948,13 +2946,9 @@ let spotlightIndex = 0;
 const spotlightTitle = document.getElementById('spotlight-title');
  const spotlightImage = document.getElementById('spotlight-image');
 const spotlightDesc = document.getElementById('spotlight-desc');
-const spotlightNumber = document.getElementById('spotlight-number');
-const spotlightDots = document.getElementById('spotlight-dots');
 
 function showSpotlight(index){
  spotlightIndex = index;
- spotlightTitle.style.display = index >= 11 ? 'none' : '';
-spotlightTitle.textContent = spotlightCourses[index][0];
  spotlightImage.src = [
  'daraz-affiliate.webp',
  'meroshare.jpg',
