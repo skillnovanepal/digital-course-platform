@@ -3002,16 +3002,29 @@ function resetSpotlightTimer(){
  },2000);
 }
 
-document.getElementById('spotlight-prev').addEventListener('click',()=>{
- showSpotlight((spotlightIndex - 1 + spotlightCourses.length) % spotlightCourses.length);
- resetSpotlightTimer();
-});
+let spotlightTouchStartX = 0;
+let spotlightTouchStartY = 0;
 
-document.getElementById('spotlight-next').addEventListener('click',()=>{
- showSpotlight((spotlightIndex + 1) % spotlightCourses.length);
- resetSpotlightTimer();
-});
+const spotlightStage = document.querySelector('.spotlight-stage');
 
+spotlightStage.addEventListener('touchstart', (e) => {
+ spotlightTouchStartX = e.changedTouches[0].clientX;
+ spotlightTouchStartY = e.changedTouches[0].clientY;
+}, { passive: true });
+
+spotlightStage.addEventListener('touchend', (e) => {
+ const deltaX = e.changedTouches[0].clientX - spotlightTouchStartX;
+ const deltaY = e.changedTouches[0].clientY - spotlightTouchStartY;
+
+ if (Math.abs(deltaX) > 50 && Math.abs(deltaX) > Math.abs(deltaY)) {
+  if (deltaX < 0) {
+   showSpotlight((spotlightIndex + 1) % spotlightCourses.length);
+  } else {
+   showSpotlight((spotlightIndex - 1 + spotlightCourses.length) % spotlightCourses.length);
+  }
+  resetSpotlightTimer();
+ }
+}, { passive: true });
 showSpotlight(0);
 resetSpotlightTimer();
 
