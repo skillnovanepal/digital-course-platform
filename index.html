@@ -2946,9 +2946,9 @@ const spotlightCourses = [
 ];
 
 let spotlightIndex = 0;
-const spotlightTitle = document.getElementById('spotlight-title');
- const spotlightImage = document.getElementById('spotlight-image');
-const spotlightDesc = document.getElementById('spotlight-desc');
+const spotlightImage = document.getElementById('spotlight-image');
+const spotlightNumber = document.getElementById('spotlight-number');
+const spotlightDots = document.getElementById('spotlight-dots');
 
 function showSpotlight(index){
  spotlightIndex = index;
@@ -2972,8 +2972,7 @@ function showSpotlight(index){
 ][index];
 
 spotlightImage.alt = spotlightCourses[index][0];
- spotlightDesc.style.display = index >= 11 ? 'none' : '';
-spotlightDesc.textContent = spotlightCourses[index][1];
+ 
  spotlightNumber.textContent =
   String(index + 1).padStart(2,'0') + ' / ' +
   String(spotlightCourses.length).padStart(2,'0');
