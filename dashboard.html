@@ -3252,7 +3252,12 @@ function renderCourseCards(){
  const grid=document.getElementById('courseCards');
  grid.innerHTML='';
 
- courseCatalog.forEach(course=>{
+ const planName = (memberSelectedPlan || 'Mini Plan').toLowerCase();
+const planLevel = planName.includes('master') ? 4 :
+ planName.includes('advance') ? 3 :
+ planName.includes('standard') ? 2 : 1;
+const courseLevels = {Short:1, Medium:2, Large:3, High:4};
+courseCatalog.filter(course=>courseLevels[course.plan] <= planLevel).forEach(course=>{
   const card=document.createElement('div');
   card.className='course-card-item';
 
