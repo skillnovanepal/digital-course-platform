@@ -3037,6 +3037,7 @@ if (referralCode) {
   document.getElementById('myReferralLink').value = referralUrl.href;
 }
   memberSelectedPlan = data.selected_plan || 'Mini Plan';
+  renderCourseCards();
  document.getElementById('memberPlan').textContent = data.selected_plan || 'Not assigned';
   await loadAffiliateEarnings(session.user.id);
 }
@@ -3237,11 +3238,11 @@ const courseCatalog = [
  {name:'Daraz Affiliate',plan:'Large',count:0,icon:'🛍️'},
  {name:'Live Classes & Support',plan:'Large',count:0,icon:'🎓'},
  {name:'MeroShare',plan:'High',count:0,icon:'📈'},
- {name:'YouTube Mastery',plan:'High',count:0,icon:'▶️'},
-   {name:'Ai Video Mastery',plan:'High',count:0,icon:'🎥'},
- {name:'Digital Marketing',plan:'High',count:0,icon:'📣'},
+ {name:'YouTube Mastery',plan:'Large',count:0,icon:'▶️'},
+   {name:'Ai Video Mastery',plan:'Large',count:0,icon:'🎥'},
+ {name:'Digital Marketing',plan:'Large',count:0,icon:'📣'},
  {name:'Ms Excell',plan:'High',count:0,icon:'📊'},
- {name:'Spoken English',plan:'High',count:0,icon:'🗣️'}
+ {name:'Spoken English',plan:'Large',count:0,icon:'🗣️'}
 ];
 let memberSelectedPlan = 'Mini Plan';
 let currentCourse = null;
