@@ -30,7 +30,7 @@ header{background:#fff;padding:16px 20px;display:flex;align-items:center;justify
   }
 }
 .menu-btn{font-size:25px;border:0;background:none;cursor:pointer}
-
+ 
 .header-actions{
  display:flex;
  align-items:center;
@@ -93,7 +93,7 @@ flex-shrink:0;
  background:#eaf0ff;
  color:#2457d6;
 }
-
+ 
 .layout{display:flex;min-height:calc(100vh - 60px)}
 .sidebar{width:245px;background:#fff;padding:18px;border-right:1px solid #e5e7eb}
 .sidebar button{display:block;width:100%;text-align:left;padding:13px;border:0;border-radius:8px;background:none;font-size:15px;margin-bottom:5px;cursor:pointer;color:#344054}
@@ -107,7 +107,8 @@ h2{margin-top:0}
 .income-card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:18px}
 .income-card p{color:#667085;font-size:13px;margin:0 0 12px}
 .income-card strong{font-size:22px}
-
+ 
+ 
 .income-chart-card{
  background:#fff;
  border:1px solid #e5e7eb;
@@ -145,7 +146,7 @@ h2{margin-top:0}
  font-size:14px;
  line-height:1.6;
 }
-
+ 
 .member-profile{
  display:flex;
  align-items:center;
@@ -199,7 +200,7 @@ h2{margin-top:0}
   grid-template-columns:1fr;
  }
 }
-
+ 
 .course-card{background:#fff;border:1px solid #e5e7eb;padding:18px;border-radius:12px;margin-bottom:12px}
 .
 .copy-btn{
@@ -457,12 +458,12 @@ h2{margin-top:0}
 }
 
 .course-play-btn{
-
+ 
  position:absolute;
  top:50%;
  left:50%;
  transform:translate(-50%,-50%);
-
+ 
  width:52px;
  height:52px;
  border:0;
@@ -506,7 +507,7 @@ h2{margin-top:0}
   font-size:13px;
  }
 }
-
+ 
 /* Affiliate Dashboard Final Design */
 
 /* Affiliate Dashboard - Final Design */
@@ -579,7 +580,6 @@ flex-shrink:0;
 
 .affiliate-member-card .copy-btn{
  width:26px;
-  
  height:26px;
  min-width:26px;
  padding:0;
@@ -1118,8 +1118,7 @@ margin-right:auto;
   background:#fff;
   font-size:14px;
   color:#172033;
-  box-sizing:border-box;
-}
+  }
 
 #link .kyc-submit-btn,
 #payouts .kyc-submit-btn,
@@ -1162,7 +1161,7 @@ margin-right:auto;
     grid-template-columns:1fr;
   }
 }
-
+  
 /* Mobile Hamburger Menu Design */
 @media (max-width:700px){
 
@@ -1171,6 +1170,8 @@ margin-right:auto;
   top:0;
   z-index:1002;
   }
+
+  
 
   .sidebar.open{
     display:block;
@@ -1206,10 +1207,11 @@ margin-right:auto;
     margin-bottom:0;
   }
 }
-
+ 
 /* Dark Blue Mobile Sidebar */
 @media (max-width:700px){
 
+  
   .sidebar.open{
     display:block;
     position:fixed;
@@ -1229,6 +1231,7 @@ margin-right:auto;
     box-shadow:4px 0 20px rgba(0,0,0,0.25);
     z-index:1001;
   }
+ 
 
   .sidebar button{
     display:flex;
@@ -1273,15 +1276,16 @@ margin-right:auto;
     background:#5279A8;
     border-radius:10px;
   }
-}
+ }
  
 </style>
 </head>
 <body>
 
+
 <header>
  <div class="brand">
-  <img src="logo.png" alt="Skill Nova Nepal" class="brand-logo">
+  <img src="logo.png" alt="Skill Rise Nepal" class="brand-logo">
  </div>
  <div class="header-actions">
   <div class="profile-menu">
@@ -1294,10 +1298,11 @@ margin-right:auto;
   <button class="menu-btn" onclick="toggleMenu()">☰</button>
  </div>
 </header>
+ 
 
 <div class="layout">
 <aside class="sidebar" id="sidebar">
-
+ 
 <button class="active" onclick="showPage('courses',this)"><span class="menu-icon">📚</span>My Courses</button>
 <button onclick="showPage('affiliate',this)"><span class="menu-icon">📊</span>Affiliate Dashboard</button>
 <button onclick="showPage('profile',this)"><span class="menu-icon">👤</span>Profile</button>
@@ -1314,14 +1319,14 @@ margin-right:auto;
 <button onclick="showPage('webinar',this)"><span class="menu-icon">🎥</span>Upcoming Webinar</button>
 <button onclick="showPage('training',this)"><span class="menu-icon">🎓</span>Training</button>
 <button onclick="showPage('certificate',this)"><span class="menu-icon">🏅</span>Certificate</button>
-
+ 
 </aside>
 
 <main>
 <section class="page active" id="courses">
  <h2>My Courses</h2>
  <p>Welcome to your learning area.</p>
-
+ 
 <div class="course-grid" id="courseCards"></div>
 <div class="course-player-card" id="coursePlayer" style="display:none;">
 
@@ -1373,7 +1378,7 @@ margin-right:auto;
       <button class="copy-btn" onclick="copyMemberId()" title="Copy ID" aria-label="Copy ID">
  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   <rect x="8" y="8" width="12" height="12" rx="2"/>
-  <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/>
+  <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>
  </svg>
       </button>
      </p>
@@ -1414,6 +1419,7 @@ margin-right:auto;
       <p>All Time Earning</p>
     </div>
   </div>
+  
 
  </div>
 
@@ -1433,6 +1439,8 @@ margin-right:auto;
  </div>
 
 </section>
+ 
+
 
 <section class="page" id="profile">
   <h2>User Profile</h2>
@@ -1526,12 +1534,12 @@ margin-right:auto;
     </button>
 
     <div class="profile-footer">
-      © 2026 Skill Nova Nepal<br>
+      © 2026 Skill Rise Nepal<br>
       All Rights Reserved
     </div>
   </div>
 </section>
-
+ 
 <section class="page" id="kyc">
   <h2 class="kyc-heading">User Profile</h2>
   <h3 class="kyc-subheading">KYC INFORMATION</h3>
@@ -1613,6 +1621,7 @@ margin-right:auto;
 
       <hr class="kyc-divider">
 
+      
 <div class="kyc-grid">
   <div class="kyc-field">
     <label>Type <span class="required-star">*</span></label>
@@ -1703,6 +1712,7 @@ function togglePaymentFields(){
 }
 togglePaymentFields();
 
+
 </script>
 
 <section class="page" id="bank">
@@ -1733,430 +1743,587 @@ togglePaymentFields();
     <div class="profile-field">
       <label>E-Sewa Payment Number</label>
       <input type="text" placeholder="E-Sewa Payment Number...">
+    </div>
 
-      pan_image_path: panPath,
-      payment_type: paymentType,
-      account_name: accountName,
-      account_number: accountNumber,
-      bank_holder_name: bankHolderName,
-      bank_name: bankName,
-      bank_account_number: bankAccountNumber,
-      bank_branch: bankBranch
-    };
+    <button type="button" class="bank-otp-btn"
+      onclick="alert('Email OTP feature will be connected in the next step.')">
+      Get OTP on email to make changes &nbsp; →
+    </button>
 
-    const { error: kycError } = await supabaseClient
-      .from('kyc_applications')
-      .insert(kycData);
+  </div>
+</section>
+ 
+<section class="page" id="plan"><h2>Plan</h2><div class="card">Your active plan details will appear here.</div></section>
 
-    if (kycError) throw kycError;
+<section class="page" id="link">
+  <h2 class="kyc-heading">Affiliate Links</h2>
+  <hr class="kyc-divider">
 
-    message.textContent = 'KYC submitted successfully!';
-    message.style.color = '#16a34a';
+  <div class="kyc-card">
+    <h3 class="kyc-subheading">My Referral Link</h3>
+    <div class="kyc-field">
+      <input type="text" id="myReferralLink"
+        placeholder="Your referral link will appear here" readonly>
+    </div>
+    <button type="button" class="kyc-submit-btn"
+      style="background:#2457d6;"
+      onclick="copyAffiliateValue('myReferralLink')">
+      Copy Referral Link
+    </button>
+  </div>
 
-  } catch (error) {
-    message.textContent = error.message || 'Something went wrong.';
-    message.style.color = '#dc2626';
+  <div class="kyc-card">
+    <h3 class="kyc-subheading">My Referral Code</h3>
+    <div class="kyc-field">
+      <input type="text" id="myReferralCode"
+        placeholder="Your SN referral code will appear here" readonly>
+    </div>
+    <button type="button" class="kyc-submit-btn"
+      style="background:#2457d6;"
+      onclick="copyAffiliateValue('myReferralCode')">
+      Copy Referral Code
+    </button>
+  </div>
 
-  } finally {
-    submitBtn.disabled = false;
-    submitBtn.textContent = 'Save Changes';
-  }
-});
+  <div class="kyc-card">
+    <h3 class="kyc-subheading">Generate Link for All Packages</h3>
 
+    <div class="kyc-field">
+      <label>Select Package</label>
+      <select id="affiliatePackage">
+        <option value="">Select Package</option>
+        <option value="Mini Plan">Mini Plan</option>
+<option value="Standard Plan">Standard Plan</option>
+<option value="Advance Plan">Advance Plan</option>
+<option value="Master Plan">Master Plan</option>
+      </select>
+    </div>
 
-async function loadKycStatus(){
-  const { data: sessionData } = await supabaseClient.auth.getSession();
-  const session = sessionData.session;
+    <button type="button" class="kyc-submit-btn"
+      onclick="generateAffiliateLink()">
+      Generate Link
+    </button>
 
-  if(!session) return;
+    <div class="kyc-field" style="margin-top:18px;">
+      <label>Generated Package Link</label>
+      <input type="text" id="generatedPackageLink"
+        placeholder="Your generated package link will appear here" readonly>
+    </div>
 
-  const { data, error } = await supabaseClient
-    .from('kyc_applications')
-    .select('status')
-    .eq('user_id', session.user.id)
-    .maybeSingle();
-
-  if(error){
-    console.error(error);
-    return;
-  }
-
-  if(data && data.status === 'approved'){
-    document.getElementById('kycForm').style.display = 'none';
-    document.getElementById('kycStatusBox').style.display = 'block';
-    document.getElementById('kycStatusText').textContent =
-      'KYC already verified. You cannot change your details.';
-  }
-}
-
-loadKycStatus();
-
-</script>
-
-<section class="page" id="plan">
-  <h2>My Plan</h2>
-  <div class="card">
-    <h3>Current Plan</h3>
-    <p id="currentPlanName">Loading...</p>
-    <p id="currentPlanPrice">Loading...</p>
+    <button type="button" class="kyc-submit-btn"
+      style="background:#2457d6;"
+      onclick="copyAffiliateValue('generatedPackageLink')">
+      Copy Link
+    </button>
   </div>
 </section>
 
 <script>
-async function loadCurrentPlan(){
-  const { data: sessionData } = await supabaseClient.auth.getSession();
-  const session = sessionData.session;
+function copyAffiliateValue(id){
+  const field = document.getElementById(id);
 
-  if(!session) return;
-
-  const { data, error } = await supabaseClient
-    .from('profiles')
-    .select('selected_plan')
-    .eq('id', session.user.id)
-    .maybeSingle();
-
-  if(error){
-    console.error(error);
+  if(!field || !field.value){
+    alert('Link or referral code is not available yet.');
     return;
   }
 
-  if(data){
-    document.getElementById('currentPlanName').textContent =
-      data.selected_plan || 'No Plan Selected';
-  }
+  navigator.clipboard.writeText(field.value)
+    .then(() => alert('Copied successfully!'))
+    .catch(() => alert('Unable to copy. Please try again.'));
 }
 
-loadCurrentPlan();
+function generateAffiliateLink(){
+  const selected = document.getElementById('affiliatePackage').value;
+  const referralCode = document.getElementById('myReferralCode').value.trim();
+
+  if(!selected){
+    alert('Please select a package first.');
+    return;
+  }
+
+  if(!referralCode){
+    alert('Your referral code is not available. Please refresh the dashboard.');
+    return;
+  }
+
+  const referralUrl = new URL('index.html', window.location.href);
+
+  referralUrl.searchParams.set('plan', selected);
+  referralUrl.searchParams.set('ref', referralCode);
+  referralUrl.hash = 'register';
+
+  document.getElementById('generatedPackageLink').value = referralUrl.href;
+}
 </script>
+ 
+
+<section class="page" id="payouts">
+  <h2 class="kyc-heading">Payouts</h2>
+  <hr class="kyc-divider">
+
+  <div class="kyc-card">
+    <div class="kyc-grid">
+
+      
+<div class="kyc-field">
+  <label>From - To (Date Range)</label>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+    <div>
+      <label style="font-size:12px;">Start Date</label>
+      <input type="date" id="payoutFromDate">
+    </div>
+
+    <div>
+      <label style="font-size:12px;">End Date</label>
+      <input type="date" id="payoutToDate">
+    </div>
+  </div>
+</div>
+      
+
+      <div class="kyc-field">
+        <label>Select Date Range</label>
+        <select id="payoutDateRange">
+          <option value="">Select Date Range</option>
+          <option value="7">Last 7 Days</option>
+          <option value="30">Last 30 Days</option>
+          <option value="90">Last 90 Days</option>
+          <option value="180">Last 6 Months</option>
+          <option value="365">Last 1 Year</option>
+        </select>
+      </div>
+
+    </div>
+
+    <button type="button" class="kyc-submit-btn"
+      onclick="alert('Payout date filtering will be connected with payout records in the next step.')">
+      Filter ↓
+    </button>
+  </div>
+
+  <div class="kyc-card">
+    <h3 class="kyc-subheading">Payout History</h3>
+
+    <div style="width:100%;overflow-x:auto;">
+      <table style="width:100%;min-width:750px;border-collapse:collapse;text-align:left;">
+        <thead>
+          <tr style="background:#f1f5f9;">
+            <th style="padding:12px;">S.N.</th>
+            <th style="padding:12px;">Date</th>
+            <th style="padding:12px;">Amount</th>
+            <th style="padding:12px;">Payment Mode</th>
+            <th style="padding:12px;">Payment Details</th>
+            <th style="padding:12px;">Remarks</th>
+          </tr>
+        </thead>
+        <tbody id="payoutHistoryBody">
+          <tr>
+            <td colspan="6" style="padding:20px;text-align:center;color:#667085;">
+              No payout records available.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+ 
+
+<section class="page" id="withdrawal">
+  <h2 class="kyc-heading">Withdrawal Request</h2>
+  <hr class="kyc-divider">
+
+  <div class="kyc-card">
+    <button type="button" class="kyc-submit-btn"
+      onclick="alert('Withdrawal request form will be connected in the next step.')">
+      Make Request ↓
+    </button>
+  </div>
+
+  <div class="kyc-card">
+    <h3 class="kyc-subheading">Withdrawal History</h3>
+
+    <div class="kyc-grid">
+
+      <div class="kyc-field">
+        <label>From</label>
+        <select id="withdrawalStatusFilter">
+          <option value="all">All</option>
+          <option value="pending">Pending</option>
+          <option value="success">Success</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+      </div>
+
+      <div class="kyc-field">
+        <label>Select Date Range</label>
+        <select id="withdrawalDateRange">
+          <option value="">Select Date Range</option>
+          <option value="7">Last 7 Days</option>
+          <option value="30">Last 30 Days</option>
+          <option value="90">Last 90 Days</option>
+          <option value="180">Last 6 Months</option>
+          <option value="365">Last 1 Year</option>
+        </select>
+      </div>
+
+    </div>
+
+    <button type="button" class="kyc-submit-btn"
+      onclick="alert('Withdrawal filters will be connected with records in the next step.')">
+      Filter ↓
+    </button>
+  </div>
+
+  <div class="kyc-card">
+    <div style="width:100%;overflow-x:auto;">
+      <table style="width:100%;min-width:550px;border-collapse:collapse;text-align:left;">
+        <thead>
+          <tr style="background:#e2e8f0;">
+            <th style="padding:13px;">S.N.</th>
+            <th style="padding:13px;">Amount</th>
+            <th style="padding:13px;">Status</th>
+            <th style="padding:13px;">Date</th>
+          </tr>
+        </thead>
+
+        <tbody id="withdrawalHistoryBody">
+          <tr style="background:#f1f5f9;">
+            <td colspan="4" style="padding:20px;text-align:center;color:#667085;">
+              No withdrawal requests available.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+ 
+
+<section class="page" id="affiliates">
+  <h2 class="kyc-heading">Associates</h2>
+  <hr style="border:0;border-top:1px solid #222;margin:12px 0 20px;">
+
+  <div class="kyc-card">
+    <div style="width:100%;overflow-x:auto;">
+      <table style="width:100%;min-width:1050px;border-collapse:collapse;text-align:left;">
+        <thead>
+          <tr style="background:#e2e8f0;">
+            <th style="padding:13px;">S.N.</th>
+            <th style="padding:13px;">Name</th>
+            <th style="padding:13px;">Email</th>
+            <th style="padding:13px;">Enrollment Date &amp; Time</th>
+            <th style="padding:13px;">Contact Number</th>
+            <th style="padding:13px;">Package Name</th>
+            <th style="padding:13px;">Amount</th>
+          </tr>
+        </thead>
+
+        <tbody id="affiliatesTableBody">
+          <tr>
+            <td colspan="7" style="padding:20px;text-align:center;color:#667085;">
+              No associates available.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+ 
+
+<section class="page" id="traffic">
+  <h2 class="kyc-heading">Traffic Overview</h2>
+  <hr class="kyc-divider">
+
+  <div class="kyc-card">
+
+    <div class="kyc-grid">
+
+      
+<div class="kyc-field">
+  <label>Date Range</label>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+    <div>
+      <label style="font-size:12px;">Start Date</label>
+      <input type="date" id="trafficStartDate">
+    </div>
+
+    <div>
+      <label style="font-size:12px;">End Date</label>
+      <input type="date" id="trafficEndDate">
+    </div>
+  </div>
+</div>
+
+<div class="kyc-field">
+  <label>Package Type</label>
+  <select id="trafficPackageType">
+    <option value="">All Packages</option>
+    <option value="Mini Plan">Mini Plan</option>
+    <option value="Standard Plan">Standard Plan</option>
+    <option value="Advance Plan">Advance Plan</option>
+    <option value="Master Plan">Master Plan</option>
+  </select>
+</div>
+      
+
+      <div class="kyc-field" style="grid-column:1/-1;">
+        <label>Search</label>
+        <input type="search" id="trafficSearch"
+          placeholder="Enter Name, Phone or Email">
+      </div>
+
+    </div>
+
+    <button type="button" class="kyc-submit-btn"
+      onclick="alert('Traffic filters will be connected with affiliate records in the next step.')">
+      Filter ↓
+    </button>
+
+  </div>
+
+  <div class="kyc-card">
+    <div style="width:100%;overflow-x:auto;">
+      <table style="width:100%;min-width:1250px;border-collapse:collapse;text-align:left;">
+        <thead>
+          <tr style="background:#e2e8f0;">
+            <th style="padding:13px;">S.N.</th>
+            <th style="padding:13px;">Name</th>
+            <th style="padding:13px;">Email</th>
+            <th style="padding:13px;">Enrollment Date</th>
+            <th style="padding:13px;">Contact Number</th>
+            <th style="padding:13px;">Package Name</th>
+            <th style="padding:13px;">Sponsor</th>
+            <th style="padding:13px;">Level</th>
+            <th style="padding:13px;">Amount (Commission)</th>
+          </tr>
+        </thead>
+
+        <tbody id="trafficTableBody">
+          <tr>
+            <td colspan="9" style="padding:20px;text-align:center;color:#667085;">
+              No traffic records available.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+ 
+
+
+<section class="page" id="marketing">
+  <h2>Marketing Material</h2>
+  <div class="card">Marketing resources will appear here.</div>
+</section>
+
+<section class="page" id="social">
+  <h2 class="kyc-heading">Social Media Handles</h2>
+  <hr class="kyc-divider">
+
+  
+<div class="kyc-card" style="max-width:420px;margin:0 auto;">
+  <div style="display:flex;flex-direction:column;align-items:center;gap:30px;padding:25px 0;">
+
+    <!-- YouTube -->
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+      <svg width="64" height="64" viewBox="0 0 32 32" aria-label="YouTube">
+        <rect x="2" y="6" width="28" height="20" rx="6" fill="#FF0033"/>
+        <path d="M13 11 L22 16 L13 21 Z" fill="white"/>
+      </svg>
+      <strong>YouTube</strong>
+    </div>
+
+    <!-- Instagram -->
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+      <svg width="64" height="64" viewBox="0 0 32 32" aria-label="Instagram">
+        <defs>
+          <linearGradient id="instaGradient" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0%" stop-color="#FFB000"/>
+            <stop offset="50%" stop-color="#E1306C"/>
+            <stop offset="100%" stop-color="#833AB4"/>
+          </linearGradient>
+        </defs>
+        <rect x="3" y="3" width="26" height="26" rx="8" fill="none" stroke="url(#instaGradient)" stroke-width="3"/>
+        <circle cx="16" cy="16" r="6" fill="none" stroke="#D62976" stroke-width="2.5"/>
+        <circle cx="23.5" cy="8.8" r="1.8" fill="#833AB4"/>
+      </svg>
+      <strong>Instagram</strong>
+    </div>
+
+    <!-- TikTok -->
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+      <svg width="64" height="64" viewBox="0 0 32 32" aria-label="TikTok">
+        <path d="M18 4 V20.5 A6.5 6.5 0 1 1 13 14.2 V19 A2.5 2.5 0 1 0 14 21 V4 Z" fill="#25F4EE" transform="translate(-1 1)"/>
+        <path d="M19 4 V20.5 A6.5 6.5 0 1 1 14 14.2 V19 A2.5 2.5 0 1 0 15 21 V4 Z" fill="#FE2C55" transform="translate(1 0)"/>
+        <path d="M18 4 V20.5 A6.5 6.5 0 1 1 13 14.2 V19 A2.5 2.5 0 1 0 14 21 V4 Z" fill="#111111"/>
+        <path d="M18 4 H21 C21.3 7 23 9 26 10 V13 C22 12.5 19 10 18 7 Z" fill="#111111"/>
+      </svg>
+      <strong>TikTok</strong>
+    </div>
+
+    <!-- Facebook -->
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+      <svg width="64" height="64" viewBox="0 0 32 32" aria-label="Facebook">
+        <circle cx="16" cy="16" r="15" fill="#1877F2"/>
+        <path d="M18.5 28 V18 H22 L22.5 14 H18.5 V11.5 C18.5 10.3 19 9.5 20.5 9.5 H22.5 V6 C21.5 5.8 20.5 5.7 19.5 5.7 C16 5.7 14 7.8 14 11.2 V14 H11 V18 H14 V28 Z" fill="white"/>
+      </svg>
+      <strong>Facebook</strong>
+    </div>
+
+  </div>
+</div>
+              
+</section>
+  
+  
+<section class="page" id="webinar"><h2>Upcoming Webinar</h2><div class="card">Upcoming webinar details will appear here.</div></section>
+<section class="page" id="training">
+  <h2>Training</h2>
+  <div class="card">Your training materials will appear here.</div>
+</section>
+
+<section class="page" id="certificate">
+  <h2>Certificate</h2>
+  <div class="card">Your certificates will appear here.</div>
+</section>
+</main>
+</div>
 
 <script>
-function toggleMenu(){
-  document.getElementById('sidebar').classList.toggle('open');
-}
 
-function toggleProfileMenu(){
-  document.getElementById('profileDropdown').classList.toggle('show');
-}
 
-function showPage(pageId, button){
-  document.querySelectorAll('.page').forEach(page => {
-    page.classList.remove('active');
-  });
+const SUPABASE_URL='https://gnkmzvzabgsiubgbaral.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_tOembmrxDNsr1fKbIydOaw_5_tcq1Y0';
+  
 
-  document.querySelectorAll('.sidebar button').forEach(btn => {
-    btn.classList.remove('active');
-  });
+const supabaseClient=window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_PUBLISHABLE_KEY
+);
+  async function uploadKycFile(file, userId, fieldName) {
+  if (!file) return null;
 
-  document.getElementById(pageId).classList.add('active');
-
-  if(button){
-    button.classList.add('active');
+  if (!file.type.startsWith('image/')) {
+    throw new Error('Please upload an image file.');
   }
 
-  document.getElementById('sidebar').classList.remove('open');
-}
-
-function logout(){
-  supabaseClient.auth.signOut().then(() => {
-    window.location.href = 'index.html';
-  });
-}
-
-function changePassword(){
-  window.location.href = 'change-password.html';
-}
-
-function copyMemberId(){
-  const memberId = document.getElementById('memberId').textContent;
-  navigator.clipboard.writeText(memberId);
-  alert('Member ID copied!');
-}
-</script>
-
-<script>
-async function loadProfile(){
-  const { data: sessionData } = await supabaseClient.auth.getSession();
-  const session = sessionData.session;
-
-  if(!session) return;
-
-  const { data, error } = await supabaseClient
-    .from('profiles')
-    .select('*')
-    .eq('id', session.user.id)
-    .maybeSingle();
-
-  if(error){
-    console.error(error);
-    return;
+  if (file.size > 5 * 1024 * 1024) {
+    throw new Error('Each image must be smaller than 5 MB.');
   }
 
-  if(!data) return;
+  const extension = file.name.split('.').pop().toLowerCase();
+  const filePath = `${userId}/${Date.now()}_${fieldName}.${extension}`;
 
-  document.getElementById('profileFullName').value = data.full_name || '';
-  document.getElementById('profileEmail').value = session.user.email || '';
-  document.getElementById('profilePhone').value = data.phone || '';
-  document.getElementById('profileGender').value = data.gender || '';
-  document.getElementById('profileDob').value = data.date_of_birth || '';
-  document.getElementById('profileAddress').value = data.address || '';
-  document.getElementById('profileCity').value = data.city || '';
-  document.getElementById('profileZip').value = data.zip_code || '';
+  const { data, error } = await supabaseClient.storage
+    .from('kyc-document')
+    .upload(filePath, file);
 
-  document.getElementById('sponsorName').value = data.sponsor_name || 'Not Available';
-  document.getElementById('sponsorEmail').value = data.sponsor_email || 'Not Available';
-  document.getElementById('sponsorPhone').value = data.sponsor_phone || 'Not Available';
-
-  document.getElementById('memberName').textContent = data.full_name || 'Member';
-  document.getElementById('memberId').textContent = data.member_id || 'Not Available';
-  document.getElementById('memberPlan').textContent = data.selected_plan || 'No Plan';
-}
-
-loadProfile();
-
-document.getElementById('saveProfileBtn').addEventListener('click', async function(){
-
-  const { data: sessionData } = await supabaseClient.auth.getSession();
-  const session = sessionData.session;
-
-  if(!session){
-    alert('Please login first.');
-    return;
+  if (error) throw error;
+    return data.path;
   }
 
-  const updates = {
-    full_name: document.getElementById('profileFullName').value.trim(),
-    phone: document.getElementById('profilePhone').value.trim(),
-    gender: document.getElementById('profileGender').value,
-    date_of_birth: document.getElementById('profileDob').value || null,
-    address: document.getElementById('profileAddress').value.trim(),
-    city: document.getElementById('profileCity').value.trim(),
-    zip_code: document.getElementById('profileZip').value.trim()
-  };
+document.getElementById('kycForm').addEventListener('submit', async function(event) {
+  event.preventDefault();
 
-  const { error } = await supabaseClient
-    .from('profiles')
-    .update(updates)
-    .eq('id', session.user.id);
+  const message = document.getElementById('kycMessage');
+  const submitBtn = document.getElementById('kycSubmitBtn');
 
-  if(error){
-    alert(error.message);
-    return;
-  }
+  try {
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Submitting...';
+    message.textContent = 'Please wait...';
 
-  alert('Profile updated successfully!');
-});
-</script>
+    const { data: sessionData, error: sessionError } =
+      await supabaseClient.auth.getSession();
 
-<script>
-async function loadAffiliateData(){
-  const { data: sessionData } = await supabaseClient.auth.getSession();
-  const session = sessionData.session;
+    if (sessionError) throw sessionError;
 
-  if(!session) return;
+    const session = sessionData.session;
 
-  const { data, error } = await supabaseClient
-    .from('profiles')
-    .select('member_id, referral_code, selected_plan, full_name')
-    .eq('id', session.user.id)
-    .maybeSingle();
+    if (!session) {
+      throw new Error('Please login first.');
+    }
 
-  if(error){
-    console.error(error);
-    return;
-  }
+    const userId = session.user.id;
 
-  if(!data) return;
+    const paymentType =
+      document.getElementById('paymentType').value;
 
-  document.getElementById('memberId').textContent = data.member_id || '';
-  document.getElementById('memberName').textContent = data.full_name || '';
-  document.getElementById('memberPlan').textContent = data.selected_plan || '';
+    const isBank = paymentType.toLowerCase() === 'bank';
 
-  document.getElementById('myReferralCode').value = data.referral_code || '';
+    const accountName = isBank
+      ? null
+      : document.getElementById('kycWalletAccountName').value.trim();
 
-  const referralLink = new URL('index.html', window.location.href);
-  referralLink.searchParams.set('ref', data.referral_code || '');
-  referralLink.hash = 'register';
+    const accountNumber = isBank
+      ? null
+      : document.getElementById('kycWalletAccountNumber').value.trim();
 
-  document.getElementById('myReferralLink').value = referralLink.href;
-}
+    const bankHolderName = isBank
+      ? document.getElementById('kycBankHolderName').value.trim()
+      : null;
 
-loadAffiliateData();
-</script>
+    const bankName = isBank
+      ? document.getElementById('kycBankName').value.trim()
+      : null;
 
-<script>
-async function loadPayoutHistory(){
-  const { data: sessionData } = await supabaseClient.auth.getSession();
-  const session = sessionData.session;
+    const bankAccountNumber = isBank
+      ? document.getElementById('kycBankAccountNumber').value.trim()
+      : null;
 
-  if(!session) return;
+    const bankBranch = isBank
+      ? document.getElementById('kycBranchName').value.trim()
+      : null;
 
-  const { data, error } = await supabaseClient
-    .from('commissions')
-    .select('*')
-    .eq('referrer_user_id', session.user.id)
-    .order('created_at', { ascending:false });
+    if (isBank) {
+      if (!bankHolderName || !bankName || !bankAccountNumber || !bankBranch) {
+        throw new Error('Please fill all bank details.');
+      }
+    } else {
+      if (!accountName || !accountNumber) {
+        throw new Error('Please fill wallet account details.');
+      }
+    }
 
-  if(error){
-    console.error(error);
-    return;
-  }
+    const qrPath = await uploadKycFile(
+      document.getElementById('kycQrFile').files[0],
+      userId,
+      'qr_code'
+    );
 
-  const tbody = document.getElementById('payoutHistoryBody');
+    const frontPath = await uploadKycFile(
+      document.getElementById('kycCitizenshipFront').files[0],
+      userId,
+      'citizenship_front'
+    );
 
-  if(!data || data.length === 0) return;
+    const backPath = await uploadKycFile(
+      document.getElementById('kycCitizenshipBack').files[0],
+      userId,
+      'citizenship_back'
+    );
 
-  tbody.innerHTML = '';
+    const panPath = await uploadKycFile(
+      document.getElementById('kycPanImage').files[0],
+      userId,
+      'pan_card'
+    );
 
-  data.forEach((item, index) => {
-    const row = document.createElement('tr');
-
-    row.innerHTML = `
-      <td style="padding:12px;">${index + 1}</td>
-      <td style="padding:12px;">${new Date(item.created_at).toLocaleDateString()}</td>
-      <td style="padding:12px;">RS ${item.amount}</td>
-      <td style="padding:12px;">-</td>
-      <td style="padding:12px;">-</td>
-      <td style="padding:12px;">-</td>
-    `;
-
-    tbody.appendChild(row);
-  });
-}
-
-loadPayoutHistory();
-</script>
-
-<script>
-async function loadWithdrawalHistory(){
-  const { data: sessionData } = await supabaseClient.auth.getSession();
-  const session = sessionData.session;
-
-  if(!session) return;
-
-  const { data, error } = await supabaseClient
-    .from('withdrawal_requests')
-    .select('*')
-    .eq('user_id', session.user.id)
-    .order('created_at', { ascending:false });
-
-  if(error){
-    console.error(error);
-    return;
-  }
-
-  const tbody = document.getElementById('withdrawalHistoryBody');
-
-  if(!data || data.length === 0) return;
-
-  tbody.innerHTML = '';
-
-  data.forEach((item, index) => {
-    const row = document.createElement('tr');
-
-    row.innerHTML = `
-      <td style="padding:12px;">${index + 1}</td>
-      <td style="padding:12px;">RS ${item.amount}</td>
-      <td style="padding:12px;">${item.status}</td>
-      <td style="padding:12px;">${new Date(item.created_at).toLocaleDateString()}</td>
-    `;
-
-    tbody.appendChild(row);
-  });
-}
-
-loadWithdrawalHistory();
-</script>
-
-<script>
-async function loadAffiliateMembers(){
-  const { data: sessionData } = await supabaseClient.auth.getSession();
-  const session = sessionData.session;
-
-  if(!session) return;
-
-  const { data, error } = await supabaseClient
-    .from('profiles')
-    .select('full_name, email, phone, selected_plan, created_at')
-    .eq('referred_by', session.user.id)
-    .order('created_at', { ascending:false });
-
-  if(error){
-    console.error(error);
-    return;
-  }
-
-  const tbody = document.getElementById('affiliatesTableBody');
-
-  if(!data || data.length === 0) return;
-
-  tbody.innerHTML = '';
-
-  data.forEach((item, index) => {
-    const row = document.createElement('tr');
-
-    row.innerHTML = `
-      <td style="padding:12px;">${index + 1}</td>
-      <td style="padding:12px;">${item.full_name || '-'}</td>
-      <td style="padding:12px;">${item.email || '-'}</td>
-      <td style="padding:12px;">${new Date(item.created_at).toLocaleString()}</td>
-      <td style="padding:12px;">${item.phone || '-'}</td>
-      <td style="padding:12px;">${item.selected_plan || '-'}</td>
-      <td style="padding:12px;">-</td>
-    `;
-
-    tbody.appendChild(row);
-  });
-}
-
-loadAffiliateMembers();
-</script>
-
-<script>
-async function loadTrafficData(){
-  const { data: sessionData } = await supabaseClient.auth.getSession();
-  const session = sessionData.session;
-
-  if(!session) return;
-
-  const { data, error } = await supabaseClient
-    .from('profiles')
-    .select('full_name, email, phone, selected_plan, created_at, referred_by')
-    .eq('referred_by', session.user.id)
-    .order('created_at', { ascending:false });
-
-  if(error){
-    console.error(error);
-    return;
-  }
-
-  const tbody = document.getElementById('trafficTableBody');
-
-  if(!data || data.length === 0) return;
-
-  tbody.innerHTML = '';
-
-  data.forEach((item, index) => {
-    const row = document.createElement('tr');
-
-    row.innerHTML = `
-      <td style="padding:12px;">${index + 1}</td>
-      <td style="padding:12px;">${item.full_name || '-'}</td>
-      <td style="padding:12px;">${item.email || '-'}</td>
-      <td style="padding:12px;">${new Date(item.created_at).toLocaleDateString()}</td>
-      <td style="padding:12px;">${item.phone || '-'}</td>
-      <td style="padding:12px;">${item.selected_plan || '-'}</td>
-      <td style="padding:12px;">-</td>
-      <td style="padding:12px;">1</td>
-      <td style="padding:12px;">-</td>
-    `;
-
-    tbody.appendChild(row);
-  });
-}
-
-loadTrafficData();
-</script>
-
+    const kycData = {
+      user_id: userId,
+      full_name: document.getElementById('kycFullName').value.trim(),
+      father_name: document.getElementById('kycFatherName').value.trim(),
+      grandfather_name: document.getElementById('kycGrandfatherName').value.trim(),
+      whatsapp_number: document.getElementById('kycWhatsapp').value.trim(),
+      pan_number: document.getElementById('kycPanNumber').value.trim() || null,
+      qr_code_path: qrPath,
+      citizenship_front_path: frontPath,
+      citizenship_back_path: backPath,
       pan_card_path: panPath,
       payment_type: paymentType,
       account_name: accountName,
@@ -2273,40 +2440,39 @@ async function loadMemberData(){
  const {data:{session},error:sessionError}=await supabaseClient.auth.getSession();
 
  if(sessionError || !session){
-  window.location.href='index.html';
-  return;
+  window.location.href='index.html';
+  return;
  }
 
  const {data,error}=await supabaseClient
-  .from('profiles')
-  .select('full_name,member_id,selected_plan')
-  .eq('id',session.user.id)
-  .single();
+  .from('profiles')
+  .select('full_name,member_id,selected_plan')
+  .eq('id',session.user.id)
+  .single();
 
  if(error){
-  console.error('Profile loading error:',error);
-  document.getElementById('memberName').textContent='Unable to load';
-  document.getElementById('memberId').textContent='Unable to load';
-  return;
+  console.error('Profile loading error:',error);
+  document.getElementById('memberName').textContent='Unable to load';
+  document.getElementById('memberId').textContent='Unable to load';
+  return;
  }
 
  document.getElementById('memberName').textContent=data.full_name || 'Member';
  document.getElementById('memberId').textContent=data.member_id || 'Not assigned';
- const referralCode = data.member_id || '';
+  const referralCode = data.member_id || '';
 
- document.getElementById('myReferralCode').value = referralCode;
+document.getElementById('myReferralCode').value = referralCode;
 
- if (referralCode) {
+if (referralCode) {
   const referralUrl = new URL('index.html', window.location.href);
   referralUrl.searchParams.set('ref', referralCode);
   referralUrl.hash = 'register';
 
   document.getElementById('myReferralLink').value = referralUrl.href;
- }
-
+}
  document.getElementById('memberPlan').textContent = data.selected_plan || 'Not assigned';
 }
-
+ 
 
 // USER PROFILE: LOAD AND SAVE
 
@@ -2364,7 +2530,7 @@ async function setupUserProfile(){
       }
     }
   }else{
-    document.getElementById('sponsorName').value = 'Skill Nova Nepal';
+    document.getElementById('sponsorName').value = 'Skill Rise Nepal';
     document.getElementById('sponsorEmail').value = '—';
     document.getElementById('sponsorPhone').value = '—';
   }
@@ -2381,9 +2547,8 @@ async function setupUserProfile(){
 
       document.querySelector('.member-avatar').innerHTML =
         `<img src="${photo.signedUrl}" alt="Member photo">`;
-
-      document.querySelector('.profile-trigger').innerHTML =
-        `<img src="${photo.signedUrl}" alt="Profile photo">`;
+     document.querySelector('.profile-trigger').innerHTML =
+  `<img src="${photo.signedUrl}" alt="Profile photo">`;
     }
   }
 }
@@ -2506,19 +2671,17 @@ function renderCourseCards(){
   card.className='course-card-item';
 
   const thumbnail=document.createElement('div');
-  thumbnail.className='course-thumbnail';
-
-  if(course.name==='Communication Skills'){
-   thumbnail.style.backgroundImage="url('communication-skills.jpg')";
-  }
-
+thumbnail.className='course-thumbnail';
+if(course.name==='Communication Skills'){
+ thumbnail.style.backgroundImage="url('communication-skills.jpg')";
+}
   const play=document.createElement('button');
   play.className='course-play-btn';
   play.textContent='▶';
   play.onclick=(event)=>{
-   event.stopPropagation();
-   openCourse(course);
-  };
+ event.stopPropagation();
+ openCourse(course);
+};
 
   thumbnail.appendChild(play);
 
@@ -2623,7 +2786,6 @@ function backToCourses(){
  document.getElementById('coursePlayer').style.display='none';
  document.getElementById('courseCards').style.display='grid';
 }
-
 function openCourseFullscreen(){
  const player=document.getElementById('coursePlayer');
 
@@ -2649,24 +2811,24 @@ function showPage(page,button){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
  target.classList.add('active');
   
- document.querySelectorAll('.sidebar button').forEach(b=>b.classList.remove('active'));
+document.querySelectorAll('.sidebar button').forEach(b=>b.classList.remove('active'));
 
- if(button){
+if(button){
   button.classList.add('active');
- }else{
+}else{
   const activeButton=[...document.querySelectorAll('.sidebar button')]
     .find(b=>b.getAttribute('onclick')?.includes("'"+page+"'"));
   if(activeButton) activeButton.classList.add('active');
- }
+}
 
- sessionStorage.setItem('dashboardPage',page);
+sessionStorage.setItem('dashboardPage',page);
 
- if(window.innerWidth<=700){
+if(window.innerWidth<=700){
   document.getElementById('sidebar').classList.remove('open');
   document.body.classList.remove('menu-open');
- }
+}
 
- requestAnimationFrame(() => {
+requestAnimationFrame(() => {
   const pagesToScroll = [
     'bank','plan','link','payouts','withdrawal',
     'affiliates','traffic','marketing','social',
@@ -2686,7 +2848,7 @@ function showPage(page,button){
       });
     }
   }
- });
+});
   
 }
 
@@ -2694,14 +2856,13 @@ const savedPage=sessionStorage.getItem('dashboardPage');
 if(savedPage && document.getElementById(savedPage)?.classList.contains('page')){
  showPage(savedPage,null);
 }
-
 function copyMemberId(){
  const id=document.getElementById('memberId').textContent;
  if(id && id!=='Loading...'){
-  navigator.clipboard.writeText(id);
-  alert('Member ID copied');
+  navigator.clipboard.writeText(id);
+  alert('Member ID copied');
  }else{
-  alert('Member ID is not loaded yet.');
+  alert('Member ID is not loaded yet.');
  }
 }
  
@@ -2736,8 +2897,8 @@ async function logout(){
  const {error}=await supabaseClient.auth.signOut();
 
  if(error){
-  alert('Logout failed. Please try again.');
-  return;
+  alert('Logout failed. Please try again.');
+  return;
  }
 
  window.location.href='index.html';
