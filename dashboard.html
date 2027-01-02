@@ -4,9 +4,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Skill Rise Nepal - Dashboard</title>
+<title>Skill Nova Nepal - Dashboard</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
+  html,body{
+  width:100%;
+  max-width:100%;
+  overflow-x:clip;
+  }
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#172033}
 header{background:#fff;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e5e7eb}
@@ -103,7 +108,12 @@ main{flex:1;padding:25px;min-width:0}
 .page.active{display:block}
 h2{margin-top:0}
 .card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:18px;margin-bottom:18px}
-.profile-grid,.income-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.profile-grid,.income-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:14px;
+ width:100%;
+}
 .income-card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:18px}
 .income-card p{color:#667085;font-size:13px;margin:0 0 12px}
 .income-card strong{font-size:22px}
@@ -113,14 +123,56 @@ h2{margin-top:0}
  background:#fff;
  border:1px solid #e5e7eb;
  border-radius:12px;
- padding:18px;
+ padding:10px 18px 18px;
  margin-top:18px;
+ width:95%;
+ margin-left:auto;
+ margin-right:auto;
 }
 
-.income-chart-card h3{
- margin:0 0 8px;
- font-size:18px;
+
+.income-chart-card .performance-heading-row {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ flex-wrap: nowrap;
+ gap: 8px;
+ width: 100%;
 }
+
+.income-chart-card .performance-heading-row h3 {
+ font-size: 24px !important;
+ line-height: 1.2;
+ margin: 0;
+ white-space: nowrap;
+ min-width: 0;
+}
+
+.income-chart-card .performance-period {
+ font-size: 12px;
+ background: #eaf0ff;
+ color: #2457d6;
+ padding: 6px 11px;
+ border-radius: 20px;
+ white-space: nowrap;
+ flex-shrink: 0;
+ margin-left: auto;
+}
+
+@media (max-width: 500px) {
+ .income-chart-card {
+  padding: 12px;
+ }
+
+ .income-chart-card .performance-heading-row h3 {
+  font-size: 20px !important;
+ }
+
+ .income-chart-card .performance-period {
+  font-size: 10px !important;
+ }
+}
+
 
 .chart-empty{
  min-height:180px;
@@ -202,7 +254,6 @@ h2{margin-top:0}
 }
  
 .course-card{background:#fff;border:1px solid #e5e7eb;padding:18px;border-radius:12px;margin-bottom:12px}
-.
 .copy-btn{
  width:32px;
  height:32px;
@@ -814,7 +865,7 @@ margin-right:auto;
 }
 
 #profile .profile-field textarea{
-  resize:vertical;
+  resize:none;
 }
 
 #profile .required-star{
@@ -859,66 +910,73 @@ margin-right:auto;
 }
 
 /* Bank Details - Profile Style */
+
+/* Bank Details - Match User Profile */
 #bank .profile-card{
   background:#fff;
   border:1px solid #e5e7eb;
-  border-radius:16px;
-  padding:24px;
-  margin:18px 0;
+  border-radius:12px;
+  padding:18px;
+  margin:0 0 18px;
 }
 
 #bank .profile-section-title{
-  font-size:20px;
+  font-size:17px;
   font-weight:700;
   color:#2457d6;
-  margin:0 0 25px;
+  margin:0 0 16px;
 }
 
 #bank .profile-field{
-  margin-bottom:24px;
+  margin-bottom:15px;
 }
 
 #bank .profile-field label{
   display:block;
-  font-size:16px;
+  font-size:13px;
   font-weight:600;
   color:#344054;
-  margin-bottom:10px;
+  margin-bottom:7px;
 }
 
 #bank .profile-field input{
   width:100%;
-  min-height:55px;
-  padding:12px 15px;
+  min-height:43px;
+  padding:10px 12px;
   border:1px solid #d0d5dd;
-  border-radius:0;
-  background:#f2f4f7;
-  color:#667085;
-  font-size:16px;
+  border-radius:7px;
+  background:#fff;
+  color:#344054;
+  font-size:14px;
   box-sizing:border-box;
 }
+  
 
 #bank .bank-otp-btn{
   width:100%;
   padding:18px;
-  background:#e83e50;
+  background:linear-gradient(145deg,#8fc5ff,#3d83f5 48%,#1759e8);
   color:white;
   border:0;
   border-radius:12px;
+  box-shadow:0 5px 0 #103a9b, 0 7px 14px #1759e840;
   font-size:17px;
   font-weight:700;
+  transition:.2s;
 }
- 
 #profile .save-profile-btn{
   width:100%;
   padding:13px;
+  min-height:46px;
   border:0;
-  border-radius:7px;
-  background:#d93636;
+  border-radius:12px;
+  background:linear-gradient(145deg,#8fc5ff,#3d83f5 48%,#1759e8);
   color:#fff;
-  font-size:15px;
+  box-shadow:0 5px 0 #103a9b, 0 7px 14px #1759e840;
+  font-size:18px;
   font-weight:700;
   cursor:pointer;
+  transition:.2s;
 }
 
 #profile .profile-footer{
@@ -1025,13 +1083,15 @@ margin-right:auto;
   width:100%;
   min-height:46px;
   border:0;
-  border-radius:8px;
-  background:#2457d6;
+  border-radius:12px;
+  background:linear-gradient(145deg,#8fc5ff,#3d83f5 48%,#1759e8);
   color:#fff;
-  font-size:15px;
+  box-shadow:0 5px 0 #103a9b, 0 7px 14px #1759e840;
+  font-size:18px;
   font-weight:700;
   cursor:pointer;
   margin-top:20px;
+  transition:.2s;
 }
 @media(max-width:600px){
   #kyc .kyc-card{padding:15px}
@@ -1118,7 +1178,8 @@ margin-right:auto;
   background:#fff;
   font-size:14px;
   color:#172033;
-  }
+  box-sizing:border-box;
+}
 
 #link .kyc-submit-btn,
 #payouts .kyc-submit-btn,
@@ -1130,12 +1191,32 @@ margin-right:auto;
   border-radius:8px;
   background:#2457d6;
   color:#fff;
-  font-size:15px;
+  font-size:18px;
   font-weight:700;
   cursor:pointer;
   margin-top:20px;
 }
-
+#link .kyc-submit-btn{
+  background:linear-gradient(145deg,#8fc5ff,#3d83f5 48%,#1759e8) !important;
+  color:#fff;
+  border-radius:12px;
+  box-shadow:0 5px 0 #103a9b, 0 7px 14px #1759e840;
+  transition:.2s;
+}
+  #traffic .kyc-submit-btn{
+  background:linear-gradient(145deg,#8fc5ff,#3d83f5 48%,#1759e8) !important;
+  color:#fff;
+  border-radius:12px;
+  box-shadow:0 5px 0 #103a9b, 0 7px 14px #1759e840;
+  transition:.2s;
+  }
+  #payouts .kyc-submit-btn{
+  background:linear-gradient(145deg,#8fc5ff,#3d83f5 48%,#1759e8) !important;
+  color:#fff;
+  border-radius:12px;
+  box-shadow:0 5px 0 #103a9b, 0 7px 14px #1759e840;
+  transition:.2s;
+  }
 #link .kyc-subheading,
 #payouts .kyc-subheading,
 #withdrawal .kyc-subheading,
@@ -1165,11 +1246,20 @@ margin-right:auto;
 /* Mobile Hamburger Menu Design */
 @media (max-width:700px){
 
-  header{
-  position:sticky;
-  top:0;
-  z-index:1002;
+  
+      header{
+    position:sticky;
+    top:0;
+    z-index:1002;
+    height:65px;
+    padding:0 4%;
   }
+
+  .brand-logo{
+    width:200px;
+    max-height:58px;
+  }
+
 
   
 
@@ -1277,7 +1367,194 @@ margin-right:auto;
     border-radius:10px;
   }
  }
- 
+/* Withdrawal modal styling */
+#withdrawal .withdrawal-modal-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(10,20,40,.65);
+  z-index:99999;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+  box-sizing:border-box;
+}
+
+#withdrawal .withdrawal-modal-box{
+  position:relative;
+  width:100%;
+  max-width:560px;
+  background:#fff;
+  color:#172033;
+  border-radius:10px;
+  border:1px solid #8fc5ff;
+  box-shadow:0 0 0 2px rgba(143,197,255,.25),
+             0 8px 24px rgba(23,89,232,.22);
+}
+
+#withdrawal .withdrawal-modal-box h3{
+  margin:0;
+  padding:14px 20px;
+  border-bottom:1px solid #ddd;
+  font-size:24px;
+}
+
+#withdrawal .withdrawal-modal-x{
+  position:absolute;
+  right:-10px;
+  top:-12px;
+  width:34px;
+  height:34px;
+  border:0;
+  border-radius:50%;
+  background:#dc2626;
+  color:#fff;
+  font-size:24px;
+  cursor:pointer;
+}
+
+#withdrawal .withdrawal-modal-content{
+  padding:12px 20px;
+}
+
+#withdrawal #withdrawalAvailableBalance{
+  font-size:24px;
+  font-weight:700;
+  color:#1759e8;
+}
+
+#withdrawal #withdrawalRequestAmount{
+  width:100%;
+  box-sizing:border-box;
+  padding:14px;
+  border:1px solid #ddd;
+  border-radius:8px;
+  font-size:18px;
+  background:#f3f4f6;
+}
+
+#withdrawal .withdrawal-modal-actions{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:12px 20px;
+  border-top:1px solid #ddd;
+}
+
+#withdrawal .withdrawal-modal-actions button{
+  min-width:100px;
+  padding:9px 18px;
+  border:0;
+  border-radius:8px;
+  color:#fff;
+  font-size:14px;
+  font-weight:800;
+  cursor:pointer;
+}
+
+#withdrawal #closeWithdrawalModal{
+  background:#dc2626;
+  font-size:18px;
+  font-weight:800;
+  box-shadow:0 4px 0 #991b1b, 0 6px 12px rgba(220,38,38,.3);
+}
+#withdrawal #submitWithdrawalRequest,
+#withdrawal .withdrawal-open-btn,
+#withdrawal .withdrawal-filter-btn{
+  background:linear-gradient(145deg,#8fc5ff,#3d83f5 48%,#1759e8);
+  color:#fff;
+  box-shadow:0 5px 0 #103a9b, 0 7px 14px #1759e840;
+  border-radius:12px;
+  font-size:18px;
+  font-weight:800;
+  transition:.2s;
+}
+
+#withdrawal .withdrawal-open-btn:hover,
+#withdrawal .withdrawal-filter-btn:hover{
+  transform:translateY(-2px);
+}
+#withdrawal .withdrawal-filter-btn{
+  width:50%;
+  display:block;
+  margin-left:0;
+  margin-right:auto;
+}
+  #withdrawal .withdrawal-open-btn{
+  min-height:46px;
+  }
+  #withdrawal .withdrawal-open-btn{
+  display:block;
+  width:100%;
+  margin-bottom:32px;
+}
+
+#withdrawal .withdrawal-filter-btn{
+  margin-bottom:20px;
+}
+@media(max-width:600px){
+  #withdrawal .withdrawal-modal-box h3{
+  padding:14px 20px;
+}
+#withdrawal .withdrawal-modal-content{
+  padding:12px 20px;
+}
+  }
+}
+  /* Compact Withdrawal Section */
+#withdrawal .kyc-card{
+  padding:15px;
+  margin-bottom:12px;
+}
+
+#withdrawal .kyc-divider{
+  margin:6px 0 10px;
+}
+
+#withdrawal .kyc-submit-btn{
+  margin-top:12px;
+  min-height:48px;
+}
+
+#withdrawal .kyc-subheading{
+  margin-bottom:6px;
+}
+
+#withdrawal .kyc-field label{
+  margin-bottom:4px;
+}
+
+#withdrawal .kyc-field select{
+  min-height:36px;
+  padding:6px 10px;
+}
+
+#withdrawal table th,
+#withdrawal table td{
+  padding:10px 2px !important;
+}
+  #withdrawal .withdrawal-status{
+  display:inline-block;
+  padding:5px 10px;
+border-radius:7px;
+font-size:14px;
+font-weight:700;
+  white-space:nowrap;
+}
+
+
+#withdrawal .withdrawal-status.pending{
+  background:#e9ad55;
+  color:#ffffff;
+}
+
+#withdrawal .withdrawal-status.success{
+  background:#75c98b;
+  color:#ffffff;
+}
+  #withdrawal .withdrawal-status.cancel{
+  background:#fee2e2;
+  color:#dc2626;
+  }
 </style>
 </head>
 <body>
@@ -1285,13 +1562,13 @@ margin-right:auto;
 
 <header>
  <div class="brand">
-  <img src="logo.png" alt="Skill Rise Nepal" class="brand-logo">
+  <img src="logo.png" alt="Skill Nova Nepal" class="brand-logo">
  </div>
  <div class="header-actions">
   <div class="profile-menu">
    <button class="profile-trigger" onclick="toggleProfileMenu()" aria-label="Profile menu">👤</button>
    <div class="profile-dropdown" id="profileDropdown">
-    <button onclick="changePassword()">Change Password</button>
+    <button onclick="openChangePassword()">Change Password</button>
     <button onclick="logout()">Logout</button>
    </div>
   </div>
@@ -1391,7 +1668,7 @@ margin-right:auto;
   <div class="income-card">
     <div class="earning-symbol">रु.</div>
     <div class="earning-info">
-      <strong>0</strong>
+      <strong id="todayAffiliateEarning">0</strong>
       <p>Today's Earning</p>
     </div>
   </div>
@@ -1399,7 +1676,7 @@ margin-right:auto;
   <div class="income-card">
     <div class="earning-symbol">रु.</div>
     <div class="earning-info">
-      <strong>0</strong>
+      <strong id="weekAffiliateEarning">0</strong>
       <p>Last 7 Days Earning</p>
     </div>
   </div>
@@ -1407,7 +1684,7 @@ margin-right:auto;
   <div class="income-card">
     <div class="earning-symbol">रु.</div>
     <div class="earning-info">
-      <strong>0</strong>
+      <strong id="monthAffiliateEarning">0</strong>
       <p>Last 30 Days Earning</p>
     </div>
   </div>
@@ -1415,7 +1692,7 @@ margin-right:auto;
   <div class="income-card">
     <div class="earning-symbol">रु.</div>
     <div class="earning-info">
-      <strong>0</strong>
+      <strong id="allAffiliateEarning">0</strong>
       <p>All Time Earning</p>
     </div>
   </div>
@@ -1423,20 +1700,24 @@ margin-right:auto;
 
  </div>
 
- <div class="income-chart-card">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
-   <h3>Income Activity</h3>
-   <span style="font-size:11px;background:#f1f5f9;color:#64748b;padding:5px 10px;border-radius:6px;">No Data</span>
-  </div>
+  
+  <div class="income-chart-card">
+<div class="performance-heading-row">
+  <h3>Progress Insights <svg width="22" height="22" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle"><rect x="3" y="19" width="6" height="10" rx="1.5" fill="#2457d6"/><rect x="12" y="12" width="6" height="17" rx="1.5" fill="#4f80f5"/><rect x="21" y="4" width="6" height="25" rx="1.5" fill="#ffc83d"/><path d="M3 14L12 8L19 10L28 2" fill="none" stroke="#2457d6" stroke-width="2.5" stroke-linecap="round"/></svg></h3>
+  <span class="performance-period">Last 7 Days</span>
+</div>
+  
 
-  <p>Track your affiliate income over time.</p>
+   <p style="color:#667085;font-size:13px;margin:5px 0 14px;">
+    Your daily earning performance.
+   </p>
 
-  <div class="chart-empty">
-   <div class="chart-icon">📊</div>
-   <strong>No income data yet</strong>
-   <p>Your income graph will appear here after successful affiliate sales.</p>
+   <div id="affiliatePerformanceChart" style="width:100%;min-height:210px;">
+    <div class="chart-empty">
+     <strong>Loading performance...</strong>
+    </div>
+   </div>
   </div>
- </div>
 
 </section>
  
@@ -1502,13 +1783,13 @@ margin-right:auto;
     </div>
 
     <div class="profile-field">
-      <label>Date of Birth</label>
+      <label>Date of Birth <span class="required-star">*</span></label>
       <input id="profileDob" type="date">
     </div>
 
     <div class="profile-field">
-      <label>Address</label>
-      <textarea id="profileAddress" rows="3" placeholder="Enter Address"></textarea>
+      <label>Address <span class="required-star">*</span></label>
+      <textarea id="profileAddress" rows="1" placeholder="Enter Address"></textarea>
     </div>
 
     <div class="profile-field">
@@ -1534,7 +1815,7 @@ margin-right:auto;
     </button>
 
     <div class="profile-footer">
-      © 2026 Skill Rise Nepal<br>
+      © 2026 Skill Nova Nepal<br>
       All Rights Reserved
     </div>
   </div>
@@ -1671,7 +1952,6 @@ margin-right:auto;
   <p id="kycStatusText">KYC already verified. You cannot change your details.</p>
     </div>
 </div>
-  </div>
 </section>
 
 <script>
@@ -1717,7 +1997,6 @@ togglePaymentFields();
 
 <section class="page" id="bank">
   <h2 class="kyc-heading">Bank Account Information</h2>
-
   <div class="profile-card">
 
     <div class="profile-field">
@@ -1749,12 +2028,220 @@ togglePaymentFields();
       onclick="alert('Email OTP feature will be connected in the next step.')">
       Get OTP on email to make changes &nbsp; →
     </button>
-
   </div>
 </section>
  
-<section class="page" id="plan"><h2>Plan</h2><div class="card">Your active plan details will appear here.</div></section>
+<section class="page" id="plan">
+  <h2 class="kyc-heading">My Plans</h2>
+  <hr class="kyc-divider">
+<div style="background:linear-gradient(135deg,#eaf3ff,#d6e8ff,#fff8e5);color:#071b49;border:1px solid #d5e5ff;border-radius:16px;padding:22px;margin-bottom:22px;box-shadow:0 6px 20px #1759e815;position:relative;overflow:hidden;">
 
+  <div style="position:absolute;right:-25px;bottom:-35px;width:120px;height:120px;background:#ffc83d35;border-radius:50%;"></div>
+
+  <h3 style="margin:0 0 8px;color:#071b49;font-size:22px;">
+    Upgrade Package !
+  </h3>
+
+  <p style="margin:0 0 18px;color:#435779;font-size:14px;">
+    Upgrade your package and unlock more courses, skills and learning opportunities.
+  </p>
+
+  <button onclick="document.getElementById('planMaster').scrollIntoView({behavior:'smooth'})"
+  style="background:linear-gradient(135deg,#ffc83d,#ffdb75);color:#071b49;border:0;border-radius:25px;padding:11px 22px;font-weight:800;box-shadow:0 4px 12px #ffc83d45;">
+    Upgrade Now →
+  </button>
+
+</div>
+
+<!-- MINI PLAN CARD -->
+<div id="planMini" style="background:#fff;border:1px solid #d5e5ff;border-radius:16px;padding:20px;margin-bottom:20px;box-shadow:0 5px 18px #1759e810;">
+
+  <div style="text-align:center;margin-bottom:16px;">
+    <img src="mini-book.webp" alt="Mini Plan Cover" style="width:150px;max-width:100%;height:auto;object-fit:contain;">
+  </div>
+
+  <h3 style="text-align:center;color:#071b49;font-size:22px;margin:0 0 12px;">
+    Mini Plan
+  </h3>
+
+  <div style="text-align:center;margin-bottom:16px;">
+    <span style="color:#888;text-decoration:line-through;font-size:15px;">
+      RS 999
+    </span>
+    <span style="color:#1759e8;font-size:25px;font-weight:800;margin-left:10px;">
+      RS 699
+    </span>
+  </div>
+
+  <h4 style="color:#071b49;margin:0 0 10px;">
+    Courses Included
+  </h4>
+
+  <div style="color:#435779;font-size:14px;line-height:1.9;">
+    <div>✓ Communication Skills</div>
+    <div>✓ Affiliate Marketing</div>
+    <div>✓ Personality Development</div>
+  </div>
+
+  <div style="color:#16803c;font-weight:700;margin-top:16px;">
+    ✓ 13% VAT Including
+  </div>
+
+  <button type="button" style="width:100%;margin-top:18px;background:linear-gradient(135deg,#1759e8,#071b49);color:#fff;border:0;border-radius:25px;padding:13px;font-weight:800;">
+    Upgrade to Mini Plan • RS 699
+  </button>
+
+</div>
+<!-- END MINI PLAN CARD -->
+
+<!-- STANDARD PLAN CARD -->
+<div id="planStandard" style="background:#fff;border:1px solid #d5e5ff;border-radius:16px;padding:20px;margin-bottom:20px;box-shadow:0 5px 18px #1759e810;">
+
+  <div style="text-align:center;margin-bottom:16px;">
+    <img src="standard-book.webp" alt="Standard Plan Cover" style="width:150px;max-width:100%;height:auto;object-fit:contain;">
+  </div>
+
+  <h3 style="text-align:center;color:#071b49;font-size:22px;margin:0 0 12px;">
+    Standard Plan
+  </h3>
+
+  <div style="text-align:center;margin-bottom:16px;">
+    <span style="color:#888;text-decoration:line-through;font-size:15px;">
+      RS 2,499
+    </span>
+    <span style="color:#1759e8;font-size:25px;font-weight:800;margin-left:10px;">
+      RS 1,899
+    </span>
+  </div>
+
+  <h4 style="color:#071b49;margin:0 0 10px;">
+    Courses Included
+  </h4>
+
+  <div style="color:#435779;font-size:14px;line-height:1.9;">
+    <div>✓ Communication Skills</div>
+    <div>✓ Affiliate Marketing</div>
+    <div>✓ Personality Development</div>
+    <div>✓ CapCut</div>
+    <div>✓ Canva Design Mastery</div>
+    <div>✓ Professional Video Editing</div>
+  </div>
+
+  <div style="color:#16803c;font-weight:700;margin-top:16px;">
+    ✓ 13% VAT Including
+  </div>
+
+  <button type="button" style="width:100%;margin-top:18px;background:linear-gradient(135deg,#1759e8,#071b49);color:#fff;border:0;border-radius:25px;padding:13px;font-weight:800;">
+    Upgrade to Standard Plan • RS 1,899
+  </button>
+
+</div>
+<!-- END STANDARD PLAN CARD -->
+
+<!-- ADVANCE PLAN CARD -->
+<div id="planAdvance" style="background:#fff;border:1px solid #d5e5ff;border-radius:16px;padding:20px;margin-bottom:20px;box-shadow:0 5px 18px #1759e810;">
+
+  <div style="text-align:center;margin-bottom:16px;">
+    <img src="advance-book.webp" alt="Advance Plan Cover" style="width:150px;max-width:100%;height:auto;object-fit:contain;">
+  </div>
+
+  <h3 style="text-align:center;color:#071b49;font-size:22px;margin:0 0 12px;">
+    Advance Plan
+  </h3>
+
+  <div style="text-align:center;margin-bottom:16px;">
+    <span style="color:#888;text-decoration:line-through;font-size:15px;">
+      RS 3,499
+    </span>
+    <span style="color:#1759e8;font-size:25px;font-weight:800;margin-left:10px;">
+      RS 2,899
+    </span>
+  </div>
+
+  <h4 style="color:#071b49;margin:0 0 10px;">
+    Courses Included
+  </h4>
+
+  <div style="color:#435779;font-size:14px;line-height:1.9;">
+    <div>✓ Communication Skills</div>
+    <div>✓ Affiliate Marketing</div>
+    <div>✓ Personality Development</div>
+    <div>✓ CapCut</div>
+    <div>✓ Canva Design Mastery</div>
+    <div>✓ Professional Video Editing</div>
+    <div>✓ AI Tools</div>
+    <div>✓ Daraz Affiliate</div>
+    <div>✓ Live Classes &amp; Support</div>
+    <div>✓ AI Video Mastery</div>
+    <div>✓ Digital Marketing</div>
+    <div>✓ Spoken English</div>
+  </div>
+
+  <div style="color:#16803c;font-weight:700;margin-top:16px;">
+    ✓ 13% VAT Including
+  </div>
+
+  <button type="button" style="width:100%;margin-top:18px;background:linear-gradient(135deg,#1759e8,#071b49);color:#fff;border:0;border-radius:25px;padding:13px;font-weight:800;">
+    Upgrade to Advance Plan • RS 2,899
+  </button>
+
+</div>
+<!-- END ADVANCE PLAN CARD -->
+
+<!-- MASTER PLAN CARD -->
+<div id="planMaster" style="background:#fff;border:1px solid #d5e5ff;border-radius:16px;padding:20px;margin-bottom:20px;box-shadow:0 5px 18px #1759e810;">
+
+  <div style="text-align:center;margin-bottom:16px;">
+    <img src="master-book.webp" alt="Master Plan Cover" style="width:150px;max-width:100%;height:auto;object-fit:contain;">
+  </div>
+
+  <h3 style="text-align:center;color:#071b49;font-size:22px;margin:0 0 12px;">
+    Master Plan
+  </h3>
+
+  <div style="text-align:center;margin-bottom:16px;">
+    <span style="color:#888;text-decoration:line-through;font-size:15px;">
+      RS 8,499
+    </span>
+    <span style="color:#1759e8;font-size:25px;font-weight:800;margin-left:10px;">
+      RS 5,899
+    </span>
+  </div>
+
+  <h4 style="color:#071b49;margin:0 0 10px;">
+    Courses Included
+  </h4>
+
+  <div style="color:#435779;font-size:14px;line-height:1.9;">
+    <div>✓ Communication Skills</div>
+    <div>✓ Affiliate Marketing</div>
+    <div>✓ Personality Development</div>
+    <div>✓ CapCut</div>
+    <div>✓ Canva Design Mastery</div>
+    <div>✓ Professional Video Editing</div>
+    <div>✓ AI Tools</div>
+    <div>✓ Daraz Affiliate</div>
+    <div>✓ Live Classes &amp; Support</div>
+    <div>✓ AI Video Mastery</div>
+    <div>✓ Digital Marketing</div>
+    <div>✓ Spoken English</div>
+    <div>✓ MeroShare</div>
+    <div>✓ YouTube Mastery</div>
+    <div>✓ MS Excel</div>
+  </div>
+
+  <div style="color:#16803c;font-weight:700;margin-top:16px;">
+    ✓ 13% VAT Including
+  </div>
+
+  <button type="button" style="width:100%;margin-top:18px;background:linear-gradient(135deg,#1759e8,#071b49);color:#fff;border:0;border-radius:25px;padding:13px;font-weight:800;">
+    Upgrade to Master Plan • RS 5,899
+  </button>
+
+</div>
+<!-- END MASTER PLAN CARD -->
+
+</section>
 <section class="page" id="link">
   <h2 class="kyc-heading">Affiliate Links</h2>
   <hr class="kyc-divider">
@@ -1891,14 +2378,15 @@ function generateAffiliateLink(){
           <option value="90">Last 90 Days</option>
           <option value="180">Last 6 Months</option>
           <option value="365">Last 1 Year</option>
+          <option value="all">All Time</option>
         </select>
       </div>
 
     </div>
 
     <button type="button" class="kyc-submit-btn"
-      onclick="alert('Payout date filtering will be connected with payout records in the next step.')">
-      Filter ↓
+  onclick="applyPayoutFilters()">
+  Filter ↓
     </button>
   </div>
 
@@ -1932,17 +2420,34 @@ function generateAffiliateLink(){
 
 <section class="page" id="withdrawal">
   <h2 class="kyc-heading">Withdrawal Request</h2>
-  <hr class="kyc-divider">
+<div class="kyc-card">
+<button type="button" id="openWithdrawalModal"
+  class="kyc-submit-btn withdrawal-open-btn">
+  Make Request →
+</button>
 
-  <div class="kyc-card">
-    <button type="button" class="kyc-submit-btn"
-      onclick="alert('Withdrawal request form will be connected in the next step.')">
-      Make Request ↓
-    </button>
+<div id="withdrawalModal" class="withdrawal-modal-overlay" style="display:none;">
+  <div class="withdrawal-modal-box">
+    <button type="button" id="withdrawalModalX" class="withdrawal-modal-x">×</button>
+
+    <h3>Withdrawal Request</h3>
+
+    <div class="withdrawal-modal-content">
+      
+      <label for="withdrawalRequestAmount">Amount</label>
+      <input type="number" id="withdrawalRequestAmount"
+        min="1" step="1" value="0">
+
+      <p id="withdrawalModalMessage"></p>
+    </div>
+
+    <div class="withdrawal-modal-actions">
+      <button type="button" id="closeWithdrawalModal">Close</button>
+      <button type="button" id="submitWithdrawalRequest">Request</button>
+    </div>
   </div>
+</div>
 
-  <div class="kyc-card">
-    <h3 class="kyc-subheading">Withdrawal History</h3>
 
     <div class="kyc-grid">
 
@@ -1970,21 +2475,19 @@ function generateAffiliateLink(){
 
     </div>
 
-    <button type="button" class="kyc-submit-btn"
-      onclick="alert('Withdrawal filters will be connected with records in the next step.')">
+    <button type="button" class="kyc-submit-btn withdrawal-filter-btn"
+      onclick="loadWithdrawalHistory(true)">
       Filter ↓
     </button>
-  </div>
 
-  <div class="kyc-card">
-    <div style="width:100%;overflow-x:auto;">
-      <table style="width:100%;min-width:550px;border-collapse:collapse;text-align:left;">
+  <div style="width:100%;overflow-x:auto;">
+  <table style="width:100%;min-width:420px;table-layout:fixed;border-collapse:collapse;text-align:left;font-size:14px;">
         <thead>
           <tr style="background:#e2e8f0;">
-            <th style="padding:13px;">S.N.</th>
-            <th style="padding:13px;">Amount</th>
-            <th style="padding:13px;">Status</th>
-            <th style="padding:13px;">Date</th>
+<th style="padding:13px 3px;width:8%;font-size:16px;">S.N.</th>
+<th style="padding:13px 3px;width:17%;font-size:16px;">Amount</th>
+<th style="padding:13px 3px;width:22%;font-size:16px;">Status</th>
+<th style="padding:13px 3px;width:53%;font-size:16px;">Date</th>
           </tr>
         </thead>
 
@@ -1997,7 +2500,7 @@ function generateAffiliateLink(){
         </tbody>
       </table>
     </div>
-  </div>
+</div>
 </section>
  
 
@@ -2010,13 +2513,13 @@ function generateAffiliateLink(){
       <table style="width:100%;min-width:1050px;border-collapse:collapse;text-align:left;">
         <thead>
           <tr style="background:#e2e8f0;">
-            <th style="padding:13px;">S.N.</th>
-            <th style="padding:13px;">Name</th>
-            <th style="padding:13px;">Email</th>
-            <th style="padding:13px;">Enrollment Date &amp; Time</th>
-            <th style="padding:13px;">Contact Number</th>
-            <th style="padding:13px;">Package Name</th>
-            <th style="padding:13px;">Amount</th>
+            <th style="padding:13px 8px;">S.N.</th>
+            <th style="padding:13px 8px;">Name</th>
+            <th style="padding:13px 8px;">Email</th>
+            <th style="padding:13px 8px;">Enrollment Date &amp; Time</th>
+            <th style="padding:13px 8px;">Contact Number</th>
+            <th style="padding:13px 8px;">Package Name</th>
+            <th style="padding:13px 8px;">Amount</th>
           </tr>
         </thead>
 
@@ -2043,19 +2546,16 @@ function generateAffiliateLink(){
 
       
 <div class="kyc-field">
-  <label>Date Range</label>
-
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-    <div>
-      <label style="font-size:12px;">Start Date</label>
-      <input type="date" id="trafficStartDate">
-    </div>
-
-    <div>
-      <label style="font-size:12px;">End Date</label>
-      <input type="date" id="trafficEndDate">
-    </div>
-  </div>
+  <label>Select Date Range</label>
+  <select id="trafficDateRange">
+    <option value="">Select Date Range</option>
+    <option value="7">Last 7 Days</option>
+    <option value="30">Last 30 Days</option>
+    <option value="90">Last 90 Days</option>
+    <option value="180">Last 6 Months</option>
+    <option value="365">Last 1 Year</option>
+    <option value="all">All Time</option>
+  </select>
 </div>
 
 <div class="kyc-field">
@@ -2076,10 +2576,9 @@ function generateAffiliateLink(){
           placeholder="Enter Name, Phone or Email">
       </div>
 
-    </div>
 
     <button type="button" class="kyc-submit-btn"
-      onclick="alert('Traffic filters will be connected with affiliate records in the next step.')">
+      onclick="applyTrafficFilters()">
       Filter ↓
     </button>
 
@@ -2097,8 +2596,8 @@ function generateAffiliateLink(){
             <th style="padding:13px;">Contact Number</th>
             <th style="padding:13px;">Package Name</th>
             <th style="padding:13px;">Sponsor</th>
-            <th style="padding:13px;">Level</th>
-            <th style="padding:13px;">Amount (Commission)</th>
+            <th style="padding:13px;">Status</th>
+            <th style="padding:13px;">Amount</th>
           </tr>
         </thead>
 
@@ -2224,7 +2723,8 @@ const supabaseClient=window.supabase.createClient(
     .upload(filePath, file);
 
   if (error) throw error;
-    return data.path;
+
+  return data.path;
   }
 
 document.getElementById('kycForm').addEventListener('submit', async function(event) {
@@ -2435,28 +2935,312 @@ async function loadKYCStatus() {
 }
 
 loadKYCStatus();
-                    
+
+async function loadAffiliateEarnings(userId){
+  const chartEl = document.getElementById('affiliatePerformanceChart');
+
+  try{
+    const {data:commissions,error} = await supabaseClient
+      .from('commissions')
+      .select('amount,status,created_at')
+      .eq('referrer_id',userId)
+      .in('status',['approved','paid'])
+      .order('created_at',{ascending:false});
+
+    if(error) throw error;
+
+    const rows = commissions || [];
+    const now = new Date();
+
+    const todayStart = new Date(
+      now.getFullYear(),now.getMonth(),now.getDate()
+    );
+
+    const weekStart = new Date(
+      todayStart.getTime() - 6 * 86400000
+    );
+
+    const monthStart = new Date(
+      now.getTime() - 30 * 86400000
+    );
+
+    const totals = rows.reduce((result,row)=>{
+      const amount = Number(row.amount) || 0;
+      const created = new Date(row.created_at);
+
+      result.all += amount;
+      if(created >= todayStart) result.today += amount;
+      if(created >= weekStart) result.week += amount;
+      if(created >= monthStart) result.month += amount;
+
+      return result;
+    },{today:0,week:0,month:0,all:0});
+
+    function animateEarningCounter(elementId,target){
+      const element = document.getElementById(elementId);
+      const duration = 1500;
+      const startTime = performance.now();
+
+      function updateCounter(currentTime){
+        const progress = Math.min(
+          (currentTime-startTime)/duration,1
+        );
+
+        element.textContent = Math.round(target*progress).toString();
+
+        if(progress < 1){
+          requestAnimationFrame(updateCounter);
+        }
+      }
+
+      requestAnimationFrame(updateCounter);
+    }
+
+    animateEarningCounter('todayAffiliateEarning',totals.today);
+    animateEarningCounter('weekAffiliateEarning',totals.week);
+    animateEarningCounter('monthAffiliateEarning',totals.month);
+    animateEarningCounter('allAffiliateEarning',totals.all);
+
+    const heading = chartEl.parentElement.querySelector('h3');
+    const subtitle = chartEl.parentElement.querySelector('p');
+    const badge = chartEl.parentElement.querySelector('span');
+
+    if(heading){
+      heading.style.fontSize = '23px';
+      heading.style.fontWeight = '700';
+    }
+
+    if(subtitle){
+      subtitle.style.fontSize = '16px';
+      subtitle.style.lineHeight = '1.6';
+    }
+
+    if(badge){
+      badge.style.fontSize = '14px';
+      badge.style.fontWeight = '600';
+    }
+
+    const dailyTotals = [];
+
+    for(let i=0;i<7;i++){
+      const date = new Date(
+        weekStart.getTime()+i*86400000
+      );
+
+      const dayTotal = rows.reduce((sum,row)=>{
+        const created = new Date(row.created_at);
+
+        if(
+          created.getFullYear()===date.getFullYear() &&
+          created.getMonth()===date.getMonth() &&
+          created.getDate()===date.getDate()
+        ){
+          return sum+(Number(row.amount)||0);
+        }
+
+        return sum;
+      },0);
+
+      dailyTotals.push({
+        day:date.toLocaleDateString('en-US',{weekday:'long'}),
+        amount:dayTotal
+      });
+    }
+
+    const maxValue = Math.max(
+      ...dailyTotals.map(item=>item.amount),100
+    );
+
+    const points = dailyTotals.map((item,index)=>{
+      const x = 65+index*98;
+      const y = 205-(item.amount/maxValue)*140;
+
+      return {
+        x,y,
+        amount:item.amount,
+        day:item.day
+      };
+    });
+
+    const linePath = points.map((point,index)=>
+      (index===0?'M':'L')+point.x+' '+point.y
+    ).join(' ');
+
+    const circles = points.map(point=>
+      '<circle cx="'+point.x+
+      '" cy="'+point.y+
+      '" r="9" fill="#ffc83d" stroke="#ffffff" stroke-width="3"/>'+
+      '<circle cx="'+point.x+
+      '" cy="'+point.y+
+      '" r="13" fill="transparent"/>'
+    ).join('');
+
+    const labels = points.map(point=>
+      '<text x="'+point.x+
+      '" y="265" text-anchor="middle" '+
+      'font-size="25" font-weight="600" fill="#344054">'+
+      point.day.substring(0,3)+'</text>'
+    ).join('');
+
+    const values = points.map(point=>
+      '<text x="'+point.x+
+      '" y="'+Math.max(point.y-18,22)+
+      '" text-anchor="middle" font-size="25" font-weight="700" fill="#172033">'+
+      Math.round(point.amount)+'</text>'
+    ).join('');
+
+    chartEl.innerHTML =
+      '<svg id="affiliateChartSvg" viewBox="0 0 720 330" '+
+      'width="100%" style="display:block;overflow:visible;touch-action:pan-y;" '+
+      'preserveAspectRatio="xMidYMid meet">'+'<g transform="translate(0,100)">'+
+
+      '<line x1="35" y1="205" x2="685" y2="205" '+
+      'stroke="#dce3ed" stroke-width="2"/>'+
+
+      '<line x1="35" y1="135" x2="685" y2="135" '+
+      'stroke="#e5eaf2" stroke-width="1.5" stroke-dasharray="5 6"/>'+
+
+      '<line x1="35" y1="65" x2="685" y2="65" '+
+      'stroke="#e5eaf2" stroke-width="1.5" stroke-dasharray="5 6"/>'+
+
+      '<path d="'+linePath+'" fill="none" '+
+      'stroke="#ffc83d" stroke-width="5" '+
+      'stroke-linecap="round" stroke-linejoin="round"/>'+
+
+      circles+values+labels+
+'<line x1="35" y1="35" x2="35" y2="205" '+
+'stroke="#dce3ed" stroke-width="2"/>'+
+
+'<text x="360" y="310" text-anchor="middle" '+
+'font-size="18" font-weight="600" fill="#344054">'+
+'X-Axis · Days</text>'+
+
+'<text x="15" y="135" text-anchor="middle" '+
+'transform="rotate(-90 5 135)" '+
+'font-size="16" font-weight="600" fill="#344054">'+
+'Y-Axis · Amount (Rs.)</text>'+
+      '<line id="affiliateHoverLine" x1="65" y1="35" x2="65" y2="230" '+
+      'stroke="#1759e8" stroke-width="2" stroke-dasharray="5 5" '+
+      'visibility="hidden"/>'+
+
+      '<circle id="affiliateHoverPoint" cx="65" cy="205" r="9" '+
+      'fill="#1759e8" stroke="#ffffff" stroke-width="3" visibility="hidden"/>'+
+
+      '<rect id="affiliateHoverBox" x="0" y="0" width="160" height="48" '+
+      'rx="10" fill="#071b49" visibility="hidden"/>'+
+
+      '<text id="affiliateHoverText" x="0" y="0" '+
+      'font-size="18" font-weight="700" fill="#ffffff" visibility="hidden"/>'+
+'</g>'+
+      '</svg>';
+
+    const svg = document.getElementById('affiliateChartSvg');
+    const hoverLine = document.getElementById('affiliateHoverLine');
+    const hoverPoint = document.getElementById('affiliateHoverPoint');
+    const hoverBox = document.getElementById('affiliateHoverBox');
+    const hoverText = document.getElementById('affiliateHoverText');
+
+    function selectPoint(event){
+      const rect = svg.getBoundingClientRect();
+
+      const chartX =
+        (event.clientX-rect.left)*720/rect.width;
+
+      let nearest = points[0];
+
+      points.forEach(point=>{
+        if(Math.abs(point.x-chartX)<Math.abs(nearest.x-chartX)){
+          nearest = point;
+        }
+      });
+
+      hoverLine.setAttribute('x1',nearest.x);
+      hoverLine.setAttribute('x2',nearest.x);
+      hoverLine.setAttribute('visibility','visible');
+
+      hoverPoint.setAttribute('cx',nearest.x);
+      hoverPoint.setAttribute('cy',nearest.y);
+      hoverPoint.setAttribute('visibility','visible');
+
+      const boxX = Math.min(
+        Math.max(nearest.x-80,5),555
+      );
+
+      const boxY = Math.max(nearest.y-65,5);
+
+      hoverBox.setAttribute('x',boxX);
+      hoverBox.setAttribute('y',boxY);
+      hoverBox.setAttribute('visibility','visible');
+
+      hoverText.setAttribute('x',boxX+12);
+      hoverText.setAttribute('y',boxY+30);
+      hoverText.textContent =
+        nearest.day+': Rs. '+Math.round(nearest.amount);
+
+      hoverText.setAttribute('visibility','visible');
+    }
+
+    svg.addEventListener('pointerdown',selectPoint);
+    svg.addEventListener('pointermove',selectPoint);
+
+  }catch(error){
+    console.error('Affiliate earnings loading error:',error);
+
+    chartEl.innerHTML =
+      '<div class="chart-empty">'+
+      '<strong>Unable to load performance data</strong>'+
+      '<p>Please refresh and try again.</p></div>';
+  }
+}
+
 async function loadMemberData(){
  const {data:{session},error:sessionError}=await supabaseClient.auth.getSession();
 
  if(sessionError || !session){
-  window.location.href='index.html';
-  return;
+  window.location.href='index.html';
+  return;
  }
 
  const {data,error}=await supabaseClient
-  .from('profiles')
-  .select('full_name,member_id,selected_plan')
-  .eq('id',session.user.id)
-  .single();
+  .from('profiles')
+  .select('full_name,member_id,selected_plan,account_status,account_rejection_reason')
+  .eq('id',session.user.id)
+  .single();
 
  if(error){
-  console.error('Profile loading error:',error);
-  document.getElementById('memberName').textContent='Unable to load';
-  document.getElementById('memberId').textContent='Unable to load';
-  return;
+  console.error('Profile loading error:',error);
+  document.getElementById('memberName').textContent='Unable to load';
+  document.getElementById('memberId').textContent='Unable to load';
+  return;
  }
+  if(data.account_status !== 'active'){
+    document.querySelector('.layout').style.display = 'none';
 
+    const approvalBox = document.createElement('div');
+    approvalBox.style.cssText =
+      'max-width:500px;margin:60px auto;padding:25px;' +
+      'background:#fff;border-radius:15px;text-align:center;' +
+      'font-family:Arial;box-shadow:0 4px 20px #0002;';
+
+    if(data.account_status === 'rejected'){
+      approvalBox.innerHTML =
+        '<h2 style="color:#dc2626">Account Rejected</h2>' +
+        '<p>Your account registration was rejected.</p>';
+
+      const reason = document.createElement('p');
+      reason.textContent = 'Reason: ' +
+        (data.account_rejection_reason || 'Please contact Admin.');
+      approvalBox.appendChild(reason);
+    }else{
+      approvalBox.innerHTML =
+        '<h2 style="color:#1759e8">Account Pending Approval</h2>' +
+        '<p>Your account is waiting for Admin approval.</p>' +
+        '<p>Please check again later.</p>';
+    }
+
+    document.body.appendChild(approvalBox);
+    return;
+  }
  document.getElementById('memberName').textContent=data.full_name || 'Member';
  document.getElementById('memberId').textContent=data.member_id || 'Not assigned';
   const referralCode = data.member_id || '';
@@ -2470,7 +3254,10 @@ if (referralCode) {
 
   document.getElementById('myReferralLink').value = referralUrl.href;
 }
+  memberSelectedPlan = data.selected_plan || 'Mini Plan';
+  renderCourseCards();
  document.getElementById('memberPlan').textContent = data.selected_plan || 'Not assigned';
+  await loadAffiliateEarnings(session.user.id);
 }
  
 
@@ -2505,18 +3292,26 @@ async function setupUserProfile(){
   document.getElementById('profileCity').value = data.city || '';
   document.getElementById('profileZip').value = data.zip_code || '';
 
-  // Sponsor information
+    // Sponsor information
   if(data.referred_by){
-    const {data:sponsor} = await supabaseClient
-      .from('profiles')
-      .select('full_name,mobile,avatar_url')
-      .eq('id',data.referred_by)
-      .single();
+    const {data:sponsorInfo,error:sponsorError} =
+      await supabaseClient.rpc('get_my_sponsor_info_with_email');
+
+    const sponsor = sponsorInfo?.[0];
+
+    if(sponsorError){
+      console.error('Sponsor loading error:',sponsorError);
+    }
 
     if(sponsor){
-      document.getElementById('sponsorName').value = sponsor.full_name || '';
-      document.getElementById('sponsorPhone').value = sponsor.mobile || '';
-      document.getElementById('sponsorEmail').value = 'Not available yet';
+      document.getElementById('sponsorName').value =
+        sponsor.full_name || 'Sponsor';
+
+      document.getElementById('sponsorPhone').value =
+        sponsor.mobile || 'Not available';
+
+      document.getElementById('sponsorEmail').value =
+    sponsor.email || 'Not available';
 
       if(sponsor.avatar_url){
         const {data:photo} = await supabaseClient.storage
@@ -2528,9 +3323,15 @@ async function setupUserProfile(){
             `<img src="${photo.signedUrl}" alt="Sponsor photo">`;
         }
       }
+    }else{
+      document.getElementById('sponsorName').value =
+        'Sponsor information unavailable';
+
+      document.getElementById('sponsorPhone').value = '—';
+      document.getElementById('sponsorEmail').value = '—';
     }
   }else{
-    document.getElementById('sponsorName').value = 'Skill Rise Nepal';
+    document.getElementById('sponsorName').value = 'Skill Nova Nepal';
     document.getElementById('sponsorEmail').value = '—';
     document.getElementById('sponsorPhone').value = '—';
   }
@@ -2655,9 +3456,13 @@ const courseCatalog = [
  {name:'Daraz Affiliate',plan:'Large',count:0,icon:'🛍️'},
  {name:'Live Classes & Support',plan:'Large',count:0,icon:'🎓'},
  {name:'MeroShare',plan:'High',count:0,icon:'📈'},
- {name:'YouTube Mastery',plan:'High',count:0,icon:'▶️'}
+ {name:'YouTube Mastery',plan:'Large',count:0,icon:'▶️'},
+   {name:'Ai Video Mastery',plan:'Large',count:0,icon:'🎥'},
+ {name:'Digital Marketing',plan:'Large',count:0,icon:'📣'},
+ {name:'Ms Excell',plan:'High',count:0,icon:'📊'},
+ {name:'Spoken English',plan:'Large',count:0,icon:'🗣️'}
 ];
-
+let memberSelectedPlan = 'Mini Plan';
 let currentCourse = null;
 let currentModule = 0;
 let currentModules = [];
@@ -2666,7 +3471,12 @@ function renderCourseCards(){
  const grid=document.getElementById('courseCards');
  grid.innerHTML='';
 
- courseCatalog.forEach(course=>{
+ const planName = (memberSelectedPlan || 'Mini Plan').toLowerCase();
+const planLevel = planName.includes('master') ? 4 :
+ planName.includes('advance') ? 3 :
+ planName.includes('standard') ? 2 : 1;
+const courseLevels = {Short:1, Medium:2, Large:3, High:4};
+courseCatalog.filter(course=>courseLevels[course.plan] <= planLevel).forEach(course=>{
   const card=document.createElement('div');
   card.className='course-card-item';
 
@@ -2675,6 +3485,50 @@ thumbnail.className='course-thumbnail';
 if(course.name==='Communication Skills'){
  thumbnail.style.backgroundImage="url('communication-skills.jpg')";
 }
+   if(course.name==='CapCut'){
+ thumbnail.style.backgroundImage="url('capcut.jpg')";
+   }
+   if(course.name==='Canva Design Mastery'){
+ thumbnail.style.backgroundImage="url('canva.jpg')";
+   }
+      if(course.name==='YouTube Mastery'){
+ thumbnail.style.backgroundImage="url('youtube.jpg')";
+      }
+      if(course.name==='Ai Video Mastery'){
+ thumbnail.style.backgroundImage="url('aivideo.jpg')";
+   }
+      if(course.name==='Digital Marketing'){
+ thumbnail.style.backgroundImage="url('digital.marketing.jpg')";
+   }
+      if(course.name==='Ms Excell'){
+ thumbnail.style.backgroundImage="url('excell.jpg')";
+   }
+      if(course.name==='Spoken English'){
+ thumbnail.style.backgroundImage="url('spoken.english.jpg')";
+   }
+   if(course.name==='Live Classes & Support'){
+  thumbnail.style.backgroundImage="url('live.class.jpg')";
+   }
+   if(course.name==='MeroShare'){
+  thumbnail.style.backgroundImage="url('meroshare.jpg')";
+   }
+   if(course.name==='Professional Video Editing'){
+  thumbnail.style.backgroundImage="url('videoediting.jpg')";
+   }
+   if(course.name==='AI Tools'){
+  thumbnail.style.backgroundImage="url('ai-tools.webp')";
+   }
+   if(course.name==='Affiliate Marketing'){
+  thumbnail.style.backgroundImage="url('affiliate-marketing.webp')";
+   }
+   if(course.name==='Personality Development'){
+  thumbnail.style.backgroundImage="url('personality-development.webp')";
+   }
+   if(course.name==='AI Tools'){
+  thumbnail.style.backgroundImage="url('ai-tools.webp')";
+   }if(course.name==='Daraz Affiliate'){
+  thumbnail.style.backgroundImage="url('daraz-affiliate.webp')";
+   }
   const play=document.createElement('button');
   play.className='course-play-btn';
   play.textContent='▶';
@@ -2810,7 +3664,13 @@ function showPage(page,button){
 
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
  target.classList.add('active');
-  
+  if(page === 'affiliates') loadAffiliates();
+  if(page === 'affiliate'){
+  supabaseClient.auth.getSession().then(({data:{session}})=>{
+    if(session) loadAffiliateEarnings(session.user.id);
+  });
+  }
+  if(page === 'traffic') loadTraffic();
 document.querySelectorAll('.sidebar button').forEach(b=>b.classList.remove('active'));
 
 if(button){
@@ -2830,23 +3690,16 @@ if(window.innerWidth<=700){
 
 requestAnimationFrame(() => {
   const pagesToScroll = [
-    'bank','plan','link','payouts','withdrawal',
+    'profile','kyc','bank','plan','link','payouts','withdrawal',
     'affiliates','traffic','marketing','social',
     'webinar','training','certificate'
   ];
 
-  if(pagesToScroll.includes(page)){
-    const heading = target.querySelector('h2');
-
-    if(heading){
-      const headerHeight = document.querySelector('header').offsetHeight;
-      const top = heading.getBoundingClientRect().top + window.scrollY - headerHeight;
-
-      window.scrollTo({
-        top: Math.max(0, top),
-        behavior: 'auto'
-      });
-    }
+  if (pagesToScroll.includes(page)) {
+    window.scrollTo({
+      top: 0,
+      behavior: 'auto'
+    });
   }
 });
   
@@ -2856,49 +3709,732 @@ const savedPage=sessionStorage.getItem('dashboardPage');
 if(savedPage && document.getElementById(savedPage)?.classList.contains('page')){
  showPage(savedPage,null);
 }
-function copyMemberId(){
- const id=document.getElementById('memberId').textContent;
- if(id && id!=='Loading...'){
-  navigator.clipboard.writeText(id);
-  alert('Member ID copied');
+  
+async function copyMemberId(){
+ const id = document.getElementById('memberId').textContent;
+
+ if(id && id !== 'Loading...'){
+  try{
+   await navigator.clipboard.writeText(id);
+
+   const toast = document.createElement('div');
+   toast.textContent = 'Copied';
+   toast.style.cssText =
+    'position:fixed;top:20px;left:50%;transform:translateX(-50%);' +
+    'background:#1759e8;color:#fff;padding:8px 18px;' +
+    'border-radius:30px;font-size:14px;font-weight:600;' +
+    'z-index:99999;box-shadow:0 4px 12px #0002;';
+
+   document.body.appendChild(toast);
+   setTimeout(()=>toast.remove(),1500);
+
+  }catch(error){
+   console.error('Copy failed:',error);
+  }
  }else{
-  alert('Member ID is not loaded yet.');
+  alert('Member ID is not loaded yet.');
  }
 }
+
  
 function toggleProfileMenu(){
  document.getElementById('profileDropdown').classList.toggle('show');
 }
 
-async function changePassword(){
- const newPassword=prompt('Enter your new password (at least 6 characters):');
 
- if(!newPassword) return;
+function togglePassword(inputId, button){
+  const input = document.getElementById(inputId);
+  if(!input) return;
 
- if(newPassword.length<6){
-  alert('Password must be at least 6 characters.');
-  return;
- }
-
- const {error}=await supabaseClient.auth.updateUser({
-  password:newPassword
- });
-
- if(error){
-  alert('Password change failed: '+error.message);
-  return;
- }
-
- alert('Password changed successfully.');
- document.getElementById('profileDropdown').classList.remove('show');
+  input.type = input.type === 'password' ? 'text' : 'password';
+  button.textContent = input.type === 'password' ? '👁' : '🙈';
 }
- 
+
+function openChangePassword(){
+  document.getElementById('profileDropdown').classList.remove('show');
+
+  if(document.getElementById('changePasswordModal')) return;
+
+  const modal = document.createElement('div');
+  modal.id = 'changePasswordModal';
+
+  modal.innerHTML = `
+    <div style="
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,.55);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+      z-index:99999;
+    ">
+      <div style="
+        background:#fff;
+        width:100%;
+        max-width:420px;
+        padding:25px;
+        border-radius:16px;
+        box-shadow:0 10px 35px rgba(0,0,0,.2);
+      ">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;">
+          <h2 style="margin:0;color:#071b49;font-size:21px;">
+            Change Password
+          </h2>
+          <button type="button"
+            onclick="closeChangePassword()"
+            style="border:0;background:none;font-size:25px;cursor:pointer;color:#667085;">
+            &times;
+          </button>
+        </div>
+
+        <div style="margin-bottom:17px;">
+          <label style="display:block;font-size:14px;font-weight:600;margin-bottom:8px;">
+            Current Password
+          </label>
+          <div style="display:flex;border:1px solid #d0d5dd;border-radius:9px;overflow:hidden;">
+            <input id="currentPassword" type="password"
+              placeholder="Enter current password"
+              autocomplete="current-password"
+              style="width:100%;min-width:0;padding:13px;border:0;outline:none;font-size:14px;">
+            <button type="button" onclick="togglePassword('currentPassword',this)"
+              style="border:0;background:#fff;padding:0 13px;cursor:pointer;">👁</button>
+          </div>
+        </div>
+
+        <div style="margin-bottom:20px;">
+          <label style="display:block;font-size:14px;font-weight:600;margin-bottom:8px;">
+            New Password
+          </label>
+          <div style="display:flex;border:1px solid #d0d5dd;border-radius:9px;overflow:hidden;">
+            <input id="newPassword" type="password"
+              placeholder="Enter new password"
+              autocomplete="new-password"
+              style="width:100%;min-width:0;padding:13px;border:0;outline:none;font-size:14px;">
+            <button type="button" onclick="togglePassword('newPassword',this)"
+              style="border:0;background:#fff;padding:0 13px;cursor:pointer;">👁</button>
+          </div>
+          <p style="font-size:12px;color:#667085;margin:7px 0 0;">
+            Password must contain at least 8 characters.
+          </p>
+        </div>
+
+        <p id="changePasswordMessage"
+          style="font-size:13px;margin:0 0 14px;color:#dc2626;"></p>
+
+        <button id="changePasswordSaveBtn" type="button"
+          onclick="saveNewPassword()"
+          style="
+            width:100%;
+            padding:12px 21px;
+            background:#1759e8;
+            color:#fff;
+            border:0;
+            border-radius:12px;
+            font-size:15px;
+            font-weight:800;
+            cursor:pointer;
+            transition:.2s;
+          ">
+          Change Password
+        </button>
+
+        <button type="button"
+          onclick="closeChangePassword()"
+          style="
+            width:100%;
+            padding:12px;
+            margin-top:10px;
+            background:#f1f5f9;
+            color:#344054;
+            border:0;
+            border-radius:9px;
+            font-size:14px;
+            cursor:pointer;
+          ">
+          Cancel
+        </button>
+      </div>
+    </div>
+  `;
+
+  document.body.appendChild(modal);
+}
+
+function closeChangePassword(){
+  const modal = document.getElementById('changePasswordModal');
+  if(modal) modal.remove();
+}
+
+async function saveNewPassword(){
+  const currentPassword =
+    document.getElementById('currentPassword').value;
+
+  const newPassword =
+    document.getElementById('newPassword').value;
+
+  const message =
+    document.getElementById('changePasswordMessage');
+
+  const saveBtn =
+    document.getElementById('changePasswordSaveBtn');
+
+  message.style.color = '#dc2626';
+
+  if(!currentPassword || !newPassword){
+    message.textContent = 'Please fill in both password fields.';
+    return;
+  }
+
+  if(newPassword.length < 8){
+    message.textContent = 'New password must be at least 8 characters.';
+    return;
+  }
+
+  if(currentPassword === newPassword){
+    message.textContent = 'New password must be different from current password.';
+    return;
+  }
+
+  saveBtn.disabled = true;
+  saveBtn.textContent = 'Updating...';
+
+  try{
+    const {data:{user},error:userError} =
+      await supabaseClient.auth.getUser();
+
+    if(userError) throw userError;
+    if(!user || !user.email){
+      throw new Error('Please login again.');
+    }
+
+    const {error:verifyError} =
+      await supabaseClient.auth.signInWithPassword({
+        email:user.email,
+        password:currentPassword
+      });
+
+    if(verifyError){
+      throw new Error('Current password is incorrect.');
+    }
+
+    const {error:updateError} =
+  await supabaseClient.auth.updateUser({
+    password:newPassword,
+    current_password:currentPassword
+  });
+
+    if(updateError) throw updateError;
+
+    message.style.color = '#16a34a';
+    message.textContent = 'Password changed successfully!';
+
+    document.getElementById('currentPassword').value = '';
+    document.getElementById('newPassword').value = '';
+
+    setTimeout(closeChangePassword,1500);
+
+  }catch(error){
+    message.style.color = '#dc2626';
+    message.textContent = error.message || 'Unable to change password.';
+  }finally{
+    saveBtn.disabled = false;
+    saveBtn.textContent = 'Change Password';
+  }
+}
+
+// ===== WITHDRAWAL SYSTEM =====
+
+async function getWithdrawalUser(){
+  const { data: { session }, error } =
+    await supabaseClient.auth.getSession();
+
+  if(error) throw error;
+  if(!session) throw new Error('Please login first.');
+
+  return session.user;
+}
+
+async function loadWithdrawalBalance(){
+  const user = await getWithdrawalUser();
+
+  const { data: commissions, error: commissionError } =
+    await supabaseClient
+      .from('commissions')
+      .select('amount,status')
+      .eq('referrer_id', user.id)
+      .in('status', ['approved','paid']);
+
+  if(commissionError) throw commissionError;
+
+  const { data: withdrawals, error: withdrawalError } =
+    await supabaseClient
+      .from('withdrawals')
+      .select('amount,status')
+      .eq('user_id', user.id)
+      .in('status', ['pending','approved']);
+
+  if(withdrawalError) throw withdrawalError;
+
+  const totalCommission = (commissions || [])
+    .reduce((sum,row) => sum + Number(row.amount || 0), 0);
+
+  const reservedAmount = (withdrawals || [])
+    .reduce((sum,row) => sum + Number(row.amount || 0), 0);
+
+  const available = Math.max(0, totalCommission - reservedAmount);
+
+document.getElementById('withdrawalRequestAmount').value =
+  Math.round(available);
+
+  return available;
+}
+async function checkApprovedWithdrawalKYC(){
+  const user = await getWithdrawalUser();
+
+  const { data, error } = await supabaseClient
+    .from('kyc_submissions')
+    .select('id,status,submitted_at')
+    .eq('user_id', user.id)
+    .order('submitted_at', { ascending: false })
+    .limit(1)
+    .maybeSingle();
+
+  if(error) throw error;
+
+  if(!data || (data.status || '').toLowerCase() !== 'approved'){
+    throw new Error(
+      'Withdrawal Request करने से पहले आपका KYC Admin द्वारा Approved होना जरूरी है।'
+    );
+  }
+
+  return true;
+}
+async function openWithdrawal(){
+  const message = document.getElementById('withdrawalModalMessage');
+
+  try{
+    await checkApprovedWithdrawalKYC();
+
+    document.getElementById('withdrawalModal').style.display = 'flex';
+    message.textContent = '';
+
+    await loadWithdrawalBalance();
+  }catch(error){
+    document.getElementById('withdrawalModal').style.display = 'none';
+
+    alert(
+      error.message || 'Unable to open withdrawal request.'
+    );
+  }
+}
+
+function closeWithdrawal(){
+  document.getElementById('withdrawalModal').style.display = 'none';
+}
+
+async function submitWithdrawal(){
+  const amount = Number(
+    document.getElementById('withdrawalRequestAmount').value
+  );
+
+  const message = document.getElementById('withdrawalModalMessage');
+  const button = document.getElementById('submitWithdrawalRequest');
+
+  if(!amount || amount <= 0 || !Number.isInteger(amount)){
+    message.textContent = 'Enter a valid whole-number amount.';
+    return;
+  }
+
+  button.disabled = true;
+  message.textContent = 'Submitting request...';
+
+  try{
+    await checkApprovedWithdrawalKYC();
+
+    const { error } = await supabaseClient.rpc(
+      'request_withdrawal',
+      {
+        p_amount: amount,
+        p_payout_method: 'KYC payout details'
+      }
+    );
+
+    if(error) throw error;
+
+    message.textContent = 'Withdrawal request submitted successfully.';
+    await loadWithdrawalBalance();
+    await loadWithdrawalHistory();
+
+
+  }catch(error){
+    message.textContent = error.message || 'Request failed.';
+  }finally{
+    button.disabled = false;
+  }
+}
+  async function loadAffiliates(){
+  const body = document.getElementById('affiliatesTableBody');
+
+  body.innerHTML =
+    '<tr><td colspan="7" style="padding:20px;text-align:center;">Loading associates...</td></tr>';
+
+  try{
+    const { data, error } = await supabaseClient.rpc(
+      'get_my_affiliates_with_email'
+    );
+
+    if(error) throw error;
+
+    if(!data || !data.length){
+      body.innerHTML =
+        '<tr><td colspan="7" style="padding:20px;text-align:center;color:#667085;">No associates available.</td></tr>';
+      return;
+    }
+
+    body.innerHTML = '';
+
+    data.forEach((row,index) => {
+      const tr = document.createElement('tr');
+
+      const values = [
+        index + 1,
+        row.full_name || '—',
+        row.email || '—',
+        row.enrollment_date
+          ? new Date(row.enrollment_date).toLocaleString()
+          : '—',
+        row.mobile || '—',
+        row.package_name || '—',
+        'Rs. ' + Number(row.amount || 0).toLocaleString()
+      ];
+
+      values.forEach(value => {
+        const td = document.createElement('td');
+        td.style.padding = '12px 8px';
+        td.textContent = value;
+        tr.appendChild(td);
+      });
+
+      body.appendChild(tr);
+    });
+
+  }catch(error){
+    console.error('My Affiliates loading error:',error);
+
+    body.innerHTML =
+      '<tr><td colspan="7" style="padding:20px;text-align:center;">Unable to load associates.</td></tr>';
+  }
+  }
+let trafficRecords = [];
+
+async function loadTraffic(){
+  const body = document.getElementById('trafficTableBody');
+
+  body.innerHTML =
+    '<tr><td colspan="9" style="padding:20px;text-align:center;">Loading traffic records...</td></tr>';
+
+  try{
+    const { data, error } = await supabaseClient.rpc(
+      'get_my_traffic_records'
+    );
+
+    if(error) throw error;
+
+    trafficRecords = data || [];
+    applyTrafficFilters();
+
+  }catch(error){
+    console.error('Traffic loading error:',error);
+
+    body.innerHTML =
+      '<tr><td colspan="9" style="padding:20px;text-align:center;">Unable to load traffic records.</td></tr>';
+  }
+}
+
+function applyTrafficFilters(){
+
+  const body = document.getElementById('trafficTableBody');
+
+  const dateRange =
+    document.getElementById('trafficDateRange').value;
+
+  const packageType =
+    document.getElementById('trafficPackageType').value;
+
+  const search =
+    document.getElementById('trafficSearch').value.toLowerCase().trim();
+
+  const now = new Date();
+
+  const filtered = trafficRecords.filter(row => {
+
+    const joinedDate = row.enrollment_date
+      ? new Date(row.enrollment_date)
+      : null;
+
+    const matchesDate =
+      !dateRange ||
+      dateRange === 'all' ||
+      (joinedDate &&
+       (now - joinedDate) <= Number(dateRange) * 86400000 &&
+       joinedDate <= now);
+
+    const rowPackage = (row.package_name || '')
+      .toLowerCase().replace(' plan','').trim();
+
+    const selectedPackage = packageType
+      .toLowerCase().replace(' plan','').trim();
+
+    const matchesPackage =
+      !packageType || rowPackage === selectedPackage;
+
+    const matchesSearch =
+      !search ||
+      (row.full_name || '').toLowerCase().includes(search) ||
+      (row.email || '').toLowerCase().includes(search) ||
+      (row.mobile || '').toLowerCase().includes(search);
+
+    return matchesDate && matchesPackage && matchesSearch;
+  });
+
+  if(!filtered.length){
+    body.innerHTML =
+      '<tr><td colspan="9" style="padding:20px;text-align:center;color:#667085;">No matching traffic records found.</td></tr>';
+    return;
+  }
+
+  body.innerHTML = '';
+
+  filtered.forEach((row,index) => {
+
+    const tr = document.createElement('tr');
+
+    const values = [
+      index + 1,
+      row.full_name || '—',
+      row.email || '—',
+      row.enrollment_date
+        ? new Date(row.enrollment_date).toLocaleString()
+        : '—',
+      row.mobile || '—',
+      row.package_name || '—',
+      row.sponsor_name || '—',
+      row.member_status || 'Active',
+      'Rs. ' + Number(row.amount || 0).toLocaleString()
+    ];
+
+    values.forEach(value => {
+      const td = document.createElement('td');
+      td.style.padding = '12px 8px';
+      td.textContent = value;
+      tr.appendChild(td);
+    });
+
+    body.appendChild(tr);
+  });
+}
+
+let payoutRecords = [];
+
+async function loadPayoutHistory(){
+  const body = document.getElementById('payoutHistoryBody');
+  body.innerHTML = '';
+
+  try{
+    const user = await getWithdrawalUser();
+
+    const { data, error } = await supabaseClient
+      .from('withdrawals')
+      .select('amount,payout_method,created_at')
+      .eq('user_id', user.id)
+      .eq('status', 'approved')
+      .order('created_at', { ascending:false });
+
+    if(error) throw error;
+
+    payoutRecords = data || [];
+    applyPayoutFilters();
+
+  }catch(error){
+    body.innerHTML =
+      '<tr><td colspan="6" style="padding:20px;text-align:center;">Unable to load payout history.</td></tr>';
+    console.error('Payout history error:', error);
+  }
+}
+
+function applyPayoutFilters(){
+
+  const body = document.getElementById('payoutHistoryBody');
+
+  const fromDate =
+    document.getElementById('payoutFromDate').value;
+
+  const toDate =
+    document.getElementById('payoutToDate').value;
+
+  const dateRange =
+    document.getElementById('payoutDateRange').value;
+
+  const now = new Date();
+
+  const filtered = payoutRecords.filter(row => {
+
+    const paidDate = new Date(row.created_at);
+
+    if(isNaN(paidDate.getTime())) return false;
+
+    if(fromDate){
+      const start = new Date(fromDate + 'T00:00:00');
+      if(paidDate < start) return false;
+    }
+
+    if(toDate){
+      const end = new Date(toDate + 'T23:59:59.999');
+      if(paidDate > end) return false;
+    }
+
+    if(dateRange && dateRange !== 'all'){
+      const days = Number(dateRange);
+      const start = new Date(now);
+      start.setDate(start.getDate() - days);
+
+      if(paidDate < start || paidDate > now) return false;
+    }
+
+    return true;
+  });
+
+  if(!filtered.length){
+    body.innerHTML =
+      '<tr><td colspan="6" style="padding:20px;text-align:center;color:#667085;">No matching payout records found.</td></tr>';
+    return;
+  }
+
+  body.innerHTML = '';
+
+  filtered.forEach((row,index) => {
+
+    const tr = document.createElement('tr');
+
+    const values = [
+      index + 1,
+      new Date(row.created_at).toLocaleString(),
+      'Rs. ' + Number(row.amount || 0).toLocaleString(),
+      row.payout_method || '-',
+      '-',
+      '-'
+    ];
+
+    values.forEach(value => {
+      const td = document.createElement('td');
+      td.style.padding = '12px';
+      td.textContent = value;
+      tr.appendChild(td);
+    });
+
+    body.appendChild(tr);
+  });
+}
+
+async function loadWithdrawalHistory(){
+  const body = document.getElementById('withdrawalHistoryBody');
+
+  body.innerHTML =
+    '<tr><td colspan="4" style="padding:20px;text-align:center;">Loading...</td></tr>';
+
+  try{
+    const user = await getWithdrawalUser();
+
+    const { data, error } = await supabaseClient
+      .from('withdrawals')
+      .select('amount,status,created_at')
+      .eq('user_id', user.id)
+      .order('created_at', { ascending:false });
+
+    if(error) throw error;
+
+    const statusFilter =
+      document.getElementById('withdrawalStatusFilter').value;
+
+    const days =
+      Number(document.getElementById('withdrawalDateRange').value);
+
+    let rows = data || [];
+
+    if(statusFilter !== 'all'){
+      rows = rows.filter(row => {
+        if(statusFilter === 'pending') return row.status === 'pending';
+        if(statusFilter === 'success') return row.status === 'approved';
+        if(statusFilter === 'cancelled') return row.status === 'rejected';
+        return true;
+      });
+    }
+
+    if(days){
+      const cutoff = Date.now() - days * 24 * 60 * 60 * 1000;
+
+      rows = rows.filter(row =>
+        new Date(row.created_at).getTime() >= cutoff
+      );
+    }
+
+    if(!rows.length){
+      body.innerHTML =
+        '<tr><td colspan="4" style="padding:20px;text-align:center;">No withdrawal requests available.</td></tr>';
+      return;
+    }
+
+    body.innerHTML = rows.map((row,index) => {
+      let status = 'Pending';
+
+      if(row.status === 'approved') status = 'Success';
+      if(row.status === 'rejected') status = 'Cancel';
+
+const createdAt = new Date(row.created_at);
+const date = `${createdAt.getFullYear()}-${String(createdAt.getMonth()+1).padStart(2,'0')}-${String(createdAt.getDate()).padStart(2,'0')}`;
+const time = `${String(createdAt.getHours()).padStart(2,'0')}:${String(createdAt.getMinutes()).padStart(2,'0')}:${String(createdAt.getSeconds()).padStart(2,'0')}`;
+            return `
+        <tr>
+<td style="padding:12px 3px;width:13%;font-size:16px;">${index + 1}</td>
+<td style="padding:12px 5px 12px 3px;white-space:nowrap;font-size:16px;">Rs. ${Math.round(Number(row.amount)).toLocaleString()}</td>
+  <td style="padding:12px 3px;">
+    <span class="withdrawal-status ${row.status === 'approved' ? 'success' : row.status === 'rejected' ? 'cancel' : 'pending'}">${status}</span>
+  </td>
+  <td style="padding:12px 3px;white-space:nowrap;font-size:16px;">${date}<br>${time}</td>
+</tr>
+      `;
+    }).join('');
+
+  }catch(error){
+    body.innerHTML =
+      '<tr><td colspan="4" style="padding:20px;text-align:center;">Unable to load withdrawal history.</td></tr>';
+
+    console.error('Withdrawal history error:', error);
+  }
+}
+
+document.getElementById('openWithdrawalModal')
+  .addEventListener('click', openWithdrawal);
+
+document.getElementById('closeWithdrawalModal')
+  .addEventListener('click', closeWithdrawal);
+
+document.getElementById('withdrawalModalX')
+  .addEventListener('click', closeWithdrawal);
+
+document.getElementById('submitWithdrawalRequest')
+  .addEventListener('click', submitWithdrawal);
+
+loadWithdrawalHistory();
+loadPayoutHistory();
+// ===== END WITHDRAWAL SYSTEM ===== 
 async function logout(){
  const {error}=await supabaseClient.auth.signOut();
 
  if(error){
-  alert('Logout failed. Please try again.');
-  return;
+  alert('Logout failed. Please try again.');
+  return;
  }
 
  window.location.href='index.html';
