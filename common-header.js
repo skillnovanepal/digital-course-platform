@@ -30,6 +30,7 @@ style.textContent = `
   z-index:1000;
   background:#fffffffa;
   box-shadow:0 3px 18px #071b4910;
+  padding:0;
 }
 .sr-navbar{
   width:min(1160px,92%);
