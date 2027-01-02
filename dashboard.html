@@ -30,7 +30,7 @@ header{background:#fff;padding:16px 20px;display:flex;align-items:center;justify
   }
 }
 .menu-btn{font-size:25px;border:0;background:none;cursor:pointer}
- 
+
 .header-actions{
  display:flex;
  align-items:center;
@@ -93,7 +93,7 @@ flex-shrink:0;
  background:#eaf0ff;
  color:#2457d6;
 }
- 
+
 .layout{display:flex;min-height:calc(100vh - 60px)}
 .sidebar{width:245px;background:#fff;padding:18px;border-right:1px solid #e5e7eb}
 .sidebar button{display:block;width:100%;text-align:left;padding:13px;border:0;border-radius:8px;background:none;font-size:15px;margin-bottom:5px;cursor:pointer;color:#344054}
@@ -107,8 +107,7 @@ h2{margin-top:0}
 .income-card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:18px}
 .income-card p{color:#667085;font-size:13px;margin:0 0 12px}
 .income-card strong{font-size:22px}
- 
- 
+
 .income-chart-card{
  background:#fff;
  border:1px solid #e5e7eb;
@@ -146,7 +145,7 @@ h2{margin-top:0}
  font-size:14px;
  line-height:1.6;
 }
- 
+
 .member-profile{
  display:flex;
  align-items:center;
@@ -200,7 +199,7 @@ h2{margin-top:0}
   grid-template-columns:1fr;
  }
 }
- 
+
 .course-card{background:#fff;border:1px solid #e5e7eb;padding:18px;border-radius:12px;margin-bottom:12px}
 .
 .copy-btn{
@@ -458,12 +457,12 @@ h2{margin-top:0}
 }
 
 .course-play-btn{
- 
+
  position:absolute;
  top:50%;
  left:50%;
  transform:translate(-50%,-50%);
- 
+
  width:52px;
  height:52px;
  border:0;
@@ -507,7 +506,7 @@ h2{margin-top:0}
   font-size:13px;
  }
 }
- 
+
 /* Affiliate Dashboard Final Design */
 
 /* Affiliate Dashboard - Final Design */
@@ -580,6 +579,7 @@ flex-shrink:0;
 
 .affiliate-member-card .copy-btn{
  width:26px;
+  
  height:26px;
  min-width:26px;
  padding:0;
@@ -1118,4 +1118,1630 @@ margin-right:auto;
   background:#fff;
   font-size:14px;
   color:#172033;
-  box-sizin
+  box-sizing:border-box;
+}
+
+#link .kyc-submit-btn,
+#payouts .kyc-submit-btn,
+#withdrawal .kyc-submit-btn,
+#traffic .kyc-submit-btn {
+  width:100%;
+  min-height:46px;
+  border:0;
+  border-radius:8px;
+  background:#2457d6;
+  color:#fff;
+  font-size:15px;
+  font-weight:700;
+  cursor:pointer;
+  margin-top:20px;
+}
+
+#link .kyc-subheading,
+#payouts .kyc-subheading,
+#withdrawal .kyc-subheading,
+#traffic .kyc-subheading {
+  font-size:17px;
+  font-weight:700;
+  margin:0 0 10px;
+  color:#172033;
+}
+
+@media(max-width:600px){
+  #link .kyc-card,
+  #payouts .kyc-card,
+  #withdrawal .kyc-card,
+  #traffic .kyc-card {
+    padding:15px;
+  }
+
+  #link .kyc-grid,
+  #payouts .kyc-grid,
+  #withdrawal .kyc-grid,
+  #traffic .kyc-grid {
+    grid-template-columns:1fr;
+  }
+}
+
+/* Mobile Hamburger Menu Design */
+@media (max-width:700px){
+
+  header{
+  position:sticky;
+  top:0;
+  z-index:1002;
+  }
+
+  .sidebar.open{
+    display:block;
+    position:fixed;
+    top:75px;
+    left:12px;
+    right:12px;
+    width:auto;
+    max-height:55vh;
+    overflow-y:auto;
+    background:#ffffff;
+    border:1px solid #d0d5dd;
+    border-radius:12px;
+    padding:12px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.18);
+    z-index:1001;
+  }
+
+  .sidebar button{
+    width:100%;
+    display:block;
+    text-align:left;
+    font-size:15px;
+    font-weight:700;
+    padding:13px;
+    margin-bottom:8px;
+    background:#ffffff;
+    border:1px solid #d0d5dd;
+    border-radius:8px;
+  }
+
+  .sidebar button:last-child{
+    margin-bottom:0;
+  }
+}
+
+/* Dark Blue Mobile Sidebar */
+@media (max-width:700px){
+
+  .sidebar.open{
+    display:block;
+    position:fixed;
+    top:75px;
+    left:0;
+    right:auto;
+    width:72vw;
+    max-width:340px;
+    height:calc(100vh - 75px);
+    height:calc(100dvh - 75px);
+    max-height:none;
+    overflow-y:auto;
+    background:#102A56;
+    border:0;
+    border-radius:0 12px 0 0;
+    padding:12px;
+    box-shadow:4px 0 20px rgba(0,0,0,0.25);
+    z-index:1001;
+  }
+
+  .sidebar button{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    width:100%;
+    text-align:left;
+    padding:13px 12px;
+    margin-bottom:6px;
+    background:transparent;
+    color:#ffffff;
+    border:0;
+    border-radius:9px;
+    font-size:14px;
+    font-weight:700;
+  }
+
+  .sidebar button.active,
+  .sidebar button:hover{
+    background:#244B7A;
+    color:#ffffff;
+  }
+
+  .menu-icon{
+    width:24px;
+    min-width:24px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    font-size:17px;
+  }
+
+  .sidebar button:last-child{
+    margin-bottom:0;
+  }
+
+  .sidebar::-webkit-scrollbar{
+    width:5px;
+  }
+
+  .sidebar::-webkit-scrollbar-thumb{
+    background:#5279A8;
+    border-radius:10px;
+  }
+}
+ 
+</style>
+</head>
+<body>
+
+<header>
+ <div class="brand">
+  <img src="logo.png" alt="Skill Nova Nepal" class="brand-logo">
+ </div>
+ <div class="header-actions">
+  <div class="profile-menu">
+   <button class="profile-trigger" onclick="toggleProfileMenu()" aria-label="Profile menu">👤</button>
+   <div class="profile-dropdown" id="profileDropdown">
+    <button onclick="changePassword()">Change Password</button>
+    <button onclick="logout()">Logout</button>
+   </div>
+  </div>
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+ </div>
+</header>
+
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+
+<button class="active" onclick="showPage('courses',this)"><span class="menu-icon">📚</span>My Courses</button>
+<button onclick="showPage('affiliate',this)"><span class="menu-icon">📊</span>Affiliate Dashboard</button>
+<button onclick="showPage('profile',this)"><span class="menu-icon">👤</span>Profile</button>
+<button onclick="showPage('kyc',this)"><span class="menu-icon">🛡️</span>KYC</button>
+<button onclick="showPage('bank',this)"><span class="menu-icon">🏦</span>Bank Details</button>
+<button onclick="showPage('plan',this)"><span class="menu-icon">📦</span>Plan</button>
+<button onclick="showPage('link',this)"><span class="menu-icon">🔗</span>Affiliate Link</button>
+<button onclick="showPage('payouts',this)"><span class="menu-icon">💰</span>Payouts</button>
+<button onclick="showPage('withdrawal',this)"><span class="menu-icon">💸</span>Withdrawal Request</button>
+<button onclick="showPage('affiliates',this)"><span class="menu-icon">👥</span>My Affiliates</button>
+<button onclick="showPage('traffic',this)"><span class="menu-icon">📈</span>Traffic</button>
+<button onclick="showPage('marketing',this)"><span class="menu-icon">📣</span>Marketing Material</button>
+<button onclick="showPage('social',this)"><span class="menu-icon">🌐</span>Social Media Handles</button>
+<button onclick="showPage('webinar',this)"><span class="menu-icon">🎥</span>Upcoming Webinar</button>
+<button onclick="showPage('training',this)"><span class="menu-icon">🎓</span>Training</button>
+<button onclick="showPage('certificate',this)"><span class="menu-icon">🏅</span>Certificate</button>
+
+</aside>
+
+<main>
+<section class="page active" id="courses">
+ <h2>My Courses</h2>
+ <p>Welcome to your learning area.</p>
+
+<div class="course-grid" id="courseCards"></div>
+<div class="course-player-card" id="coursePlayer" style="display:none;">
+
+ <div class="course-player-top">
+  <strong id="courseTitle">Communication Skills</strong>
+  <button class="fullscreen-btn" onclick="openCourseFullscreen()">
+   View Full Screen
+  </button>
+ </div>
+
+ <div class="video-placeholder" id="videoArea">
+  <button onclick="alert('Course video will be available after YouTube upload.')">▶</button>
+  <strong id="currentModuleTitle">Module - 1 | Communication Skills</strong>
+  <small>Course video will be added soon</small>
+ </div>
+
+ <div class="module-nav">
+  <button onclick="changeModule(-1)">« Previous</button>
+  <span id="moduleNumber">1 / 15</span>
+  <button onclick="changeModule(1)">Next »</button>
+ </div>
+
+ <div class="module-list">
+  <h3 id="moduleListTitle">Communication Skills</h3>
+  <div id="communicationModules"></div>
+ </div>
+
+</div>
+
+</section>
+
+<section class="page" id="affiliate">
+
+ <div class="affiliate-member-card">
+  <div class="member-profile">
+   <div class="member-avatar">👤</div>
+
+   <div class="member-details">
+    <div>
+     <strong id="memberName">Loading...</strong>
+    </div>
+
+    <div>
+     <span class="member-plan-badge" id="memberPlan">Loading...</span>
+    </div>
+
+    <div>
+     <p>ID: <strong id="memberId">Loading...</strong>
+      <button class="copy-btn" onclick="copyMemberId()" title="Copy ID" aria-label="Copy ID">
+ <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="8" y="8" width="12" height="12" rx="2"/>
+  <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/>
+ </svg>
+      </button>
+     </p>
+    </div>
+   </div>
+  </div>
+ </div>
+
+ <div class="income-grid">
+  <div class="income-card">
+    <div class="earning-symbol">रु.</div>
+    <div class="earning-info">
+      <strong>0</strong>
+      <p>Today's Earning</p>
+    </div>
+  </div>
+
+  <div class="income-card">
+    <div class="earning-symbol">रु.</div>
+    <div class="earning-info">
+      <strong>0</strong>
+      <p>Last 7 Days Earning</p>
+    </div>
+  </div>
+
+  <div class="income-card">
+    <div class="earning-symbol">रु.</div>
+    <div class="earning-info">
+      <strong>0</strong>
+      <p>Last 30 Days Earning</p>
+    </div>
+  </div>
+
+  <div class="income-card">
+    <div class="earning-symbol">रु.</div>
+    <div class="earning-info">
+      <strong>0</strong>
+      <p>All Time Earning</p>
+    </div>
+  </div>
+
+ </div>
+
+ <div class="income-chart-card">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+   <h3>Income Activity</h3>
+   <span style="font-size:11px;background:#f1f5f9;color:#64748b;padding:5px 10px;border-radius:6px;">No Data</span>
+  </div>
+
+  <p>Track your affiliate income over time.</p>
+
+  <div class="chart-empty">
+   <div class="chart-icon">📊</div>
+   <strong>No income data yet</strong>
+   <p>Your income graph will appear here after successful affiliate sales.</p>
+  </div>
+ </div>
+
+</section>
+
+<section class="page" id="profile">
+  <h2>User Profile</h2>
+
+  <div class="profile-card">
+    <h3 class="profile-section-title">Sponsor Information</h3>
+
+    <div class="profile-field">
+      <label>Name</label>
+      <input id="sponsorName" type="text" value="Loading..." readonly>
+    </div>
+
+    <div class="profile-field">
+      <label>Email</label>
+      <input id="sponsorEmail" type="email" value="Loading..." readonly>
+    </div>
+
+    <div class="profile-field">
+      <label>Phone</label>
+      <input id="sponsorPhone" type="text" value="Loading..." readonly>
+    </div>
+
+    <div class="profile-field">
+      <label>Photo</label>
+      <div class="sponsor-photo" id="sponsorPhoto">No Image</div>
+    </div>
+  </div>
+
+  <div class="profile-card">
+    <h3 class="profile-section-title">Personal Information</h3>
+
+    <div class="profile-field">
+      <label>Registration Date</label>
+      <input id="registrationDate" type="text" value="Loading..." readonly>
+    </div>
+
+    <div class="profile-field">
+      <label>Name <span class="required-star">*</span></label>
+      <input id="profileFullName" type="text" readonly>
+    </div>
+
+    <div class="profile-field">
+      <label>Email <span class="required-star">*</span></label>
+      <input id="profileEmail" type="email" readonly>
+    </div>
+
+    <div class="profile-field">
+      <label>Phone <span class="required-star">*</span></label>
+      <input id="profilePhone" type="tel" placeholder="Enter Mobile Number" required>
+    </div>
+
+    <div class="profile-field">
+      <label>Gender <span class="required-star">*</span></label>
+      <select id="profileGender" required>
+        <option value="">Select Gender</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+      </select>
+    </div>
+
+    <div class="profile-field">
+      <label>Date of Birth</label>
+      <input id="profileDob" type="date">
+    </div>
+
+    <div class="profile-field">
+      <label>Address</label>
+      <textarea id="profileAddress" rows="3" placeholder="Enter Address"></textarea>
+    </div>
+
+    <div class="profile-field">
+      <label>City <span class="required-star">*</span></label>
+      <input id="profileCity" type="text" placeholder="Enter City" required>
+    </div>
+
+    <div class="profile-field">
+      <label>ZIP Code <span class="required-star">*</span></label>
+      <input id="profileZip" type="text" placeholder="Enter ZIP Code" required>
+    </div>
+
+    <div class="profile-field">
+      <label>Avatar</label>
+      <input id="profileAvatar" type="file" accept="image/jpeg,image/png,image/webp">
+      <div class="avatar-preview" id="profileAvatarPreview">
+        No Image Available
+      </div>
+    </div>
+
+    <button class="save-profile-btn" type="button" id="saveProfileBtn">
+      Save Changes
+    </button>
+
+    <div class="profile-footer">
+      © 2026 Skill Nova Nepal<br>
+      All Rights Reserved
+    </div>
+  </div>
+</section>
+
+<section class="page" id="kyc">
+  <h2 class="kyc-heading">User Profile</h2>
+  <h3 class="kyc-subheading">KYC INFORMATION</h3>
+  <hr class="kyc-divider">
+
+  <div class="kyc-card">
+    <form id="kycForm" onsubmit="event.preventDefault();">
+
+      <div class="kyc-grid">
+
+        <div class="kyc-field">
+          <label>Name <span class="required-star">*</span></label>
+          <input type="text" id="kycFullName" placeholder="Enter your full name" required>
+        </div>
+
+        <div class="kyc-field">
+          <label>Father Name <span class="required-star">*</span></label>
+          <input type="text" id="kycFatherName" placeholder="Enter father name" required>
+        </div>
+
+        <div class="kyc-field">
+          <label>Grandfather Name <span class="required-star">*</span></label>
+          <input type="text" id="kycGrandfatherName" placeholder="Enter grandfather name" required>
+        </div>
+
+        <div class="kyc-field">
+          <label>WhatsApp Number <span class="required-star">*</span></label>
+          <input type="tel" id="kycWhatsapp" placeholder="Enter WhatsApp number" required>
+        </div>
+
+        <div class="kyc-field">
+          <label>PAN Number (Optional)</label>
+<input type="text" id="kycPanNumber" placeholder="Enter PAN number">
+        </div>
+
+      </div>
+
+      <hr class="kyc-divider">
+
+      <div class="kyc-upload-grid">
+
+        <div class="kyc-field">
+          <label>QR Code</label>
+          <label class="kyc-upload-box">
+            <span id="qrText">Upload QR Code</span>
+            <img id="qrPreview" alt="QR Code Preview" style="display:none">
+            <input type="file" id="kycQrFile" accept="image/*" hidden onchange="previewKycImage(event,'qrPreview','qrText')">
+          </label>
+        </div>
+
+        <div class="kyc-field">
+          <label>Citizenship Front Image <span class="required-star">*</span></label>
+          <label class="kyc-upload-box">
+            <span id="frontText">Upload Front Image</span>
+            <img id="frontPreview" alt="Citizenship Front Preview" style="display:none">
+            <input type="file" id="kycCitizenshipFront" accept="image/*" required hidden onchange="previewKycImage(event,'frontPreview','frontText')">
+          </label>
+        </div>
+
+        <div class="kyc-field">
+          <label>Citizenship Back Image <span class="required-star">*</span></label>
+          <label class="kyc-upload-box">
+            <span id="backText">Upload Back Image</span>
+            <img id="backPreview" alt="Citizenship Back Preview" style="display:none">
+            <input type="file" id="kycCitizenshipBack" accept="image/*" required hidden onchange="previewKycImage(event,'backPreview','backText')">
+          </label>
+        </div>
+
+        <div class="kyc-field">
+          <label>PAN Image</label>
+          <label class="kyc-upload-box">
+            <span id="panText">Upload PAN Image</span>
+            <img id="panPreview" alt="PAN Image Preview" style="display:none">
+            <input type="file" id="kycPanImage" accept="image/*" hidden onchange="previewKycImage(event,'panPreview','panText')">
+          </label>
+        </div>
+
+      </div>
+
+      <hr class="kyc-divider">
+
+<div class="kyc-grid">
+  <div class="kyc-field">
+    <label>Type <span class="required-star">*</span></label>
+    <select id="paymentType" required onchange="togglePaymentFields()">
+      <option value="eSewa" selected>eSewa</option>
+      <option value="Khalti">Khalti</option>
+      <option value="Bank">Bank</option>
+    </select>
+  </div>
+</div>
+
+<div id="walletFields" class="kyc-grid" style="display:grid;">
+  <div class="kyc-field">
+    <label>Account Name <span class="required-star">*</span></label>
+    <input type="text" id="kycWalletAccountName" placeholder="Enter account name">
+  </div>
+  <div class="kyc-field">
+    <label>Account Number <span class="required-star">*</span></label>
+    <input type="text" id="kycWalletAccountNumber" placeholder="Enter account number">
+  </div>
+</div>
+
+<div id="bankFields" class="kyc-grid" style="display:none;">
+  <div class="kyc-field">
+    <label>Bank Holder Name <span class="required-star">*</span></label>
+    <input type="text" id="kycBankHolderName" placeholder="Enter bank holder name">
+  </div>
+  <div class="kyc-field">
+    <label>Bank Name <span class="required-star">*</span></label>
+    <input type="text" id="kycBankName" placeholder="Enter bank name">
+  </div>
+  <div class="kyc-field">
+    <label>Account Number <span class="required-star">*</span></label>
+    <input type="text" id="kycBankAccountNumber" placeholder="Enter account number">
+  </div>
+  <div class="kyc-field">
+    <label>Branch Name <span class="required-star">*</span></label>
+    <input type="text" id="kycBranchName" placeholder="Enter branch name">
+  </div>
+</div>
+
+<p id="kycMessage" style="margin:10px 0; text-align:center;"></p>
+      <button type="submit" id="kycSubmitBtn" class="kyc-submit-btn">Save Changes</button>
+
+    </form>
+    <div id="kycStatusBox" style="display:none; margin:15px 0; padding:12px 15px; border:1px solid #16a34a; border-radius:6px; color:#15803d; text-align:center; font-weight:600;">
+  <p id="kycStatusText">KYC already verified. You cannot change your details.</p>
+    </div>
+</div>
+  </div>
+</section>
+
+<script>
+function previewKycImage(event, previewId, textId){
+  const file = event.target.files[0];
+  if(!file) return;
+
+  const reader = new FileReader();
+
+  reader.onload = function(e){
+    const preview = document.getElementById(previewId);
+    preview.src = e.target.result;
+    preview.style.display = 'block';
+    document.getElementById(textId).style.display = 'none';
+  };
+
+  reader.readAsDataURL(file);
+}
+
+function togglePaymentFields(){
+  const type = document.getElementById('paymentType').value;
+  const wallet = document.getElementById('walletFields');
+  const bank = document.getElementById('bankFields');
+
+  const isWallet = type === 'eSewa' || type === 'Khalti';
+  const isBank = type === 'Bank';
+
+  wallet.style.display = isWallet ? 'grid' : 'none';
+  bank.style.display = isBank ? 'grid' : 'none';
+
+  wallet.querySelectorAll('input').forEach(input => {
+    input.required = isWallet;
+  });
+
+  bank.querySelectorAll('input').forEach(input => {
+    input.required = isBank;
+  });
+}
+togglePaymentFields();
+
+</script>
+
+<section class="page" id="bank">
+  <h2 class="kyc-heading">Bank Account Information</h2>
+
+  <div class="profile-card">
+
+    <div class="profile-field">
+      <label>Holder Name</label>
+      <input type="text" placeholder="Account Holder Name">
+    </div>
+
+    <div class="profile-field">
+      <label>Branch Name</label>
+      <input type="text" placeholder="Branch Name...">
+    </div>
+
+    <div class="profile-field">
+      <label>Account Number</label>
+      <input type="text" placeholder="Account Number">
+    </div>
+
+    <div class="profile-field">
+      <label>Bank Name</label>
+      <input type="text" placeholder="Bank Name">
+    </div>
+
+    <div class="profile-field">
+      <label>E-Sewa Payment Number</label>
+      <input type="text" placeholder="E-Sewa Payment Number...">
+
+      pan_image_path: panPath,
+      payment_type: paymentType,
+      account_name: accountName,
+      account_number: accountNumber,
+      bank_holder_name: bankHolderName,
+      bank_name: bankName,
+      bank_account_number: bankAccountNumber,
+      bank_branch: bankBranch
+    };
+
+    const { error: kycError } = await supabaseClient
+      .from('kyc_applications')
+      .insert(kycData);
+
+    if (kycError) throw kycError;
+
+    message.textContent = 'KYC submitted successfully!';
+    message.style.color = '#16a34a';
+
+  } catch (error) {
+    message.textContent = error.message || 'Something went wrong.';
+    message.style.color = '#dc2626';
+
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Save Changes';
+  }
+});
+
+
+async function loadKycStatus(){
+  const { data: sessionData } = await supabaseClient.auth.getSession();
+  const session = sessionData.session;
+
+  if(!session) return;
+
+  const { data, error } = await supabaseClient
+    .from('kyc_applications')
+    .select('status')
+    .eq('user_id', session.user.id)
+    .maybeSingle();
+
+  if(error){
+    console.error(error);
+    return;
+  }
+
+  if(data && data.status === 'approved'){
+    document.getElementById('kycForm').style.display = 'none';
+    document.getElementById('kycStatusBox').style.display = 'block';
+    document.getElementById('kycStatusText').textContent =
+      'KYC already verified. You cannot change your details.';
+  }
+}
+
+loadKycStatus();
+
+</script>
+
+<section class="page" id="plan">
+  <h2>My Plan</h2>
+  <div class="card">
+    <h3>Current Plan</h3>
+    <p id="currentPlanName">Loading...</p>
+    <p id="currentPlanPrice">Loading...</p>
+  </div>
+</section>
+
+<script>
+async function loadCurrentPlan(){
+  const { data: sessionData } = await supabaseClient.auth.getSession();
+  const session = sessionData.session;
+
+  if(!session) return;
+
+  const { data, error } = await supabaseClient
+    .from('profiles')
+    .select('selected_plan')
+    .eq('id', session.user.id)
+    .maybeSingle();
+
+  if(error){
+    console.error(error);
+    return;
+  }
+
+  if(data){
+    document.getElementById('currentPlanName').textContent =
+      data.selected_plan || 'No Plan Selected';
+  }
+}
+
+loadCurrentPlan();
+</script>
+
+<script>
+function toggleMenu(){
+  document.getElementById('sidebar').classList.toggle('open');
+}
+
+function toggleProfileMenu(){
+  document.getElementById('profileDropdown').classList.toggle('show');
+}
+
+function showPage(pageId, button){
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  });
+
+  document.querySelectorAll('.sidebar button').forEach(btn => {
+    btn.classList.remove('active');
+  });
+
+  document.getElementById(pageId).classList.add('active');
+
+  if(button){
+    button.classList.add('active');
+  }
+
+  document.getElementById('sidebar').classList.remove('open');
+}
+
+function logout(){
+  supabaseClient.auth.signOut().then(() => {
+    window.location.href = 'index.html';
+  });
+}
+
+function changePassword(){
+  window.location.href = 'change-password.html';
+}
+
+function copyMemberId(){
+  const memberId = document.getElementById('memberId').textContent;
+  navigator.clipboard.writeText(memberId);
+  alert('Member ID copied!');
+}
+</script>
+
+<script>
+async function loadProfile(){
+  const { data: sessionData } = await supabaseClient.auth.getSession();
+  const session = sessionData.session;
+
+  if(!session) return;
+
+  const { data, error } = await supabaseClient
+    .from('profiles')
+    .select('*')
+    .eq('id', session.user.id)
+    .maybeSingle();
+
+  if(error){
+    console.error(error);
+    return;
+  }
+
+  if(!data) return;
+
+  document.getElementById('profileFullName').value = data.full_name || '';
+  document.getElementById('profileEmail').value = session.user.email || '';
+  document.getElementById('profilePhone').value = data.phone || '';
+  document.getElementById('profileGender').value = data.gender || '';
+  document.getElementById('profileDob').value = data.date_of_birth || '';
+  document.getElementById('profileAddress').value = data.address || '';
+  document.getElementById('profileCity').value = data.city || '';
+  document.getElementById('profileZip').value = data.zip_code || '';
+
+  document.getElementById('sponsorName').value = data.sponsor_name || 'Not Available';
+  document.getElementById('sponsorEmail').value = data.sponsor_email || 'Not Available';
+  document.getElementById('sponsorPhone').value = data.sponsor_phone || 'Not Available';
+
+  document.getElementById('memberName').textContent = data.full_name || 'Member';
+  document.getElementById('memberId').textContent = data.member_id || 'Not Available';
+  document.getElementById('memberPlan').textContent = data.selected_plan || 'No Plan';
+}
+
+loadProfile();
+
+document.getElementById('saveProfileBtn').addEventListener('click', async function(){
+
+  const { data: sessionData } = await supabaseClient.auth.getSession();
+  const session = sessionData.session;
+
+  if(!session){
+    alert('Please login first.');
+    return;
+  }
+
+  const updates = {
+    full_name: document.getElementById('profileFullName').value.trim(),
+    phone: document.getElementById('profilePhone').value.trim(),
+    gender: document.getElementById('profileGender').value,
+    date_of_birth: document.getElementById('profileDob').value || null,
+    address: document.getElementById('profileAddress').value.trim(),
+    city: document.getElementById('profileCity').value.trim(),
+    zip_code: document.getElementById('profileZip').value.trim()
+  };
+
+  const { error } = await supabaseClient
+    .from('profiles')
+    .update(updates)
+    .eq('id', session.user.id);
+
+  if(error){
+    alert(error.message);
+    return;
+  }
+
+  alert('Profile updated successfully!');
+});
+</script>
+
+<script>
+async function loadAffiliateData(){
+  const { data: sessionData } = await supabaseClient.auth.getSession();
+  const session = sessionData.session;
+
+  if(!session) return;
+
+  const { data, error } = await supabaseClient
+    .from('profiles')
+    .select('member_id, referral_code, selected_plan, full_name')
+    .eq('id', session.user.id)
+    .maybeSingle();
+
+  if(error){
+    console.error(error);
+    return;
+  }
+
+  if(!data) return;
+
+  document.getElementById('memberId').textContent = data.member_id || '';
+  document.getElementById('memberName').textContent = data.full_name || '';
+  document.getElementById('memberPlan').textContent = data.selected_plan || '';
+
+  document.getElementById('myReferralCode').value = data.referral_code || '';
+
+  const referralLink = new URL('index.html', window.location.href);
+  referralLink.searchParams.set('ref', data.referral_code || '');
+  referralLink.hash = 'register';
+
+  document.getElementById('myReferralLink').value = referralLink.href;
+}
+
+loadAffiliateData();
+</script>
+
+<script>
+async function loadPayoutHistory(){
+  const { data: sessionData } = await supabaseClient.auth.getSession();
+  const session = sessionData.session;
+
+  if(!session) return;
+
+  const { data, error } = await supabaseClient
+    .from('commissions')
+    .select('*')
+    .eq('referrer_user_id', session.user.id)
+    .order('created_at', { ascending:false });
+
+  if(error){
+    console.error(error);
+    return;
+  }
+
+  const tbody = document.getElementById('payoutHistoryBody');
+
+  if(!data || data.length === 0) return;
+
+  tbody.innerHTML = '';
+
+  data.forEach((item, index) => {
+    const row = document.createElement('tr');
+
+    row.innerHTML = `
+      <td style="padding:12px;">${index + 1}</td>
+      <td style="padding:12px;">${new Date(item.created_at).toLocaleDateString()}</td>
+      <td style="padding:12px;">RS ${item.amount}</td>
+      <td style="padding:12px;">-</td>
+      <td style="padding:12px;">-</td>
+      <td style="padding:12px;">-</td>
+    `;
+
+    tbody.appendChild(row);
+  });
+}
+
+loadPayoutHistory();
+</script>
+
+<script>
+async function loadWithdrawalHistory(){
+  const { data: sessionData } = await supabaseClient.auth.getSession();
+  const session = sessionData.session;
+
+  if(!session) return;
+
+  const { data, error } = await supabaseClient
+    .from('withdrawal_requests')
+    .select('*')
+    .eq('user_id', session.user.id)
+    .order('created_at', { ascending:false });
+
+  if(error){
+    console.error(error);
+    return;
+  }
+
+  const tbody = document.getElementById('withdrawalHistoryBody');
+
+  if(!data || data.length === 0) return;
+
+  tbody.innerHTML = '';
+
+  data.forEach((item, index) => {
+    const row = document.createElement('tr');
+
+    row.innerHTML = `
+      <td style="padding:12px;">${index + 1}</td>
+      <td style="padding:12px;">RS ${item.amount}</td>
+      <td style="padding:12px;">${item.status}</td>
+      <td style="padding:12px;">${new Date(item.created_at).toLocaleDateString()}</td>
+    `;
+
+    tbody.appendChild(row);
+  });
+}
+
+loadWithdrawalHistory();
+</script>
+
+<script>
+async function loadAffiliateMembers(){
+  const { data: sessionData } = await supabaseClient.auth.getSession();
+  const session = sessionData.session;
+
+  if(!session) return;
+
+  const { data, error } = await supabaseClient
+    .from('profiles')
+    .select('full_name, email, phone, selected_plan, created_at')
+    .eq('referred_by', session.user.id)
+    .order('created_at', { ascending:false });
+
+  if(error){
+    console.error(error);
+    return;
+  }
+
+  const tbody = document.getElementById('affiliatesTableBody');
+
+  if(!data || data.length === 0) return;
+
+  tbody.innerHTML = '';
+
+  data.forEach((item, index) => {
+    const row = document.createElement('tr');
+
+    row.innerHTML = `
+      <td style="padding:12px;">${index + 1}</td>
+      <td style="padding:12px;">${item.full_name || '-'}</td>
+      <td style="padding:12px;">${item.email || '-'}</td>
+      <td style="padding:12px;">${new Date(item.created_at).toLocaleString()}</td>
+      <td style="padding:12px;">${item.phone || '-'}</td>
+      <td style="padding:12px;">${item.selected_plan || '-'}</td>
+      <td style="padding:12px;">-</td>
+    `;
+
+    tbody.appendChild(row);
+  });
+}
+
+loadAffiliateMembers();
+</script>
+
+<script>
+async function loadTrafficData(){
+  const { data: sessionData } = await supabaseClient.auth.getSession();
+  const session = sessionData.session;
+
+  if(!session) return;
+
+  const { data, error } = await supabaseClient
+    .from('profiles')
+    .select('full_name, email, phone, selected_plan, created_at, referred_by')
+    .eq('referred_by', session.user.id)
+    .order('created_at', { ascending:false });
+
+  if(error){
+    console.error(error);
+    return;
+  }
+
+  const tbody = document.getElementById('trafficTableBody');
+
+  if(!data || data.length === 0) return;
+
+  tbody.innerHTML = '';
+
+  data.forEach((item, index) => {
+    const row = document.createElement('tr');
+
+    row.innerHTML = `
+      <td style="padding:12px;">${index + 1}</td>
+      <td style="padding:12px;">${item.full_name || '-'}</td>
+      <td style="padding:12px;">${item.email || '-'}</td>
+      <td style="padding:12px;">${new Date(item.created_at).toLocaleDateString()}</td>
+      <td style="padding:12px;">${item.phone || '-'}</td>
+      <td style="padding:12px;">${item.selected_plan || '-'}</td>
+      <td style="padding:12px;">-</td>
+      <td style="padding:12px;">1</td>
+      <td style="padding:12px;">-</td>
+    `;
+
+    tbody.appendChild(row);
+  });
+}
+
+loadTrafficData();
+</script>
+
+      pan_card_path: panPath,
+      payment_type: paymentType,
+      account_name: accountName,
+      account_number: accountNumber,
+      bank_holder_name: bankHolderName,
+      bank_name: bankName,
+      bank_account_number: bankAccountNumber,
+      bank_branch: bankBranch,
+      status: 'pending'
+    };
+
+    const { error: insertError } = await supabaseClient
+      .from('kyc_submissions')
+      .insert([kycData]);
+
+    if (insertError) throw insertError;
+
+    message.textContent = 'KYC submitted successfully! Status: Pending.';
+    message.style.color = 'green';
+
+    document.getElementById('kycForm').reset();
+
+  } catch (error) {
+    message.textContent = error.message;
+    message.style.color = 'red';
+    console.error('KYC Submission Error:', error);
+
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Save Changes';
+  }
+});
+  
+async function loadKYCStatus() {
+  const statusBox = document.getElementById('kycStatusBox');
+  const statusText = document.getElementById('kycStatusText');
+  const submitBtn = document.getElementById('kycSubmitBtn');
+
+  try {
+    const { data: { session } } = await supabaseClient.auth.getSession();
+    if (!session) return;
+
+    const { data, error } = await supabaseClient
+      .from('kyc_submissions')
+      .select('*')
+      .eq('user_id', session.user.id)
+      .order('submitted_at', { ascending: false })
+      .limit(1)
+      .maybeSingle();
+
+    if (error) throw error;
+    if (!data) return;
+
+    document.getElementById('kycFullName').value = data.full_name || '';
+    document.getElementById('kycFatherName').value = data.father_name || '';
+    document.getElementById('kycGrandfatherName').value = data.grandfather_name || '';
+    document.getElementById('kycWhatsapp').value = data.whatsapp_number || '';
+    document.getElementById('kycPanNumber').value = data.pan_number || '';
+
+    document.getElementById('paymentType').value = data.payment_type || 'eSewa';
+    togglePaymentFields();
+
+    document.getElementById('kycWalletAccountName').value = data.account_name || '';
+    document.getElementById('kycWalletAccountNumber').value = data.account_number || '';
+    document.getElementById('kycBankHolderName').value = data.bank_holder_name || '';
+    document.getElementById('kycBankName').value = data.bank_name || '';
+    document.getElementById('kycBankAccountNumber').value = data.bank_account_number || '';
+    document.getElementById('kycBranchName').value = data.bank_branch || '';
+
+    const status = (data.status || '').toLowerCase();
+
+    if (status === 'approved') {
+      statusText.textContent =
+        'KYC already verified. You cannot change your details.';
+      statusBox.style.display = 'block';
+      submitBtn.style.display = 'none';
+
+      document.querySelectorAll('#kycForm input, #kycForm select')
+        .forEach(field => field.disabled = true);
+
+      const images = [
+        [data.qr_code_path, 'qrPreview', 'qrText'],
+        [data.citizenship_front_path, 'frontPreview', 'frontText'],
+        [data.citizenship_back_path, 'backPreview', 'backText'],
+        [data.pan_card_path, 'panPreview', 'panText']
+      ];
+
+      for (const [path, imageId, textId] of images) {
+        if (!path) continue;
+
+        const { data: imageData, error: imageError } =
+          await supabaseClient.storage
+            .from('kyc-document')
+            .createSignedUrl(path, 3600);
+
+        if (!imageError && imageData) {
+          const img = document.getElementById(imageId);
+          img.src = imageData.signedUrl;
+          img.style.display = 'block';
+          document.getElementById(textId).style.display = 'none';
+        }
+      }
+    }
+
+  } catch (error) {
+    console.error('KYC loading error:', error);
+    statusText.textContent = 'Unable to load KYC details.';
+  }
+}
+
+loadKYCStatus();
+                    
+async function loadMemberData(){
+ const {data:{session},error:sessionError}=await supabaseClient.auth.getSession();
+
+ if(sessionError || !session){
+  window.location.href='index.html';
+  return;
+ }
+
+ const {data,error}=await supabaseClient
+  .from('profiles')
+  .select('full_name,member_id,selected_plan')
+  .eq('id',session.user.id)
+  .single();
+
+ if(error){
+  console.error('Profile loading error:',error);
+  document.getElementById('memberName').textContent='Unable to load';
+  document.getElementById('memberId').textContent='Unable to load';
+  return;
+ }
+
+ document.getElementById('memberName').textContent=data.full_name || 'Member';
+ document.getElementById('memberId').textContent=data.member_id || 'Not assigned';
+ const referralCode = data.member_id || '';
+
+ document.getElementById('myReferralCode').value = referralCode;
+
+ if (referralCode) {
+  const referralUrl = new URL('index.html', window.location.href);
+  referralUrl.searchParams.set('ref', referralCode);
+  referralUrl.hash = 'register';
+
+  document.getElementById('myReferralLink').value = referralUrl.href;
+ }
+
+ document.getElementById('memberPlan').textContent = data.selected_plan || 'Not assigned';
+}
+
+
+// USER PROFILE: LOAD AND SAVE
+
+async function setupUserProfile(){
+  const {data:{session}} = await supabaseClient.auth.getSession();
+  if(!session) return;
+
+  const user = session.user;
+
+  document.getElementById('profileEmail').value = user.email || '';
+  document.getElementById('registrationDate').value =
+    user.created_at ? new Date(user.created_at).toLocaleDateString() : '';
+
+  const {data,error} = await supabaseClient
+    .from('profiles')
+    .select('full_name,mobile,gender,date_of_birth,address,city,zip_code,avatar_url,referred_by')
+    .eq('id',user.id)
+    .single();
+
+  if(error){
+    console.error('Profile load error:',error);
+    return;
+  }
+
+  document.getElementById('profileFullName').value = data.full_name || '';
+  document.getElementById('profilePhone').value = data.mobile || '';
+  document.getElementById('profileGender').value = data.gender || '';
+  document.getElementById('profileDob').value = data.date_of_birth || '';
+  document.getElementById('profileAddress').value = data.address || '';
+  document.getElementById('profileCity').value = data.city || '';
+  document.getElementById('profileZip').value = data.zip_code || '';
+
+  // Sponsor information
+  if(data.referred_by){
+    const {data:sponsor} = await supabaseClient
+      .from('profiles')
+      .select('full_name,mobile,avatar_url')
+      .eq('id',data.referred_by)
+      .single();
+
+    if(sponsor){
+      document.getElementById('sponsorName').value = sponsor.full_name || '';
+      document.getElementById('sponsorPhone').value = sponsor.mobile || '';
+      document.getElementById('sponsorEmail').value = 'Not available yet';
+
+      if(sponsor.avatar_url){
+        const {data:photo} = await supabaseClient.storage
+          .from('profile-avatars')
+          .createSignedUrl(sponsor.avatar_url,3600);
+
+        if(photo?.signedUrl){
+          document.getElementById('sponsorPhoto').innerHTML =
+            `<img src="${photo.signedUrl}" alt="Sponsor photo">`;
+        }
+      }
+    }
+  }else{
+    document.getElementById('sponsorName').value = 'Skill Nova Nepal';
+    document.getElementById('sponsorEmail').value = '—';
+    document.getElementById('sponsorPhone').value = '—';
+  }
+
+  // Existing profile photo
+  if(data.avatar_url){
+    const {data:photo} = await supabaseClient.storage
+      .from('profile-avatars')
+      .createSignedUrl(data.avatar_url,3600);
+
+    if(photo?.signedUrl){
+      document.getElementById('profileAvatarPreview').innerHTML =
+        `<img src="${photo.signedUrl}" alt="Profile photo">`;
+
+      document.querySelector('.member-avatar').innerHTML =
+        `<img src="${photo.signedUrl}" alt="Member photo">`;
+
+      document.querySelector('.profile-trigger').innerHTML =
+        `<img src="${photo.signedUrl}" alt="Profile photo">`;
+    }
+  }
+}
+
+// Selected photo preview
+document.getElementById('profileAvatar').addEventListener('change',function(){
+  const file = this.files[0];
+  if(!file) return;
+
+  if(file.size > 2 * 1024 * 1024){
+    alert('Photo must be 2 MB or smaller.');
+    this.value = '';
+    return;
+  }
+
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)){
+    alert('Only JPG, PNG or WEBP photos are allowed.');
+    this.value = '';
+    return;
+  }
+
+  const reader = new FileReader();
+  reader.onload = function(event){
+    document.getElementById('profileAvatarPreview').innerHTML =
+      `<img src="${event.target.result}" alt="Profile preview">`;
+  };
+  reader.readAsDataURL(file);
+});
+
+// Save profile
+document.getElementById('saveProfileBtn').addEventListener('click',async function(){
+  const {data:{session}} = await supabaseClient.auth.getSession();
+  if(!session) return alert('Please login again.');
+
+  const phone = document.getElementById('profilePhone').value.trim();
+  const gender = document.getElementById('profileGender').value;
+  const city = document.getElementById('profileCity').value.trim();
+  const zip = document.getElementById('profileZip').value.trim();
+
+  if(!phone || !gender || !city || !zip){
+    return alert('Please fill all required fields.');
+  }
+
+  this.disabled = true;
+  this.textContent = 'Saving...';
+
+  try{
+    let avatarPath = null;
+    const file = document.getElementById('profileAvatar').files[0];
+
+    if(file){
+      const ext = file.type === 'image/jpeg' ? 'jpg' :
+                  file.type === 'image/png' ? 'png' : 'webp';
+
+      avatarPath = `${session.user.id}/${Date.now()}.${ext}`;
+
+      const {error:uploadError} = await supabaseClient.storage
+        .from('profile-avatars')
+        .upload(avatarPath,file,{contentType:file.type});
+
+      if(uploadError) throw uploadError;
+    }
+
+    const updates = {
+      mobile:phone,
+      gender:gender,
+      date_of_birth:document.getElementById('profileDob').value || null,
+      address:document.getElementById('profileAddress').value.trim(),
+      city:city,
+      zip_code:zip
+    };
+
+    if(avatarPath) updates.avatar_url = avatarPath;
+
+    const {error:saveError} = await supabaseClient
+      .from('profiles')
+      .update(updates)
+      .eq('id',session.user.id);
+
+    if(saveError) throw saveError;
+
+    alert('Profile updated successfully!');
+    await setupUserProfile();
+
+  }catch(error){
+    console.error('Profile save error:',error);
+    alert('Could not save profile: ' + error.message);
+  }finally{
+    this.disabled = false;
+    this.textContent = 'Save Changes';
+  }
+});
+
+setupUserProfile();
+ 
+const courseCatalog = [
+ {name:'Communication Skills',plan:'Short',count:15,icon:'💬'},
+ {name:'Affiliate Marketing',plan:'Short',count:5,icon:'🔗'},
+ {name:'Personality Development',plan:'Short',count:0,icon:'🌟'},
+ {name:'CapCut',plan:'Medium',count:0,icon:'✂️'},
+ {name:'Canva Design Mastery',plan:'Medium',count:0,icon:'🎨'},
+ {name:'Professional Video Editing',plan:'Medium',count:0,icon:'🎬'},
+ {name:'AI Tools',plan:'Large',count:0,icon:'🤖'},
+ {name:'Daraz Affiliate',plan:'Large',count:0,icon:'🛍️'},
+ {name:'Live Classes & Support',plan:'Large',count:0,icon:'🎓'},
+ {name:'MeroShare',plan:'High',count:0,icon:'📈'},
+ {name:'YouTube Mastery',plan:'High',count:0,icon:'▶️'}
+];
+
+let currentCourse = null;
+let currentModule = 0;
+let currentModules = [];
+
+function renderCourseCards(){
+ const grid=document.getElementById('courseCards');
+ grid.innerHTML='';
+
+ courseCatalog.forEach(course=>{
+  const card=document.createElement('div');
+  card.className='course-card-item';
+
+  const thumbnail=document.createElement('div');
+  thumbnail.className='course-thumbnail';
+
+  if(course.name==='Communication Skills'){
+   thumbnail.style.backgroundImage="url('communication-skills.jpg')";
+  }
+
+  const play=document.createElement('button');
+  play.className='course-play-btn';
+  play.textContent='▶';
+  play.onclick=(event)=>{
+   event.stopPropagation();
+   openCourse(course);
+  };
+
+  thumbnail.appendChild(play);
+
+  const title=document.createElement('h3');
+  title.textContent=course.name;
+
+  const info=document.createElement('p');
+  info.textContent=course.count ?
+   course.count+' Modules' : 'Videos coming soon';
+
+  card.appendChild(thumbnail);
+  card.appendChild(title);
+  card.appendChild(info);
+
+  card.onclick=()=>openCourse(course);
+  grid.appendChild(card);
+ });
+}
+
+function openCourse(course){
+ currentCourse=course;
+ currentModule=0;
+
+ currentModules=Array.from(
+  {length:course.count},
+  (_,i)=>`Module - ${i+1} | ${course.name}`
+ );
+
+ document.getElementById('courseCards').style.display='none';
+ document.getElementById('coursePlayer').style.display='block';
+
+ document.getElementById('courseTitle').textContent=course.name;
+ document.getElementById('moduleListTitle').textContent=course.name;
+
+ let back=document.getElementById('backToCourses');
+
+ if(!back){
+  back=document.createElement('button');
+  back.id='backToCourses';
+  back.textContent='← Back to My Courses';
+  back.className='fullscreen-btn';
+  back.onclick=backToCourses;
+  document.getElementById('coursePlayer').prepend(back);
+ }
+
+ renderCourseModules();
+}
+
+function renderCourseModules(){
+ const list=document.getElementById('communicationModules');
+ list.innerHTML='';
+
+ const videoButton=document.querySelector('#videoArea button');
+ const videoNote=document.querySelector('#videoArea small');
+
+ if(currentModules.length===0){
+  document.getElementById('currentModuleTitle').textContent=
+   currentCourse.name;
+
+  document.getElementById('moduleNumber').textContent='0 / 0';
+
+  videoButton.style.display='none';
+  videoNote.textContent='Course videos will be added soon.';
+
+  list.textContent='Modules will be added soon.';
+  return;
+ }
+
+ videoButton.style.display='block';
+ videoNote.textContent='Course video will be added after YouTube upload.';
+
+ currentModules.forEach((name,index)=>{
+  const button=document.createElement('button');
+  button.className='module-item'+
+   (index===currentModule?' active':'');
+
+  button.textContent='▶  '+name;
+  button.onclick=()=>selectModule(index);
+
+  list.appendChild(button);
+ });
+
+ document.getElementById('currentModuleTitle').textContent=
+  currentModules[currentModule];
+
+ document.getElementById('moduleNumber').textContent=
+  `${currentModule+1} / ${currentModules.length}`;
+}
+
+function selectModule(index){
+ if(index<0 || index>=currentModules.length)return;
+
+ currentModule=index;
+ renderCourseModules();
+}
+
+function changeModule(direction){
+ selectModule(currentModule+direction);
+}
+
+function backToCourses(){
+ document.getElementById('coursePlayer').style.display='none';
+ document.getElementById('courseCards').style.display='grid';
+}
+
+function openCourseFullscreen(){
+ const player=document.getElementById('coursePlayer');
+
+ if(player.requestFullscreen){
+  player.requestFullscreen();
+ }
+}
+
+renderCourseCards();
+loadMemberData();
+
+
+function toggleMenu(){
+  const sidebar = document.getElementById('sidebar');
+  sidebar.classList.toggle('open');
+  document.body.classList.toggle('menu-open', sidebar.classList.contains('open'));
+}
+ 
+function showPage(page,button){
+ const target=document.getElementById(page);
+ if(!target) return;
+
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ target.classList.add('active');
+  
+ document.querySelectorAll('.sidebar button').forEach(b=>b.classList.remove('active'));
+
+ if(button){
+  button.classList.add('active');
+ }else{
+  const activeButton=[...document.querySelectorAll('.sidebar button')]
+    .find(b=>b.getAttribute('onclick')?.includes("'"+page+"'"));
+  if(activeButton) activeButton.classList.add('active');
+ }
+
+ sessionStorage.setItem('dashboardPage',page);
+
+ if(window.innerWidth<=700){
+  document.getElementById('sidebar').classList.remove('open');
+  document.body.classList.remove('menu-open');
+ }
+
+ requestAnimationFrame(() => {
+  const pagesToScroll = [
+    'bank','plan','link','payouts','withdrawal',
+    'affiliates','traffic','marketing','social',
+    'webinar','training','certificate'
+  ];
+
+  if(pagesToScroll.includes(page)){
+    const heading = target.querySelector('h2');
+
+    if(heading){
+      const headerHeight = document.querySelector('header').offsetHeight;
+      const top = heading.getBoundingClientRect().top + window.scrollY - headerHeight;
+
+      window.scrollTo({
+        top: Math.max(0, top),
+        behavior: 'auto'
+      });
+    }
+  }
+ });
+  
+}
+
+const savedPage=sessionStorage.getItem('dashboardPage');
+if(savedPage && document.getElementById(savedPage)?.classList.contains('page')){
+ showPage(savedPage,null);
+}
+
+function copyMemberId(){
+ const id=document.getElementById('memberId').textContent;
+ if(id && id!=='Loading...'){
+  navigator.clipboard.writeText(id);
+  alert('Member ID copied');
+ }else{
+  alert('Member ID is not loaded yet.');
+ }
+}
+ 
+function toggleProfileMenu(){
+ document.getElementById('profileDropdown').classList.toggle('show');
+}
+
+async function changePassword(){
+ const newPassword=prompt('Enter your new password (at least 6 characters):');
+
+ if(!newPassword) return;
+
+ if(newPassword.length<6){
+  alert('Password must be at least 6 characters.');
+  return;
+ }
+
+ const {error}=await supabaseClient.auth.updateUser({
+  password:newPassword
+ });
+
+ if(error){
+  alert('Password change failed: '+error.message);
+  return;
+ }
+
+ alert('Password changed successfully.');
+ document.getElementById('profileDropdown').classList.remove('show');
+}
+ 
+async function logout(){
+ const {error}=await supabaseClient.auth.signOut();
+
+ if(error){
+  alert('Logout failed. Please try again.');
+  return;
+ }
+
+ window.location.href='index.html';
+}
+</script>
+</body>
+</html>
