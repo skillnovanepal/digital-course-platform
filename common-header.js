@@ -43,10 +43,17 @@ style.textContent = `
 .sr-brand{display:flex;align-items:center}
 .sr-brand img{
   display:block;
-  width:200px;
-  max-height:58px;
+  width:250px;
+  max-height:64px;
   height:auto;
   object-fit:contain;
+}
+
+@media(max-width:600px){
+  .sr-brand img{
+    width:200px;
+    max-height:58px;
+  }
 }
 .sr-menu-button{
   width:45px;
